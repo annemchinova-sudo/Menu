@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Домашнее меню — Умный конструктор для мамы и дочки</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            milk: {
+              50: '#F9F8F6',
+              100: '#F2EFE9',
+              200: '#E6E1D8',
+              300: '#D6CFC2',
+            },
+            sage: {
+              50: '#F1F5F2',
+              100: '#E0EAE3',
+              200: '#C2D6C8',
+              500: '#5B7C67',
+              600: '#4A6754',
+              700: '#3B5343',
+            },
+            oat: {
+              50: '#FBF7F2',
+              100: '#F5EBDD',
+              400: '#DFB589',
+              500: '#D4A373',
+              600: '#BC8856',
+            },
+            graphite: {
+              600: '#5A605C',
+              700: '#434845',
+              800: '#2D312E',
+              900: '#1D201E',
+            }
+          },
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(45, 49, 46, 0.05)',
+            card: '0 2px 12px -2px rgba(45, 49, 46, 0.04)',
+            nav: '0 -4px 24px -4px rgba(45, 49, 46, 0.07)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F9F8F6;
+      color: #2D312E;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tab-fade {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .bottom-sheet-anim {
+      animation: slideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pb-safe {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10 selection:bg-sage-200 selection:text-graphite-900">
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300 -translate-y-4 opacity-0 w-[92%] max-w-sm pointer-events-none">
+    <div class="bg-graphite-800 text-milk-50 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-200 shrink-0"></i>
+      <span id="toast-text">Готово!</span>
+    </div>
+  </div>
+
+  <!-- Верхняя шапка (адаптивная: компактная на мобильных, с навигацией на ПК) -->
+  <header class="bg-milk-50/95 backdrop-blur-md border-b border-milk-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Логотип -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-soft shrink-0">
+          <i data-lucide="utensils" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-graphite-900 tracking-tight truncate leading-tight">
+            Домашнее меню
+          </h1>
+          <p class="text-[11px] sm:text-xs text-graphite-600 truncate">
+            Мама и дочка • <span id="header-servings-label">2 порции</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Десктопная навигация (скрыта на мобильных, так как там Bottom Tab Bar) -->
+      <nav class="hidden md:flex items-center gap-1 bg-milk-100 p-1 rounded-2xl border border-milk-200">
+        <button data-tab="week" onclick="switchTab('week')" class="desk-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i>
+          <span>Меню</span>
+        </button>
+        <button data-tab="fridge" onclick="switchTab('fridge')" class="desk-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="refrigerator" class="w-4 h-4"></i>
+          <span>Холодильник</span>
+        </button>
+        <button data-tab="shopping" onclick="switchTab('shopping')" class="desk-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+          <span>Покупки</span>
+          <span class="shop-count-badge ml-0.5 px-1.5 py-0.2 text-xs rounded-full bg-oat-100 text-oat-600 font-bold">0</span>
+        </button>
+        <button data-tab="recipes" onclick="switchTab('recipes')" class="desk-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Рецепты</span>
+        </button>
+      </nav>
+
+      <!-- Компактная кнопка «Поделиться» -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="copyFriendInvite()" title="Поделиться приложением" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-milk-200 text-xs font-bold text-graphite-700 hover:bg-milk-100 active:scale-95 transition">
+          <i data-lucide="share-2" class="w-3.5 h-3.5 text-sage-600"></i>
+          <span class="hidden sm:inline">Поделиться</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+
+    <!-- ========================================================== -->
+    <!-- ВКЛАДКА 1: МЕНЮ НА НЕДЕЛЮ                                  -->
+    <!-- ========================================================== -->
+    <section id="tab-week" class="tab-section tab-fade space-y-4 sm:space-y-6">
+      <!-- Панель настроек порций, длительности блока и генерации -->
+      <div class="bg-white border border-milk-200 rounded-3xl p-4 sm:p-5 shadow-soft space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sage-50 text-sage-700">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Умный план Пн–Вс
+              </span>
+              <span class="text-xs text-graphite-600">Завтраки свежие • Обеды и ужины блоками</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-graphite-900">Меню на неделю</h2>
+          </div>
+
+          <button onclick="generateFullWeek(true)" class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 active:scale-[0.98] text-white font-bold text-sm shadow-soft transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Сгенерировать новую неделю</span>
+          </button>
+        </div>
+
+        <!-- Селекторы порций и дней готовки (крупные для пальцев) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-milk-100">
+          <!-- Количество порций -->
+          <div class="flex items-center justify-between bg-milk-50 border border-milk-200 rounded-2xl px-3.5 py-2">
+            <span class="text-xs font-bold text-graphite-700 flex items-center gap-1.5">
+              <i data-lucide="users" class="w-4 h-4 text-sage-600"></i> Порций:
+            </span>
+            <div class="flex items-center gap-1" id="servings-selector">
+              <button onclick="setServings(1)" data-srv="1" class="srv-btn w-8 h-8 rounded-xl text-xs font-bold transition">1</button>
+              <button onclick="setServings(2)" data-srv="2" class="srv-btn w-8 h-8 rounded-xl text-xs font-bold transition">2</button>
+              <button onclick="setServings(3)" data-srv="3" class="srv-btn w-8 h-8 rounded-xl text-xs font-bold transition">3</button>
+              <button onclick="setServings(4)" data-srv="4" class="srv-btn w-8 h-8 rounded-xl text-xs font-bold transition">4</button>
+            </div>
+          </div>
+
+          <!-- Длительность блока обеда/ужина -->
+          <div class="flex items-center justify-between bg-milk-50 border border-milk-200 rounded-2xl px-3.5 py-2">
+            <span class="text-xs font-bold text-graphite-700 flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-4 h-4 text-oat-500"></i> Готовим на:
+            </span>
+            <div class="flex items-center gap-1" id="block-mode-selector">
+              <button onclick="setBlockMode('2')" data-mode="2" class="mode-btn px-2.5 h-8 rounded-xl text-xs font-bold transition">2 дня</button>
+              <button onclick="setBlockMode('2-3')" data-mode="2-3" class="mode-btn px-2.5 h-8 rounded-xl text-xs font-bold transition">2–3 дня</button>
+              <button onclick="setBlockMode('3')" data-mode="3" class="mode-btn px-2.5 h-8 rounded-xl text-xs font-bold transition">3 дня</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Быстрая навигация по дням недели на мобильных -->
+      <div class="flex md:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="mobile-day-pills"></div>
+
+      <!-- Сетка дней недели -->
+      <div id="week-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- ВКЛАДКА 2: ХОЛОДИЛЬНИК (ЧТО ЕСТЬ ДОМА)                     -->
+    <!-- ========================================================== -->
+    <section id="tab-fridge" class="tab-section hidden tab-fade space-y-5">
+      <div class="bg-white border border-milk-200 rounded-3xl p-4 sm:p-6 shadow-soft space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-graphite-900">Что есть в холодильнике?</h2>
+            <p class="text-xs sm:text-sm text-graphite-600 mt-0.5">
+              Нажмите на продукты ниже или впишите свои через запятую — подберём лучшие рецепты из того, что есть под рукой.
+            </p>
+          </div>
+          <button onclick="clearFridge()" id="clear-fridge-btn" class="hidden shrink-0 text-xs font-bold text-oat-600 bg-oat-50 hover:bg-oat-100 px-3 py-2 rounded-xl transition">
+            Очистить
+          </button>
+        </div>
+
+        <!-- Ввод продуктов через запятую -->
+        <div class="flex gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-graphite-600/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="fridge-input" placeholder="Например: курица, кабачок, сметана..."
+              onkeydown="if(event.key==='Enter') addCustomFridgeIngredient()"
+              class="w-full pl-10 pr-3 py-3 rounded-2xl bg-milk-50 border border-milk-200 text-sm focus:outline-none focus:border-sage-500 focus:bg-white transition" />
+          </div>
+          <button onclick="addCustomFridgeIngredient()" class="px-4 py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold transition shrink-0">
+            Добавить
+          </button>
+        </div>
+
+        <!-- Выбранные теги -->
+        <div id="selected-fridge-wrap" class="hidden space-y-2 pt-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sage-700">Выбрано у вас:</div>
+          <div id="selected-fridge-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Быстрые теги -->
+        <div class="space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-graphite-600/70">Быстрый выбор продуктов:</div>
+          <div id="quick-ingredients" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Результаты подбора -->
+      <div class="space-y-3">
+        <h3 id="fridge-results-title" class="text-base sm:text-lg font-bold text-graphite-900 px-1">
+          Выберите продукты выше, чтобы увидеть подходящие блюда
+        </h3>
+        <div id="fridge-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- ВКЛАДКА 3: СПИСОК ПОКУПОК                                  -->
+    <!-- ========================================================== -->
+    <section id="tab-shopping" class="tab-section hidden tab-fade space-y-5">
+      <div class="bg-white border border-milk-200 rounded-3xl p-4 sm:p-6 shadow-soft space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-graphite-900">Список покупок на неделю</h2>
+            <p class="text-xs sm:text-sm text-graphite-600 mt-0.5">
+              Автоматически рассчитан на <b id="shop-servings-text">2 порции</b> с учётом дней готовки (без дублирования дней доедания).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyShoppingList()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white text-xs sm:text-sm font-bold transition shadow-soft">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Скопировать для мессенджера</span>
+            </button>
+            <button onclick="clearCheckedShopping()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-milk-100 hover:bg-milk-200 text-graphite-800 text-xs sm:text-sm font-bold transition">
+              <i data-lucide="trash-2" class="w-4 h-4 text-oat-600"></i>
+              <span>Очистить купленное</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Добавить свой пункт вручную -->
+        <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-milk-100">
+          <input type="text" id="custom-shop-name" placeholder="Добавить свой пункт (яблоки, вода, салфетки...)"
+            onkeydown="if(event.key==='Enter') addCustomShoppingItem()"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-milk-50 border border-milk-200 text-sm focus:outline-none focus:border-sage-500 focus:bg-white" />
+          <div class="flex gap-2">
+            <select id="custom-shop-cat" class="flex-1 sm:flex-none px-3 py-2.5 rounded-xl bg-milk-50 border border-milk-200 text-xs sm:text-sm font-semibold text-graphite-800 focus:outline-none">
+              <option value="Овощи и зелень">Овощи и зелень</option>
+              <option value="Мясо и птица">Мясо и птица</option>
+              <option value="Молочные продукты и яйца">Молочные и яйца</option>
+              <option value="Бакалея и крупы">Бакалея и крупы</option>
+              <option value="Прочее" selected>Прочее</option>
+            </select>
+            <button onclick="addCustomShoppingItem()" class="px-4 py-2.5 rounded-xl bg-graphite-800 hover:bg-graphite-900 text-white text-xs sm:text-sm font-bold transition shrink-0">
+              + Добавить
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Отделы магазина -->
+      <div id="shopping-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- ВКЛАДКА 4: БАЗА РЕЦЕПТОВ И СВОИ БЛЮДА                      -->
+    <!-- ========================================================== -->
+    <section id="tab-recipes" class="tab-section hidden tab-fade space-y-5">
+      <div class="bg-white border border-milk-200 rounded-3xl p-4 sm:p-6 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-graphite-900">База рецептов (<span id="total-recipes-header">38</span> блюд)</h2>
+          <p class="text-xs sm:text-sm text-graphite-600 mt-0.5">
+            Ставьте ❤️ любимым блюдам, возвращайте скрытые или добавляйте собственные домашние рецепты.
+          </p>
+        </div>
+        <button onclick="openAddRecipeModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-oat-500 hover:bg-oat-600 text-white text-sm font-bold shadow-soft transition shrink-0">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Добавить свой рецепт</span>
+        </button>
+      </div>
+
+      <!-- Фильтры и поиск -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="recipe-filter-btns">
+          <button onclick="setRecipeFilter('all')" data-filter="all" class="rec-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Все (<span id="count-all">0</span>)
+          </button>
+          <button onclick="setRecipeFilter('liked')" data-filter="liked" class="rec-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            ❤️ Любимые (<span id="count-liked">0</span>)
+          </button>
+          <button onclick="setRecipeFilter('breakfast')" data-filter="breakfast" class="rec-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Завтраки (<span id="count-breakfast">0</span>)
+          </button>
+          <button onclick="setRecipeFilter('lunch')" data-filter="lunch" class="rec-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Обеды (<span id="count-lunch">0</span>)
+          </button>
+          <button onclick="setRecipeFilter('dinner')" data-filter="dinner" class="rec-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            Ужины (<span id="count-dinner">0</span>)
+          </button>
+          <button onclick="setRecipeFilter('disliked')" data-filter="disliked" class="rec-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">
+            👎 Скрытые (<span id="count-disliked">0</span>)
+          </button>
+        </div>
+
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-graphite-600/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="recipe-search-input" oninput="renderRecipesDatabase()" placeholder="Поиск по названию или ингредиенту..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-milk-200 text-sm focus:outline-none focus:border-sage-500" />
+        </div>
+      </div>
+
+      <!-- Сетка рецептов -->
+      <div id="recipes-db-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================== -->
+  <!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ (MOBILE BOTTOM TAB BAR — 4 ВКЛАДКИ) -->
+  <!-- ========================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-milk-200 shadow-nav pb-safe">
+    <div class="grid grid-cols-4 h-16 max-w-lg mx-auto px-1">
+      <button data-tab="week" onclick="switchTab('week')" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span>Меню</span>
+      </button>
+      <button data-tab="fridge" onclick="switchTab('fridge')" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <i data-lucide="refrigerator" class="w-5 h-5"></i>
+        <span>Холодильник</span>
+      </button>
+      <button data-tab="shopping" onclick="switchTab('shopping')" class="mob-nav-btn relative flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <div class="relative">
+          <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+          <span class="shop-count-badge absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-oat-500 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+        </div>
+        <span>Покупки</span>
+      </button>
+      <button data-tab="recipes" onclick="switchTab('recipes')" class="mob-nav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span>Рецепты</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО / BOTTOM SHEET: РЕЦЕПТ                      -->
+  <!-- ========================================================== -->
+  <!-- JAVASCRIPT (АВТОНОМНАЯ РАБОТА В LOCALSTORAGE)              -->
+  <!-- ========================================================== -->
+  <script>
+    // ==================== БАЗА РЕЦЕПТОВ (38 БЛЮД) ====================
+    // Все количества указаны на базовые 2 порции (мама + дочка) на 1 день готовки.
+    const SHOP_CATEGORIES = [
+      'Овощи и зелень',
+      'Мясо и птица',
+      'Молочные продукты и яйца',
+      'Бакалея и крупы',
+      'Прочее'
+    ];
+// ... existing code ... -->
+    const POPULAR_INGREDIENTS = [
+      'курица', 'индейка', 'фарш', 'рыба', 'яйца', 'творог',
+      'гречка', 'рис', 'макароны', 'картофель', 'кабачок', 'брокколи',
+      'морковь', 'помидоры', 'огурец', 'сыр', 'молоко', 'сметана', 'овсянка', 'банан'
+    ];
+
+    // Быстрые подсказки для замены отдельных ингредиентов
+    const QUICK_SUBSTITUTIONS = [
+      { match: ['сметана'], options: ['Греческий йогурт', 'Натуральный йогурт', 'Сливки 10%'] },
+      { match: ['сливки'], options: ['Молоко 2.5–3.2%', 'Сметана 15%', 'Кокосовое молоко'] },
+      { match: ['молоко'], options: ['Вода питьевая', 'Овсяное молоко', 'Сливки + вода'] },
+      { match: ['индейк', 'филе индейки'], options: ['Куриное филе', 'Бедро куриное без кости', 'Нежирная говядина'] },
+      { match: ['куриц', 'курин'], options: ['Филе индейки', 'Филе белой рыбы', 'Тофу / нут'] },
+      { match: ['фарш'], options: ['Фарш из индейки', 'Куриный фарш', 'Говяжий фарш'] },
+      { match: ['треск', 'минта', 'рыб'], options: ['Филе судака', 'Филе горбуши', 'Куриное филе'] },
+      { match: ['гречк', 'гречнев'], options: ['Рис басмати', 'Булгур', 'Киноа'] },
+      { match: ['рис'], options: ['Гречневая крупа', 'Булгур', 'Киноа'] },
+      { match: ['макарон', 'спагетти', 'вермишел'], options: ['Безглютеновые макароны', 'Рис', 'Гречка'] },
+      { match: ['мука'], options: ['Рисовая мука', 'Овсяная мука', 'Кукурузная мука'] },
+      { match: ['сахар'], options: ['Мёд', 'Сироп топинамбура', 'Спелый банан'] },
+      { match: ['картофел'], options: ['Батат', 'Цветная капуста', 'Кабачок'] },
+      { match: ['брокколи'], options: ['Цветная капуста', 'Стручковая фасоль', 'Кабачок'] },
+      { match: ['кабачок'], options: ['Брокколи', 'Цветная капуста', 'Тыква'] },
+      { match: ['сыр'], options: ['Моцарелла', 'Адыгейский сыр', 'Сулугуни'] }
+    ];
+
+    // ==================== СОСТОЯНИЕ ПРИЛОЖЕНИЯ ====================
+    const STORAGE_KEY = 'mom_daughter_planner_v4';
+
+    let appState = {
+      servings: 2,
+      blockMode: '2-3',
+      customRecipes: [],
+      editedIngredientsMap: {}, // { [recipeId]: [ { name, amount, unit, cat }, ... ] }
+      likedIds: [],
+      dislikedIds: [],
+      weekPlan: [],
+      shoppingState: {
+        checkedKeys: [],
+        customItems: []
+      }
+    };
+
+    let selectedFridge = [];
+    let currentRecipeFilter = 'all';
+    let assigningRecipeId = null;
+    let activeMobileDay = 0;
+
+    // Состояние открытого окна рецепта и редактирования ингредиента
+    let modalRecipeState = {
+      recipeId: null,
+      daysMultiplier: 1,
+      editingIngIndex: null,
+      addingIng: false
+    };
+
+    window.copyFriendInvite = function () {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      const msg = `Привет! Делюсь удобным конструктором меню и списка покупок на неделю для дома:\n${cleanUrl}\n\nМожно планировать обеды и ужины на 2–3 дня, менять продукты под себя и сразу получать готовый список в магазин.`;
+      copyTextToClipboard(msg, 'Ссылка-приглашение скопирована!');
+    };
+
+    function loadLocalState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mom_daughter_planner_v3');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = {
+            ...appState,
+            ...parsed,
+            servings: parsed.servings || 2,
+            blockMode: parsed.blockMode || '2-3',
+            editedIngredientsMap: parsed.editedIngredientsMap || {},
+            shoppingState: {
+              checkedKeys: parsed.shoppingState?.checkedKeys || [],
+              customItems: parsed.shoppingState?.customItems || []
+            }
+          };
+        }
+      } catch (e) {
+        console.error('Ошибка чтения хранилища:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Ошибка сохранения:', e);
+      }
+    }
+
+    // ==================== СТАРТ ПРИЛОЖЕНИЯ ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      if (!appState.weekPlan || appState.weekPlan.length !== 7) {
+        generateFullWeek(false);
+      }
+
+      refreshAllViews();
+      switchTab('week');
+    });
+
+    function refreshAllViews() {
+      updateControlsUI();
+      renderMobileDayPills();
+      renderWeekGrid();
+      renderQuickIngredients();
+      renderFridgeResults();
+      renderShoppingList();
+      renderRecipesDatabase();
+      lucide.createIcons();
+    }
+
+    /**
+     * Возвращает все рецепты с учётом пользовательских правок ингредиентов
+     */
+    function getAllRecipes() {
+      return [...DEFAULT_RECIPES, ...appState.customRecipes].map(r => {
+        const customIngs = appState.editedIngredientsMap[r.id];
+        if (customIngs) {
+          return {
+            ...r,
+            ingredients: customIngs,
+            isEdited: true
+          };
+        }
+        return { ...r, isEdited: false };
+      });
+    }
+
+    function getRecipeById(id) {
+      return getAllRecipes().find(r => r.id === id) || getAllRecipes()[0];
+    }
+
+    function getServingsLabel(count) {
+      if (count === 1) return '1 порция';
+      if (count >= 2 && count <= 4) return `${count} порции`;
+      return `${count} порций`;
+    }
+
+    // ==================== НАВИГАЦИЯ И TOAST ====================
+    window.switchTab = function (tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      // Подсветка десктоп-навигации
+      document.querySelectorAll('.desk-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-white', 'text-sage-700', 'shadow-2xs');
+          btn.classList.remove('text-graphite-600', 'hover:text-graphite-900');
+        } else {
+          btn.classList.remove('bg-white', 'text-sage-700', 'shadow-2xs');
+          btn.classList.add('text-graphite-600', 'hover:text-graphite-900');
+        }
+      });
+
+      // Подсветка мобильного Bottom Tab Bar
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('text-sage-600');
+          btn.classList.remove('text-graphite-600/70');
+        } else {
+          btn.classList.remove('text-sage-600');
+          btn.classList.add('text-graphite-600/70');
+        }
+      });
+
+      if (tabId === 'shopping') renderShoppingList();
+      if (tabId === 'recipes') renderRecipesDatabase();
+      if (tabId === 'fridge') renderFridgeResults();
+      lucide.createIcons();
+    };
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      text.textContent = message;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('-translate-y-4', 'opacity-0');
+      });
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('-translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2700);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Не удалось скопировать текст');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ==================== УПРАВЛЕНИЕ ПОРЦИЯМИ И РЕЖИМОМ БЛОКОВ ====================
+    window.setServings = function (count) {
+      appState.servings = count;
+      saveState();
+      updateControlsUI();
+      renderShoppingList();
+      lucide.createIcons();
+      showToast(`Расчёт продуктов переключён на ${getServingsLabel(count)}`);
+    };
+
+    window.setBlockMode = function (mode) {
+      appState.blockMode = mode;
+      generateFullWeek(true);
+    };
+
+    function updateControlsUI() {
+      const srvLabel = getServingsLabel(appState.servings);
+      const headerLabel = document.getElementById('header-servings-label');
+      const shopLabel = document.getElementById('shop-servings-text');
+      if (headerLabel) headerLabel.textContent = srvLabel;
+      if (shopLabel) shopLabel.textContent = srvLabel;
+
+      document.querySelectorAll('.srv-btn').forEach(btn => {
+        if (parseInt(btn.dataset.srv, 10) === appState.servings) {
+          btn.classList.add('bg-sage-500', 'text-white', 'shadow-2xs');
+          btn.classList.remove('text-graphite-700', 'hover:bg-white');
+        } else {
+          btn.classList.remove('bg-sage-500', 'text-white', 'shadow-2xs');
+          btn.classList.add('text-graphite-700', 'hover:bg-white');
+        }
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        if (btn.dataset.mode === appState.blockMode) {
+          btn.classList.add('bg-oat-500', 'text-white', 'shadow-2xs');
+          btn.classList.remove('text-graphite-700', 'hover:bg-white');
+        } else {
+          btn.classList.remove('bg-oat-500', 'text-white', 'shadow-2xs');
+          btn.classList.add('text-graphite-700', 'hover:bg-white');
+        }
+      });
+    }
+
+    // ==================== ГЕНЕРАЦИЯ МЕНЮ НА НЕДЕЛЮ (БЛОКАМИ ПО 2-3 ДНЯ) ====================
+    function pickWeightedRecipe(type, excludeIds = []) {
+      const all = getAllRecipes().filter(r => r.type === type && !appState.dislikedIds.includes(r.id));
+      let candidates = all.filter(r => !excludeIds.includes(r.id));
+      if (candidates.length === 0) candidates = all;
+      if (candidates.length === 0) {
+        candidates = DEFAULT_RECIPES.filter(r => r.type === type);
+      }
+
+      const pool = [];
+      candidates.forEach(r => {
+        const weight = appState.likedIds.includes(r.id) ? 3 : 1;
+        for (let i = 0; i < weight; i++) pool.push(r);
+      });
+
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function getBlockLengths(mode) {
+      if (mode === '2') return [2, 2, 3];
+      if (mode === '3') return [3, 3, 1];
+      const variants = [
+        [2, 2, 3],
+        [3, 2, 2],
+        [2, 3, 2]
+      ];
+      return variants[Math.floor(Math.random() * variants.length)];
+    }
+
+    window.generateFullWeek = function (notify = true) {
+      const plan = Array.from({ length: 7 }, () => ({
+        breakfast: null,
+        lunch: null,
+        dinner: null
+      }));
+
+      // 1. Завтраки — каждый день свой
+      let prevB = null;
+      for (let d = 0; d < 7; d++) {
+        const b = pickWeightedRecipe('breakfast', prevB ? [prevB] : []);
+        plan[d].breakfast = b.id;
+        prevB = b.id;
+      }
+
+      // 2. Обеды — блоками по 2 или 3 дня
+      const lunchSpans = getBlockLengths(appState.blockMode);
+      let cursor = 0;
+      const usedL = [];
+      lunchSpans.forEach((span, idx) => {
+        const rec = pickWeightedRecipe('lunch', usedL);
+        usedL.push(rec.id);
+        const groupId = `l_blk_${idx}_${Date.now()}`;
+        for (let k = 0; k < span && cursor < 7; k++) {
+          plan[cursor].lunch = {
+            id: rec.id,
+            groupId,
+            dayNum: k + 1,
+            totalDays: span
+          };
+          cursor++;
+        }
+      });
+
+      // 3. Ужины — своими блоками по 2 или 3 дня
+      const dinnerSpans = getBlockLengths(appState.blockMode);
+      cursor = 0;
+      const usedD = [];
+      dinnerSpans.forEach((span, idx) => {
+        const rec = pickWeightedRecipe('dinner', usedD);
+        usedD.push(rec.id);
+        const groupId = `d_blk_${idx}_${Date.now()}`;
+        for (let k = 0; k < span && cursor < 7; k++) {
+          plan[cursor].dinner = {
+            id: rec.id,
+            groupId,
+            dayNum: k + 1,
+            totalDays: span
+          };
+          cursor++;
+        }
+      });
+
+      appState.weekPlan = plan;
+      appState.shoppingState.checkedKeys = [];
+      saveState();
+      refreshAllViews();
+
+      if (notify) {
+        showToast('Новое меню на неделю готово! Список покупок обновлён.');
+      }
+    };
+
+    /**
+     * Обновляет конкретный завтрак (на 1 день) или весь 2–3-дневный блок обеда/ужина
+     */
+    window.refreshMealSlot = function (dayIndex, mealType, event) {
+      if (event) event.stopPropagation();
+
+      if (mealType === 'breakfast') {
+        const curId = appState.weekPlan[dayIndex].breakfast;
+        const next = pickWeightedRecipe('breakfast', [curId]);
+        appState.weekPlan[dayIndex].breakfast = next.id;
+        saveState();
+        renderWeekGrid();
+        renderShoppingList();
+        lucide.createIcons();
+        showToast('Завтрак обновлён!');
+        return;
+      }
+
+      const slot = appState.weekPlan[dayIndex][mealType];
+      const next = pickWeightedRecipe(mealType, [slot.id]);
+      appState.weekPlan.forEach(d => {
+        if (d[mealType] && d[mealType].groupId === slot.groupId) {
+          d[mealType].id = next.id;
+        }
+      });
+
+      saveState();
+      renderWeekGrid();
+      renderShoppingList();
+      lucide.createIcons();
+      const label = mealType === 'lunch' ? 'Обед' : 'Ужин';
+      showToast(slot.totalDays > 1 ? `${label} обновлён на весь блок (${slot.totalDays} дн.)!` : `${label} обновлён!`);
+    };
+
+    // ==================== ЛАЙК И ДИЗЛАЙК ====================
+    window.toggleLike = function (recipeId, event) {
+      if (event) event.stopPropagation();
+      const idx = appState.likedIds.indexOf(recipeId);
+      if (idx > -1) {
+        appState.likedIds.splice(idx, 1);
+        showToast('Убрано из любимых');
+      } else {
+        appState.likedIds.push(recipeId);
+        appState.dislikedIds = appState.dislikedIds.filter(id => id !== recipeId);
+        showToast('Добавлено в любимые ❤️ Будет выпадать чаще!');
+      }
+      saveState();
+      refreshAllViews();
+    };
+
+    window.dislikeRecipe = function (recipeId, event) {
+      if (event) event.stopPropagation();
+      if (!appState.dislikedIds.includes(recipeId)) {
+        appState.dislikedIds.push(recipeId);
+      }
+      appState.likedIds = appState.likedIds.filter(id => id !== recipeId);
+
+      // Заменяем скрытое блюдо во всей текущей неделе
+      appState.weekPlan.forEach(day => {
+        if (day.breakfast === recipeId) {
+          day.breakfast = pickWeightedRecipe('breakfast', [recipeId]).id;
+        }
+        if (day.lunch && day.lunch.id === recipeId) {
+          const rep = pickWeightedRecipe('lunch', [recipeId]);
+          const gId = day.lunch.groupId;
+          appState.weekPlan.forEach(d => {
+            if (d.lunch && d.lunch.groupId === gId) d.lunch.id = rep.id;
+          });
+        }
+        if (day.dinner && day.dinner.id === recipeId) {
+          const rep = pickWeightedRecipe('dinner', [recipeId]);
+          const gId = day.dinner.groupId;
+          appState.weekPlan.forEach(d => {
+            if (d.dinner && d.dinner.groupId === gId) d.dinner.id = rep.id;
+          });
+        }
+      });
+
+      saveState();
+      refreshAllViews();
+      showToast('Блюдо скрыто и больше не будет предлагаться.');
+    };
+
+    window.restoreDisliked = function (recipeId) {
+      appState.dislikedIds = appState.dislikedIds.filter(id => id !== recipeId);
+      saveState();
+      renderRecipesDatabase();
+      lucide.createIcons();
+      showToast('Блюдо снова доступно для меню!');
+    };
+
+    // ==================== РЕНДЕР МЕНЮ НА НЕДЕЛЮ ====================
+    function renderMobileDayPills() {
+      const container = document.getElementById('mobile-day-pills');
+      if (!container) return;
+
+      container.innerHTML = DAYS_OF_WEEK.map((d, idx) => `
+        <button onclick="scrollToDayCard(${idx})"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition ${
+            activeMobileDay === idx
+              ? 'bg-graphite-800 text-white border-graphite-800'
+              : 'bg-white text-graphite-700 border-milk-200'
+          }">
+          ${d.short}
+        </button>
+      `).join('');
+    }
+
+    window.scrollToDayCard = function (idx) {
+      activeMobileDay = idx;
+      renderMobileDayPills();
+      const card = document.getElementById(`day-card-${idx}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    function renderWeekGrid() {
+      const container = document.getElementById('week-grid');
+      if (!container) return;
+
+      container.innerHTML = appState.weekPlan.map((dayPlan, dayIdx) => {
+        const dayInfo = DAYS_OF_WEEK[dayIdx];
+        const bRecipe = getRecipeById(dayPlan.breakfast);
+        const lRecipe = getRecipeById(dayPlan.lunch.id);
+        const dRecipe = getRecipeById(dayPlan.dinner.id);
+
+        return `
+          <div id="day-card-${dayIdx}" class="scroll-mt-20 bg-white border border-milk-200 rounded-3xl p-4 shadow-card flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-milk-100 pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-milk-100 text-graphite-900 font-display font-bold text-sm flex items-center justify-center">
+                  ${dayInfo.short}
+                </span>
+                <span class="font-display font-bold text-graphite-900 text-base">${dayInfo.full}</span>
+              </div>
+              <span class="text-[11px] font-semibold text-graphite-600/60">День ${dayIdx + 1}</span>
+            </div>
+
+            ${renderMealCardHTML({
+              label: 'Завтрак',
+              badgeColor: 'bg-amber-50 text-amber-800 border-amber-200/70',
+              recipe: bRecipe,
+              dayIdx,
+              mealType: 'breakfast',
+              spanInfo: null
+            })}
+
+            ${renderMealCardHTML({
+              label: 'Обед',
+              badgeColor: 'bg-sage-50 text-sage-700 border-sage-200',
+              recipe: lRecipe,
+              dayIdx,
+              mealType: 'lunch',
+              spanInfo: dayPlan.lunch
+            })}
+
+            ${renderMealCardHTML({
+              label: 'Ужин',
+              badgeColor: 'bg-oat-50 text-oat-600 border-oat-400/30',
+              recipe: dRecipe,
+              dayIdx,
+              mealType: 'dinner',
+              spanInfo: dayPlan.dinner
+            })}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMealCardHTML({ label, badgeColor, recipe, dayIdx, mealType, spanInfo }) {
+      const isLiked = appState.likedIds.includes(recipe.id);
+      const totalDays = spanInfo ? spanInfo.totalDays : 1;
+
+      let dayBadge = '';
+      if (spanInfo) {
+        if (spanInfo.totalDays === 1) {
+          dayBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-sage-500 text-white">🍳 Готовим (1 день)</span>`;
+        } else if (spanInfo.dayNum === 1) {
+          dayBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-sage-500 text-white">🍳 Готовим (День 1 из ${spanInfo.totalDays})</span>`;
+        } else {
+          dayBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-milk-100 text-graphite-700">♻️ Доедаем (День ${spanInfo.dayNum} из ${spanInfo.totalDays})</span>`;
+        }
+      }
+
+      return `
+        <div onclick="openRecipeModal('${recipe.id}', ${totalDays})"
+          class="group cursor-pointer rounded-2xl bg-milk-50 hover:bg-milk-100/75 border border-milk-200/80 p-3 transition flex flex-col justify-between gap-2">
+          
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <div class="flex items-center gap-1">
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold border ${badgeColor}">
+                ${label}
+              </span>
+              ${recipe.isEdited ? '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-oat-100 text-oat-600">Изм.</span>' : ''}
+            </div>
+            ${dayBadge}
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-sm text-graphite-900 group-hover:text-sage-700 transition leading-snug">
+              ${recipe.title}
+            </h4>
+            <p class="text-[11px] text-graphite-600 mt-0.5 line-clamp-1">
+              ${recipe.benefit || 'Полезный домашний рецепт'}
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between pt-1.5 border-t border-milk-200/60">
+            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-graphite-600">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-sage-600"></i> ${recipe.time} мин
+            </span>
+
+            <!-- Крупные удобные кнопки для пальца -->
+            <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+              <button onclick="refreshMealSlot(${dayIdx}, '${mealType}', event)"
+                title="Обновить блюдо"
+                class="w-8 h-8 rounded-xl flex items-center justify-center text-graphite-700 bg-white/80 hover:bg-white border border-milk-200/80 active:scale-95 transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="toggleLike('${recipe.id}', event)"
+                title="Нравится"
+                class="w-8 h-8 rounded-xl flex items-center justify-center border active:scale-95 transition ${
+                  isLiked
+                    ? 'text-oat-600 bg-oat-50 border-oat-400/50'
+                    : 'text-graphite-600/70 bg-white/80 hover:bg-white border-milk-200/80'
+                }">
+                <i data-lucide="heart" class="w-3.5 h-3.5 ${isLiked ? 'fill-current' : ''}"></i>
+              </button>
+              <button onclick="dislikeRecipe('${recipe.id}', event)"
+                title="Не предлагать"
+                class="w-8 h-8 rounded-xl flex items-center justify-center text-graphite-600/60 hover:text-graphite-900 bg-white/80 hover:bg-white border border-milk-200/80 active:scale-95 transition">
+                <i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== МОДАЛЬНОЕ ОКНО / BOTTOM SHEET РЕЦЕПТА ====================
+    function getQuickSubstitutesFor(ingName) {
+      const lower = ingName.toLowerCase();
+      for (const rule of QUICK_SUBSTITUTIONS) {
+        if (rule.match.some(m => lower.includes(m))) {
+          return rule.options.filter(opt => opt.toLowerCase() !== lower);
+        }
+      }
+      return [];
+    }
+
+    window.openRecipeModal = function (recipeId, daysMultiplier = 1, keepEditState = false) {
+      if (!keepEditState) {
+        modalRecipeState = {
+          recipeId,
+          daysMultiplier,
+          editingIngIndex: null,
+          addingIng: false
+        };
+      }
+      renderRecipeModalContent();
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    function renderRecipeModalContent() {
+      const { recipeId, daysMultiplier, editingIngIndex, addingIng } = modalRecipeState;
+      const recipe = getRecipeById(recipeId);
+      const isLiked = appState.likedIds.includes(recipe.id);
+      const content = document.getElementById('recipe-modal-content');
+
+      const typeLabel = recipe.type === 'breakfast' ? 'Завтрак' : recipe.type === 'lunch' ? 'Обед' : 'Ужин';
+      const servingsRatio = appState.servings / 2;
+      const totalFactor = servingsRatio * daysMultiplier;
+
+      const ingListHTML = recipe.ingredients.map((ing, idx) => {
+        const calcAmount = Math.round(ing.amount * totalFactor * 10) / 10;
+
+        // Режим inline-редактирования / замены конкретного ингредиента
+        if (editingIngIndex === idx) {
+          const quickSubs = getQuickSubstitutesFor(ing.name);
+          const basePerServing = Math.round((ing.amount / 2) * 10) / 10;
+          return `
+            <li class="py-3 px-3 my-1.5 rounded-2xl bg-sage-50/80 border border-sage-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-sage-700">Замена / изменение продукта:</span>
+                <button onclick="cancelEditIngredient()" class="text-xs font-bold text-graphite-600 hover:text-graphite-900">Отмена</button>
+              </div>
+
+              ${quickSubs.length > 0 ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] text-graphite-600">Быстрая замена:</span>
+                  ${quickSubs.map(sub => `
+                    <button type="button" onclick="applyQuickSubstitute('${sub.replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1 rounded-xl bg-white hover:bg-sage-500 text-sage-700 hover:text-white border border-sage-200 text-xs font-bold transition">
+                      ${sub}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-12 gap-1.5">
+                <input type="text" id="edit-ing-name" value="${ing.name.replace(/"/g, '&quot;')}" placeholder="Название продукта"
+                  class="col-span-12 sm:col-span-6 px-3 py-2 rounded-xl bg-white border border-milk-200 text-xs font-semibold focus:outline-none focus:border-sage-500" />
+                <div class="col-span-5 sm:col-span-3 relative">
+                  <input type="number" step="any" min="0.1" id="edit-ing-amount-one" value="${basePerServing}"
+                    title="Количество на 1 порцию"
+                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-milk-200 text-xs font-semibold focus:outline-none focus:border-sage-500" />
+                  <span class="block text-[9px] text-graphite-600 mt-0.5 pl-1">на 1 порцию</span>
+                </div>
+                <div class="col-span-3 sm:col-span-3">
+                  <input type="text" id="edit-ing-unit" value="${ing.unit}" placeholder="г/шт"
+                    class="w-full px-2.5 py-2 rounded-xl bg-white border border-milk-200 text-xs font-semibold focus:outline-none focus:border-sage-500" />
+                </div>
+                <select id="edit-ing-cat" class="col-span-12 px-2.5 py-2 rounded-xl bg-white border border-milk-200 text-xs font-semibold">
+                  ${SHOP_CATEGORIES.map(c => `<option value="${c}" ${ing.cat === c ? 'selected' : ''}>Отдел: ${c}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="flex justify-end gap-2 pt-1">
+                <button onclick="saveEditedIngredient(${idx})" class="px-4 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition">
+                  Сохранить замену
+                </button>
+              </div>
+            </li>
+          `;
+        }
+
+        return `
+          <li class="flex items-center justify-between gap-2 py-2.5 border-b border-milk-200/70 last:border-none text-sm">
+            <div class="min-w-0 flex-1">
+              <span class="text-graphite-800 font-medium break-words">${ing.name}</span>
+              <span class="ml-1.5 font-bold text-graphite-900 bg-milk-100 px-2 py-0.5 rounded-lg text-xs whitespace-nowrap">
+                ${calcAmount} ${ing.unit}
+              </span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditIngredient(${idx})" title="Заменить или изменить продукт"
+                class="w-8 h-8 rounded-xl flex items-center justify-center text-sage-700 bg-sage-50 hover:bg-sage-100 active:scale-95 transition">
+                <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="removeIngredientFromRecipe(${idx})" title="Убрать ингредиент из блюда"
+                class="w-8 h-8 rounded-xl flex items-center justify-center text-oat-600 bg-oat-50 hover:bg-oat-100 active:scale-95 transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      const addIngFormHTML = addingIng ? `
+        <div class="mt-3 p-3 rounded-2xl bg-oat-50/80 border border-oat-400/40 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-oat-600">Добавить свой продукт в блюдо:</span>
+            <button onclick="toggleAddIngredientToRecipe(false)" class="text-xs font-bold text-graphite-600">Отмена</button>
+          </div>
+          <div class="grid grid-cols-12 gap-1.5">
+            <input type="text" id="add-modal-ing-name" placeholder="Название (например: укроп)"
+              class="col-span-12 sm:col-span-6 px-3 py-2 rounded-xl bg-white border border-milk-200 text-xs font-semibold focus:outline-none focus:border-sage-500" />
+            <div class="col-span-6 sm:col-span-3">
+              <input type="number" step="any" min="0.1" id="add-modal-ing-amount-one" value="25"
+                class="w-full px-2.5 py-2 rounded-xl bg-white border border-milk-200 text-xs font-semibold" />
+              <span class="block text-[9px] text-graphite-600 mt-0.5 pl-1">на 1 порцию</span>
+            </div>
+            <div class="col-span-6 sm:col-span-3">
+              <input type="text" id="add-modal-ing-unit" value="г" placeholder="г/шт"
+                class="w-full px-2.5 py-2 rounded-xl bg-white border border-milk-200 text-xs font-semibold" />
+            </div>
+            <select id="add-modal-ing-cat" class="col-span-12 px-2.5 py-2 rounded-xl bg-white border border-milk-200 text-xs font-semibold">
+              ${SHOP_CATEGORIES.map(c => `<option value="${c}">Отдел: ${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="confirmAddIngredientToRecipe()" class="px-4 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition">
+              Добавить в состав
+            </button>
+          </div>
+        </div>
+      ` : `
+        <div class="pt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-milk-100">
+          <button onclick="toggleAddIngredientToRecipe(true)"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-milk-100 hover:bg-sage-50 text-graphite-800 hover:text-sage-700 text-xs font-bold transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Добавить ингредиент
+          </button>
+          ${recipe.isEdited && !recipe.isCustom ? `
+            <button onclick="resetRecipeIngredients('${recipe.id}')"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-oat-50 hover:bg-oat-100 text-oat-600 text-xs font-bold transition">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Сбросить состав к исходному
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      const stepsHTML = recipe.steps.map((step, idx) => `
+        <li class="flex gap-3 text-sm text-graphite-800 leading-relaxed">
+          <span class="w-6 h-6 rounded-full bg-sage-100 text-sage-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            ${idx + 1}
+          </span>
+          <span>${step}</span>
+        </li>
+      `).join('');
+
+      const portionBadge = daysMultiplier > 1
+        ? `${getServingsLabel(appState.servings)} × ${daysMultiplier} дн.`
+        : getServingsLabel(appState.servings);
+
+      content.innerHTML = `
+        <div class="space-y-4">
+          <div class="pr-8">
+            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-sage-100 text-sage-700">${typeLabel}</span>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-graphite-700 bg-milk-100 px-2.5 py-0.5 rounded-lg">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-sage-600"></i> ${recipe.time} мин
+              </span>
+              <span class="text-xs font-bold text-oat-600 bg-oat-50 px-2.5 py-0.5 rounded-lg">
+                ${portionBadge}
+              </span>
+              ${recipe.isEdited ? '<span class="text-xs font-bold text-oat-600 bg-oat-100 px-2.5 py-0.5 rounded-lg">Состав изменён</span>' : ''}
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-graphite-900 leading-snug">${recipe.title}</h3>
+            <p class="text-xs text-sage-700 font-semibold mt-1">${recipe.benefit || ''}</p>
+          </div>
+
+          <div class="bg-white border border-milk-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <h4 class="font-display font-bold text-sm text-graphite-900">Ингредиенты:</h4>
+              <span class="text-[11px] text-graphite-600">Нажмите ⇄ для замены или 🗑 чтобы убрать</span>
+            </div>
+            <ul>${ingListHTML}</ul>
+            ${addIngFormHTML}
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="font-display font-bold text-base text-graphite-900">Как готовить:</h4>
+            <ol class="space-y-3">${stepsHTML}</ol>
+          </div>
+
+          <div class="pt-3 border-t border-milk-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button onclick="toggleLike('${recipe.id}'); renderRecipeModalContent(); lucide.createIcons();"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition ${
+                  isLiked ? 'bg-oat-50 border-oat-400/50 text-oat-600' : 'bg-white border-milk-200 text-graphite-700'
+                }">
+                <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-current' : ''}"></i>
+                <span>${isLiked ? 'Любимое' : 'Лайк'}</span>
+              </button>
+              <button onclick="openAssignModal('${recipe.id}'); closeRecipeModal();"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-sage-50 text-sage-700 border border-sage-200 transition">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                <span>В меню</span>
+              </button>
+            </div>
+            <button onclick="closeRecipeModal()" class="px-5 py-2.5 rounded-xl bg-graphite-800 text-white text-xs font-bold">
+              Закрыть
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Действия редактирования ингредиентов в модальном окне ---
+    function getMutableIngredientsCopy(recipeId) {
+      const recipe = getRecipeById(recipeId);
+      return recipe.ingredients.map(i => ({ ...i }));
+    }
+
+    function commitRecipeIngredientsChange(recipeId, newIngredients) {
+      const customIdx = appState.customRecipes.findIndex(r => r.id === recipeId);
+      if (customIdx > -1) {
+        appState.customRecipes[customIdx].ingredients = newIngredients;
+      } else {
+        appState.editedIngredientsMap[recipeId] = newIngredients;
+      }
+      saveState();
+      refreshAllViews();
+      renderRecipeModalContent();
+      lucide.createIcons();
+    }
+
+    window.startEditIngredient = function (idx) {
+      modalRecipeState.editingIngIndex = idx;
+      modalRecipeState.addingIng = false;
+      renderRecipeModalContent();
+      lucide.createIcons();
+    };
+
+    window.cancelEditIngredient = function () {
+      modalRecipeState.editingIngIndex = null;
+      renderRecipeModalContent();
+      lucide.createIcons();
+    };
+
+    window.applyQuickSubstitute = function (newName) {
+      const nameInput = document.getElementById('edit-ing-name');
+      if (nameInput) {
+        nameInput.value = newName;
+      }
+    };
+
+    window.saveEditedIngredient = function (idx) {
+      const { recipeId } = modalRecipeState;
+      const name = document.getElementById('edit-ing-name').value.trim();
+      const perOne = parseFloat(document.getElementById('edit-ing-amount-one').value);
+      const unit = document.getElementById('edit-ing-unit').value.trim() || 'г';
+      const cat = document.getElementById('edit-ing-cat').value;
+
+      if (!name) {
+        showToast('Введите название продукта');
+        return;
+      }
+
+      const list = getMutableIngredientsCopy(recipeId);
+      if (list[idx]) {
+        // Базовая единица хранения в рецептах рассчитана на 2 порции
+        const amountForTwo = !isNaN(perOne) && perOne > 0 ? Math.round(perOne * 2 * 10) / 10 : list[idx].amount;
+        list[idx] = { name, amount: amountForTwo, unit, cat };
+      }
+
+      modalRecipeState.editingIngIndex = null;
+      commitRecipeIngredientsChange(recipeId, list);
+      showToast('Ингредиент заменён! Список покупок обновлён.');
+    };
+
+    window.removeIngredientFromRecipe = function (idx) {
+      const { recipeId } = modalRecipeState;
+      const list = getMutableIngredientsCopy(recipeId);
+      if (list.length <= 1) {
+        showToast('В блюде должен остаться хотя бы один ингредиент');
+        return;
+      }
+      const removed = list.splice(idx, 1)[0];
+      modalRecipeState.editingIngIndex = null;
+      commitRecipeIngredientsChange(recipeId, list);
+      showToast(`Убрано: ${removed.name}`);
+    };
+
+    window.toggleAddIngredientToRecipe = function (show) {
+      modalRecipeState.addingIng = show;
+      modalRecipeState.editingIngIndex = null;
+      renderRecipeModalContent();
+      lucide.createIcons();
+    };
+
+    window.confirmAddIngredientToRecipe = function () {
+      const { recipeId } = modalRecipeState;
+      const name = document.getElementById('add-modal-ing-name').value.trim();
+      const perOne = parseFloat(document.getElementById('add-modal-ing-amount-one').value);
+      const unit = document.getElementById('add-modal-ing-unit').value.trim() || 'г';
+      const cat = document.getElementById('add-modal-ing-cat').value;
+
+      if (!name) {
+        showToast('Введите название продукта');
+        return;
+      }
+
+      const amountForTwo = !isNaN(perOne) && perOne > 0 ? Math.round(perOne * 2 * 10) / 10 : 50;
+      const list = getMutableIngredientsCopy(recipeId);
+      list.push({ name, amount: amountForTwo, unit, cat });
+
+      modalRecipeState.addingIng = false;
+      commitRecipeIngredientsChange(recipeId, list);
+      showToast(`Добавлено в состав: ${name}`);
+    };
+
+    window.resetRecipeIngredients = function (recipeId) {
+      delete appState.editedIngredientsMap[recipeId];
+      modalRecipeState.editingIngIndex = null;
+      modalRecipeState.addingIng = false;
+      saveState();
+      refreshAllViews();
+      renderRecipeModalContent();
+      lucide.createIcons();
+      showToast('Исходный состав блюда восстановлен');
+    };
+
+    window.closeRecipeModal = function () {
+      const modal = document.getElementById('recipe-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // ==================== ВКЛАДКА 2: ХОЛОДИЛЬНИК ====================
+    function renderQuickIngredients() {
+      const container = document.getElementById('quick-ingredients');
+      if (!container) return;
+
+      container.innerHTML = POPULAR_INGREDIENTS.map(item => {
+        const active = selectedFridge.includes(item);
+        return `
+          <button onclick="toggleFridgeIngredient('${item}')"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition active:scale-95 ${
+              active
+                ? 'bg-sage-500 text-white border-sage-500 shadow-2xs'
+                : 'bg-milk-50 text-graphite-800 border-milk-200 hover:border-sage-400 hover:bg-white'
+            }">
+            ${active ? '✓ ' : '+ '}${item}
+          </button>
+        `;
+      }).join('');
+
+      const selectedWrap = document.getElementById('selected-fridge-wrap');
+      const selectedTags = document.getElementById('selected-fridge-tags');
+      const clearBtn = document.getElementById('clear-fridge-btn');
+
+      if (selectedFridge.length > 0) {
+        selectedWrap.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        selectedTags.innerHTML = selectedFridge.map(item => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sage-100 text-sage-700 text-xs font-bold">
+            ${item}
+            <button onclick="toggleFridgeIngredient('${item}')" class="hover:text-graphite-900 text-sm leading-none">×</button>
+          </span>
+        `).join('');
+      } else {
+        selectedWrap.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    window.toggleFridgeIngredient = function (item) {
+      const norm = item.trim().toLowerCase();
+      if (!norm) return;
+      const idx = selectedFridge.indexOf(norm);
+      if (idx > -1) selectedFridge.splice(idx, 1);
+      else selectedFridge.push(norm);
+
+      renderQuickIngredients();
+      renderFridgeResults();
+      lucide.createIcons();
+    };
+
+    window.addCustomFridgeIngredient = function () {
+      const input = document.getElementById('fridge-input');
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      raw.split(',').forEach(part => {
+        const clean = part.trim().toLowerCase();
+        if (clean && !selectedFridge.includes(clean)) {
+          selectedFridge.push(clean);
+        }
+      });
+
+      input.value = '';
+      renderQuickIngredients();
+      renderFridgeResults();
+      lucide.createIcons();
+    };
+
+    window.clearFridge = function () {
+      selectedFridge = [];
+      renderQuickIngredients();
+      renderFridgeResults();
+    };
+
+    function normalizeWord(str) {
+      return str.toLowerCase().replace(/ё/g, 'е').trim();
+    }
+
+    function isIngredientMatch(recipeIngName, selectedList) {
+      const ingNorm = normalizeWord(recipeIngName);
+      if (ingNorm.includes('соль') || ingNorm.includes('разрыхлитель')) {
+        return true;
+      }
+      return selectedList.some(sel => {
+        const s = normalizeWord(sel);
+        const words = s.split(/\s+/);
+        return words.some(w => {
+          const root = w.length >= 4 ? w.slice(0, w.length - 1) : w;
+          return ingNorm.includes(root);
+        });
+      });
+    }
+
+    function renderFridgeResults() {
+      const grid = document.getElementById('fridge-results-grid');
+      const title = document.getElementById('fridge-results-title');
+      if (!grid || !title) return;
+
+      if (selectedFridge.length === 0) {
+        title.textContent = 'Выберите продукты выше, чтобы увидеть подходящие блюда';
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-dashed border-milk-300 rounded-3xl p-8 text-center text-sm text-graphite-600">
+            Отметьте 2–3 продукта, которые лежат в холодильнике (например: <b>курица, рис, морковь</b> или <b>творог, яйца</b>), и система сразу покажет подходящие рецепты.
+          </div>
+        `;
+        return;
+      }
+
+      const availableRecipes = getAllRecipes().filter(r => !appState.dislikedIds.includes(r.id));
+
+      const scored = availableRecipes.map(recipe => {
+        const matchedIngs = [];
+        const missingIngs = [];
+
+        recipe.ingredients.forEach(ing => {
+          if (isIngredientMatch(ing.name, selectedFridge)) {
+            matchedIngs.push(ing.name);
+          } else {
+            missingIngs.push(ing.name);
+          }
+        });
+
+        const total = recipe.ingredients.length;
+        const percent = Math.round((matchedIngs.length / total) * 100);
+        return { recipe, matchedIngs, missingIngs, percent };
+      })
+      .filter(item => item.matchedIngs.length > 0 && (item.missingIngs.length <= 2 || item.percent >= 50))
+      .sort((a, b) => b.percent - a.percent || a.missingIngs.length - b.missingIngs.length);
+
+      title.textContent = `Найдено подходящих блюд: ${scored.length}`;
+
+      if (scored.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-milk-200 rounded-3xl p-8 text-center text-sm text-graphite-600">
+            Пока не нашлось блюд с высокой долей совпадения. Добавьте ещё пару базовых продуктов (например, <b>яйца, картофель, гречку или сыр</b>).
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = scored.map(({ recipe, matchedIngs, missingIngs, percent }) => {
+        const typeLabel = recipe.type === 'breakfast' ? 'Завтрак' : recipe.type === 'lunch' ? 'Обед' : 'Ужин';
+        const isFull = missingIngs.length === 0;
+
+        return `
+          <div onclick="openRecipeModal('${recipe.id}', 1)"
+            class="cursor-pointer bg-white border border-milk-200 hover:border-sage-400 rounded-3xl p-4 shadow-card flex flex-col justify-between gap-3 transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-milk-100 text-graphite-800">${typeLabel}</span>
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${
+                  isFull ? 'bg-sage-500 text-white' : 'bg-sage-100 text-sage-700'
+                }">
+                  ${isFull ? 'Всё есть (100%)' : `Совпадение ${percent}%`}
+                </span>
+              </div>
+
+              <h4 class="font-display font-bold text-base text-graphite-900 leading-snug">${recipe.title}</h4>
+
+              <!-- Зелёные бейджи: что есть, серые: чего не хватает -->
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                ${matchedIngs.map(m => `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sage-50 text-sage-700">✓ ${m}</span>`).join('')}
+                ${missingIngs.map(miss => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-milk-100 text-graphite-600">+ ${miss}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-milk-100 flex items-center justify-between" onclick="event.stopPropagation()">
+              <span class="text-xs font-semibold text-graphite-600 inline-flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${recipe.time} мин
+              </span>
+              <button onclick="openAssignModal('${recipe.id}')"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-500 text-sage-700 hover:text-white text-xs font-bold transition">
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> Поставить в меню
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openAssignModal = function (recipeId) {
+      assigningRecipeId = recipeId;
+      const recipe = getRecipeById(recipeId);
+      document.getElementById('assign-recipe-title').textContent = recipe.title;
+      document.getElementById('assign-meal').value = recipe.type;
+      const modal = document.getElementById('assign-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeAssignModal = function () {
+      const modal = document.getElementById('assign-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.confirmAssignToWeek = function () {
+      if (!assigningRecipeId) return;
+      const dayIdx = parseInt(document.getElementById('assign-day').value, 10);
+      const mealType = document.getElementById('assign-meal').value;
+
+      if (mealType === 'breakfast') {
+        appState.weekPlan[dayIdx].breakfast = assigningRecipeId;
+      } else {
+        const targetGroupId = appState.weekPlan[dayIdx][mealType].groupId;
+        appState.weekPlan.forEach(d => {
+          if (d[mealType] && d[mealType].groupId === targetGroupId) {
+            d[mealType].id = assigningRecipeId;
+          }
+        });
+      }
+
+      saveState();
+      refreshAllViews();
+      closeAssignModal();
+      switchTab('week');
+      showToast('Блюдо поставлено в расписание недели!');
+    };
+
+    // ==================== ВКЛАДКА 3: СПИСОК ПОКУПОК ====================
+    /**
+     * Считает продукты строго на дни ПЕРВОЙ готовки (dayNum === 1) с учётом totalDays и количества порций.
+     * Дни «доедания» (dayNum > 1) не дублируются!
+     */
+    function buildAggregatedShoppingList() {
+      const map = new Map();
+      const servingsRatio = appState.servings / 2;
+
+      appState.weekPlan.forEach(day => {
+        // Завтрак готовится каждый день (множитель 1 день)
+        if (day.breakfast) {
+          addRecipeIngredientsToMap(getRecipeById(day.breakfast), 1 * servingsRatio, map);
+        }
+        // Обед и ужин считаем ТОЛЬКО в день первой готовки (dayNum === 1), умножая на totalDays блока
+        if (day.lunch && day.lunch.dayNum === 1) {
+          addRecipeIngredientsToMap(getRecipeById(day.lunch.id), day.lunch.totalDays * servingsRatio, map);
+        }
+        if (day.dinner && day.dinner.dayNum === 1) {
+          addRecipeIngredientsToMap(getRecipeById(day.dinner.id), day.dinner.totalDays * servingsRatio, map);
+        }
+      });
+
+      const items = Array.from(map.values()).map(item => ({
+        ...item,
+        amount: Math.round(item.amount * 10) / 10,
+        checked: appState.shoppingState.checkedKeys.includes(item.key)
+      }));
+
+      appState.shoppingState.customItems.forEach(c => {
+        items.push({
+          key: c.id,
+          name: c.name,
+          amount: null,
+          unit: '',
+          cat: c.cat || 'Прочее',
+          isCustom: true,
+          checked: !!c.checked
+        });
+      });
+
+      return items;
+    }
+
+    function addRecipeIngredientsToMap(recipe, factor, map) {
+      recipe.ingredients.forEach(ing => {
+        const key = `${ing.name.toLowerCase().trim()}__${ing.unit.toLowerCase().trim()}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            name: ing.name,
+            amount: 0,
+            unit: ing.unit,
+            cat: SHOP_CATEGORIES.includes(ing.cat) ? ing.cat : 'Прочее',
+            isCustom: false
+          });
+        }
+        map.get(key).amount += (Number(ing.amount) || 0) * factor;
+      });
+    }
+
+    function renderShoppingList() {
+      const items = buildAggregatedShoppingList();
+      const uncheckedCount = items.filter(i => !i.checked).length;
+
+      document.querySelectorAll('.shop-count-badge').forEach(b => {
+        b.textContent = uncheckedCount;
+      });
+
+      const grid = document.getElementById('shopping-grid');
+      if (!grid) return;
+
+      grid.innerHTML = SHOP_CATEGORIES.map(category => {
+        const catItems = items.filter(i => i.cat === category);
+        if (catItems.length === 0) return '';
+
+        catItems.sort((a, b) => Number(a.checked) - Number(b.checked));
+
+        return `
+          <div class="bg-white border border-milk-200 rounded-3xl p-4 sm:p-5 shadow-card space-y-3">
+            <div class="flex items-center justify-between border-b border-milk-100 pb-2.5">
+              <h3 class="font-display font-bold text-base text-graphite-900">${category}</h3>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-milk-100 text-graphite-700">
+                ${catItems.filter(i => !i.checked).length} / ${catItems.length}
+              </span>
+            </div>
+
+            <ul class="space-y-1.5">
+              ${catItems.map(item => `
+                <li onclick="toggleShoppingItem('${item.key}', ${item.isCustom})"
+                  class="cursor-pointer flex items-center justify-between gap-2.5 p-2.5 rounded-2xl hover:bg-milk-50 active:bg-milk-100 transition select-none ${
+                    item.checked ? 'opacity-50' : ''
+                  }">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-6 h-6 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${
+                      item.checked ? 'bg-sage-500 border-sage-500 text-white' : 'border-milk-300 bg-white'
+                    }">
+                      ${item.checked ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                    </div>
+                    <span class="text-sm font-medium text-graphite-800 leading-snug ${item.checked ? 'line-through' : ''}">
+                      ${item.name}
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${item.amount !== null
+                      ? `<span class="text-xs font-bold text-sage-700 bg-sage-50 px-2.5 py-1 rounded-xl">${item.amount} ${item.unit}</span>`
+                      : `<button onclick="deleteCustomShoppingItem('${item.key}', event)" class="text-graphite-600/50 hover:text-oat-600 p-1.5"><i data-lucide="x" class="w-4 h-4"></i></button>`
+                    }
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleShoppingItem = function (key, isCustom) {
+      if (isCustom) {
+        const found = appState.shoppingState.customItems.find(i => i.id === key);
+        if (found) found.checked = !found.checked;
+      } else {
+        const idx = appState.shoppingState.checkedKeys.indexOf(key);
+        if (idx > -1) appState.shoppingState.checkedKeys.splice(idx, 1);
+        else appState.shoppingState.checkedKeys.push(key);
+      }
+      saveState();
+      renderShoppingList();
+      lucide.createIcons();
+    };
+
+    window.addCustomShoppingItem = function () {
+      const nameInput = document.getElementById('custom-shop-name');
+      const catSelect = document.getElementById('custom-shop-cat');
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      appState.shoppingState.customItems.push({
+        id: `custom_shop_${Date.now()}`,
+        name,
+        cat: catSelect.value,
+        checked: false
+      });
+
+      nameInput.value = '';
+      saveState();
+      renderShoppingList();
+      lucide.createIcons();
+      showToast('Добавлено в список покупок');
+    };
+
+    window.deleteCustomShoppingItem = function (id, event) {
+      if (event) event.stopPropagation();
+      appState.shoppingState.customItems = appState.shoppingState.customItems.filter(i => i.id !== id);
+      saveState();
+      renderShoppingList();
+      lucide.createIcons();
+    };
+
+    window.clearCheckedShopping = function () {
+      const hadCustom = appState.shoppingState.customItems.some(i => i.checked);
+      appState.shoppingState.customItems = appState.shoppingState.customItems.filter(i => !i.checked);
+      if (!hadCustom && appState.shoppingState.checkedKeys.length > 0) {
+        appState.shoppingState.checkedKeys = [];
+        showToast('Отметки с продуктов недели сброшены');
+      } else {
+        showToast('Купленные ручные пункты удалены');
+      }
+      saveState();
+      renderShoppingList();
+      lucide.createIcons();
+    };
+
+    window.copyShoppingList = function () {
+      const items = buildAggregatedShoppingList().filter(i => !i.checked);
+      if (items.length === 0) {
+        showToast('Все продукты уже куплены!');
+        return;
+      }
+
+      const lines = [`🛒 Список покупок на неделю (${getServingsLabel(appState.servings)}):\n`];
+      SHOP_CATEGORIES.forEach(cat => {
+        const catItems = items.filter(i => i.cat === cat);
+        if (catItems.length > 0) {
+          lines.push(`▪ ${cat}:`);
+          catItems.forEach(i => {
+            lines.push(`  — ${i.name}${i.amount !== null ? ` (${i.amount} ${i.unit})` : ''}`);
+          });
+          lines.push('');
+        }
+      });
+
+      copyTextToClipboard(lines.join('\n').trim(), 'Список скопирован! Можно вставить в Telegram или WhatsApp.');
+    };
+
+    // ==================== ВКЛАДКА 4: БАЗА РЕЦЕПТОВ ====================
+    window.setRecipeFilter = function (filter) {
+      currentRecipeFilter = filter;
+      renderRecipesDatabase();
+      lucide.createIcons();
+    };
+
+    window.renderRecipesDatabase = function () {
+      const all = getAllRecipes();
+      document.getElementById('total-recipes-header').textContent = all.length;
+      document.getElementById('count-all').textContent = all.length;
+      document.getElementById('count-liked').textContent = appState.likedIds.length;
+      document.getElementById('count-breakfast').textContent = all.filter(r => r.type === 'breakfast').length;
+      document.getElementById('count-lunch').textContent = all.filter(r => r.type === 'lunch').length;
+      document.getElementById('count-dinner').textContent = all.filter(r => r.type === 'dinner').length;
+      document.getElementById('count-disliked').textContent = appState.dislikedIds.length;
+
+      document.querySelectorAll('.rec-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === currentRecipeFilter) {
+          btn.classList.add('bg-graphite-800', 'text-white');
+          btn.classList.remove('bg-white', 'text-graphite-700', 'border', 'border-milk-200');
+        } else {
+          btn.classList.remove('bg-graphite-800', 'text-white');
+          btn.classList.add('bg-white', 'text-graphite-700', 'border', 'border-milk-200');
+        }
+      });
+
+      const query = (document.getElementById('recipe-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = all.filter(r => {
+        if (currentRecipeFilter === 'liked' && !appState.likedIds.includes(r.id)) return false;
+        if (currentRecipeFilter === 'disliked' && !appState.dislikedIds.includes(r.id)) return false;
+        if (['breakfast', 'lunch', 'dinner'].includes(currentRecipeFilter) && r.type !== currentRecipeFilter) return false;
+        if (query) {
+          const inTitle = r.title.toLowerCase().includes(query);
+          const inIngs = r.ingredients.some(i => i.name.toLowerCase().includes(query));
+          if (!inTitle && !inIngs) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('recipes-db-grid');
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-milk-200 rounded-3xl p-8 text-center text-sm text-graphite-600">
+            В этой категории пока нет блюд.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(recipe => {
+        const typeLabel = recipe.type === 'breakfast' ? 'Завтрак' : recipe.type === 'lunch' ? 'Обед' : 'Ужин';
+        const isLiked = appState.likedIds.includes(recipe.id);
+        const isDisliked = appState.dislikedIds.includes(recipe.id);
+
+        return `
+          <div onclick="openRecipeModal('${recipe.id}', 1)"
+            class="cursor-pointer bg-white border border-milk-200 hover:border-sage-400 rounded-3xl p-4 shadow-card flex flex-col justify-between gap-3 transition ${
+              isDisliked ? 'opacity-70 bg-milk-100/60' : ''
+            }">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-milk-100 text-graphite-800">${typeLabel}</span>
+                  ${recipe.isCustom ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-oat-50 text-oat-600">Мой рецепт</span>' : ''}
+                  ${recipe.isEdited && !recipe.isCustom ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-oat-100 text-oat-600">Состав изменён</span>' : ''}
+                </div>
+                <span class="text-xs font-semibold text-graphite-600 inline-flex items-center gap-1 shrink-0">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${recipe.time} мин
+                </span>
+              </div>
+
+              <h4 class="font-display font-bold text-base text-graphite-900 leading-snug">${recipe.title}</h4>
+              <p class="text-[11px] font-semibold text-sage-700">${recipe.benefit || ''}</p>
+              <p class="text-xs text-graphite-600 line-clamp-2">
+                ${recipe.ingredients.map(i => i.name).join(', ')}
+              </p>
+            </div>
+
+            <div class="pt-2.5 border-t border-milk-100 flex items-center justify-between" onclick="event.stopPropagation()">
+              ${isDisliked
+                ? `<button onclick="restoreDisliked('${recipe.id}')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sage-500 text-white text-xs font-bold hover:bg-sage-600 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Вернуть в меню
+                   </button>`
+                : `<div class="flex items-center gap-1.5">
+                    <button onclick="toggleLike('${recipe.id}', event)"
+                      class="w-9 h-9 rounded-xl flex items-center justify-center border transition ${
+                        isLiked ? 'text-oat-600 bg-oat-50 border-oat-400/50' : 'text-graphite-600/70 bg-milk-50 border-milk-200'
+                      }">
+                      <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-current' : ''}"></i>
+                    </button>
+                    <button onclick="dislikeRecipe('${recipe.id}', event)"
+                      title="Не предлагать"
+                      class="w-9 h-9 rounded-xl flex items-center justify-center text-graphite-600/60 hover:text-graphite-900 bg-milk-50 border border-milk-200 transition">
+                      <i data-lucide="thumbs-down" class="w-4 h-4"></i>
+                    </button>
+                  </div>`
+              }
+
+              <div class="flex items-center gap-1.5">
+                ${recipe.isCustom
+                  ? `<button onclick="deleteCustomRecipe('${recipe.id}')" title="Удалить свой рецепт" class="w-9 h-9 rounded-xl flex items-center justify-center text-oat-600 bg-oat-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
+                  : ''
+                }
+                <button onclick="openAssignModal('${recipe.id}')" class="px-3.5 py-2 rounded-xl bg-milk-100 hover:bg-sage-500 text-graphite-800 hover:text-white text-xs font-bold transition">
+                  + В меню
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    // ==================== ДОБАВЛЕНИЕ СВОЕГО РЕЦЕПТА ====================
+    window.openAddRecipeModal = function () {
+      document.getElementById('new-rec-title').value = '';
+      document.getElementById('new-rec-time').value = '25';
+      document.getElementById('new-rec-benefit').value = 'Белок и энергия • ~320 ккал';
+      document.getElementById('new-rec-steps').value = '';
+      const container = document.getElementById('new-rec-ingredients');
+      container.innerHTML = '';
+      addIngredientRow();
+      addIngredientRow();
+      addIngredientRow();
+
+      const modal = document.getElementById('add-recipe-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeAddRecipeModal = function () {
+      const modal = document.getElementById('add-recipe-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    window.addIngredientRow = function () {
+      const container = document.getElementById('new-rec-ingredients');
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-12 gap-1.5 items-center ing-row';
+      row.innerHTML = `
+        <input type="text" placeholder="Продукт" class="col-span-5 px-2.5 py-2 rounded-xl bg-white border border-milk-200 text-xs ing-name" />
+        <input type="number" placeholder="Кол-во" value="100" class="col-span-2 px-2 py-2 rounded-xl bg-white border border-milk-200 text-xs ing-amount" />
+        <input type="text" placeholder="г/шт" value="г" class="col-span-2 px-2 py-2 rounded-xl bg-white border border-milk-200 text-xs ing-unit" />
+        <select class="col-span-3 px-1.5 py-2 rounded-xl bg-white border border-milk-200 text-[11px] ing-cat">
+          <option value="Овощи и зелень">Овощи</option>
+          <option value="Мясо и птица">Мясо/рыба</option>
+          <option value="Молочные продукты и яйца">Молочное</option>
+          <option value="Бакалея и крупы">Бакалея</option>
+          <option value="Прочее">Прочее</option>
+        </select>
+      `;
+      container.appendChild(row);
+    };
+
+    window.saveCustomRecipe = function () {
+      const title = document.getElementById('new-rec-title').value.trim();
+      const type = document.getElementById('new-rec-type').value;
+      const time = parseInt(document.getElementById('new-rec-time').value, 10) || 20;
+      const benefit = document.getElementById('new-rec-benefit').value.trim() || 'Домашний рецепт';
+      const stepsRaw = document.getElementById('new-rec-steps').value.trim();
+
+      if (!title) {
+        showToast('Введите название блюда');
+        return;
+      }
+
+      const ingredients = [];
+      document.querySelectorAll('#new-rec-ingredients .ing-row').forEach(row => {
+        const name = row.querySelector('.ing-name').value.trim();
+        const amount = parseFloat(row.querySelector('.ing-amount').value) || 1;
+        const unit = row.querySelector('.ing-unit').value.trim() || 'шт';
+        const cat = row.querySelector('.ing-cat').value;
+        if (name) {
+          ingredients.push({ name, amount, unit, cat });
+        }
+      });
+
+      if (ingredients.length === 0) {
+        showToast('Добавьте хотя бы один ингредиент');
+        return;
+      }
+
+      const steps = stepsRaw
+        ? stepsRaw.split('\n').map(s => s.trim()).filter(Boolean)
+        : ['Подготовьте ингредиенты и приготовьте блюдо привычным способом.'];
+
+      const newRecipe = {
+        id: `custom_${Date.now()}`,
+        title,
+        type,
+        time,
+        benefit,
+        isCustom: true,
+        ingredients,
+        steps
+      };
+
+      appState.customRecipes.unshift(newRecipe);
+      appState.likedIds.push(newRecipe.id);
+      saveState();
+
+      closeAddRecipeModal();
+      renderRecipesDatabase();
+      lucide.createIcons();
+      showToast('Ваш рецепт сохранён и добавлен в любимые!');
+    };
+
+    window.deleteCustomRecipe = function (id) {
+      appState.customRecipes = appState.customRecipes.filter(r => r.id !== id);
+      appState.likedIds = appState.likedIds.filter(lid => lid !== id);
+      appState.weekPlan.forEach(day => {
+        if (day.breakfast === id) day.breakfast = pickWeightedRecipe('breakfast').id;
+        if (day.lunch && day.lunch.id === id) day.lunch.id = pickWeightedRecipe('lunch').id;
+        if (day.dinner && day.dinner.id === id) day.dinner.id = pickWeightedRecipe('dinner').id;
+      });
+      saveState();
+      refreshAllViews();
+      showToast('Рецепт удалён');
+    };
+  </script>
+</body>
+</html>
