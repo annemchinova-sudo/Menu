@@ -3957,8 +3957,7 @@
       return;
     }
     const titleLabel = items[0].sourceLabel || 'Праздник и кухни мира';
-    const lines = [`🎉 Список покупок — ${titleLabel}:
-`];
+    const lines = [`🎉 Список покупок — ${titleLabel}:\n`];
     CATEGORIES.forEach(cat => {
       const sub = items.filter(i => i.category === cat);
       if (sub.length) {
@@ -3967,8 +3966,7 @@
         lines.push('');
       }
     });
-    copyFallback(lines.join('
-').trim(), 'Список для праздника / кухонь мира скопирован!');
+    copyFallback(lines.join('\n').trim(), 'Список для праздника / кухонь мира скопирован!');
   }
 
   function toggleShopItem(key, isCustom) {
