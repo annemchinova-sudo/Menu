@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Домашнее меню — Умный конструктор для мамы и дочки</title>
+  <title>Домашнее меню — Умный конструктор меню и списка покупок</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1038,7 +1038,6 @@
         </div>
         <div style="min-width:0;">
           <div class="brand-title font-head">Домашнее меню</div>
-          <div class="brand-sub">Мама и дочка • <span id="header-srv-text">2 порции</span></div>
         </div>
       </div>
 
@@ -2061,7 +2060,22 @@
   ];
 
   // ==================== ХРАНИЛИЩЕ И СОСТОЯНИЕ ====================
-  const STORAGE_KEY = 'domashnee_menu_v6';
+  // Полностью автономное локальное хранилище (localStorage) в браузере каждого пользователя:
+  // данные, меню, лайки, скрытые блюда и рецепты сохраняются строго на устройстве того, кто открыл сайт.
+  const PROFILE_ID_KEY = 'domashnee_menu_profile_id';
+  function getLocalProfileId() {
+    try {
+      let pid = localStorage.getItem(PROFILE_ID_KEY);
+      if (!pid) {
+        pid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem(PROFILE_ID_KEY, pid);
+      }
+      return pid;
+    } catch (e) {
+      return 'local_session';
+    }
+  }
+  const STORAGE_KEY = 'domashnee_menu_v7_' + getLocalProfileId();
 
   let state = {
     servings: 2,
@@ -2095,7 +2109,11 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      let raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw && localStorage.getItem('domashnee_menu_v6')) {
+        raw = localStorage.getItem('domashnee_menu_v6');
+        localStorage.setItem(STORAGE_KEY, raw);
+      }
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
@@ -2191,12 +2209,12 @@
   }
 
   function shareApp() {
-    const url = window.location.href;
+    const cleanUrl = window.location.origin + window.location.pathname;
     const text = 'Домашнее меню — умный конструктор меню, списка покупок и праздничного стола';
     if (navigator.share) {
-      navigator.share({ title: 'Домашнее меню', text, url }).catch(() => {});
+      navigator.share({ title: 'Домашнее меню', text, url: cleanUrl }).catch(() => {});
     } else {
-      copyFallback(url, 'Ссылка на приложение скопирована!');
+      copyFallback(cleanUrl, 'Чистая ссылка скопирована! У друга откроется его личное меню.');
     }
   }
 
