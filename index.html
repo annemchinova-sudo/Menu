@@ -1560,9 +1560,10 @@
   ];
 
   const QUICK_FRIDGE_TAGS = [
-    'курица', 'индейка', 'фарш', 'яйца', 'молоко', 'творог',
-    'сыр', 'сметана', 'картофель', 'морковь', 'лук', 'помидоры',
-    'кабачок', 'брокколи', 'гречка', 'рис', 'макароны', 'рыба', 'лосось', 'креветки'
+    'курица', 'индейка', 'говядина', 'свинина', 'кролик', 'печень', 'фарш',
+    'яйца', 'молоко', 'творог', 'сыр', 'сметана',
+    'картофель', 'морковь', 'лук', 'помидоры', 'кабачок', 'брокколи',
+    'гречка', 'рис', 'макароны', 'рыба', 'горбуша', 'судак', 'скумбрия', 'хек', 'лосось', 'кальмары', 'креветки'
   ];
 
   const WORLD_CUISINES = [
@@ -1582,8 +1583,13 @@
     { keys: ['индейк'], hints: ['Куриное филе', 'Куриное бедро без кости', 'Нежирная говядина'] },
     { keys: ['куриц', 'курин'], hints: ['Филе индейки', 'Филе белой рыбы', 'Говядина'] },
     { keys: ['фарш'], hints: ['Фарш из индейки', 'Куриный фарш', 'Говяжий фарш'] },
-    { keys: ['треск', 'минта', 'рыб'], hints: ['Филе судака', 'Филе горбуши', 'Куриное филе'] },
-    { keys: ['лосос'], hints: ['Форель слабосолёная', 'Горбуша запечённая', 'Креветки'] },
+    { keys: ['говядин', 'телятин'], hints: ['Нежирная свинина (вырезка)', 'Филе индейки', 'Кролик'] },
+    { keys: ['свинин'], hints: ['Филе индейки', 'Говядина', 'Куриное бедро'] },
+    { keys: ['кролик'], hints: ['Филе индейки', 'Куриное бедро', 'Телятина'] },
+    { keys: ['печен'], hints: ['Куриная печень', 'Печень индейки', 'Говяжья печень'] },
+    { keys: ['треск', 'минта', 'хек', 'судак', 'рыб'], hints: ['Филе судака', 'Филе хека', 'Филе горбуши', 'Треска'] },
+    { keys: ['лосос', 'форел', 'горбуш', 'скумбри'], hints: ['Филе горбуши', 'Форель', 'Скумбрия', 'Филе судака'] },
+    { keys: ['кальмар'], hints: ['Креветки очищенные', 'Филе судака', 'Куриное филе'] },
     { keys: ['гречк'], hints: ['Рис басмати', 'Булгур', 'Киноа'] },
     { keys: ['рис'], hints: ['Гречневая крупа', 'Булгур', 'Перловка'] },
     { keys: ['макарон', 'спагетти', 'вермишел'], hints: ['Безглютеновые макароны', 'Рис', 'Гречка'] },
@@ -2157,6 +2163,236 @@
         { name: 'Мёд и корица', amount: 1, unit: 'ч.л.', category: 'Специи и прочее' }
       ],
       steps: ['Вырежьте сердцевину у яблок, наполните творогом с орехами, мёдом и корицей.', 'Запекайте 25 минут при 180 °C.']
+    },
+
+    // --- ДОПОЛНИТЕЛЬНЫЕ ОБЕДЫ: НА КАЖДЫЙ ДЕНЬ (ГОВЯДИНА, ТЕЛЯТИНА, СВИНИНА, КРОЛИК, ПЕЧЕНЬ, РЫБА) ---
+    {
+      id: 'l10', type: 'lunch', level: 'simple', protein: 'beef', title: 'Говяжий суп с перловкой и овощами (Рассольник домашний)', time: 50,
+      benefit: 'Наваристый домашний суп с железом и клетчаткой на 2–3 дня',
+      ingredients: [
+        { name: 'Говядина (мякоть)', amount: 120, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Перловая крупа', amount: 30, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Картофель', amount: 85, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Огурцы солёные или малосольные', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сметана 15%', amount: 20, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Отварите говядину с заранее промытой перловкой 35 минут.', 'Добавьте кубики картофеля, морковь и мелко нарезанные огурцы, варите ещё 15 минут. Подавайте со сметаной.']
+    },
+    {
+      id: 'l11', type: 'lunch', level: 'simple', protein: 'veal', title: 'Тушёная телятина с овощами и гречкой', time: 45,
+      benefit: 'Мягкое нежное мясо, богатое гемовым железом',
+      ingredients: [
+        { name: 'Телятина (мякоть)', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Гречневая крупа', amount: 65, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Морковь', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Лук репчатый', amount: 25, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Нарежьте телятину небольшими кусочками и потушите с луком и морковью в небольшом количестве воды 35 минут до мягкости.', 'Подавайте с рассыпчатой отварной гречкой.']
+    },
+    {
+      id: 'l12', type: 'lunch', level: 'simple', protein: 'rabbit', title: 'Кролик, тушённый в сметане с картофелем', time: 50,
+      benefit: 'Диетическое гипоаллергенное мясо с нежной сливочной подливкой',
+      ingredients: [
+        { name: 'Мясо кролика (филе или кусочки)', amount: 140, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Картофель', amount: 150, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сметана 15%', amount: 35, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Морковь', amount: 35, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Выложите кусочки кролика в сотейник, добавьте морковь и воду, тушите 30 минут.', 'Добавьте крупно нарезанный картофель и сметану, готовьте под крышкой ещё 20 минут.']
+    },
+    {
+      id: 'l13', type: 'lunch', level: 'simple', protein: 'pork', title: 'Нежная свиная вырезка с булгуром и овощами', time: 35,
+      benefit: 'Постная свинина без лишнего жира с ароматным гарниром',
+      ingredients: [
+        { name: 'Свиная вырезка', amount: 125, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Булгур', amount: 65, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Перец болгарский', amount: 40, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь', amount: 30, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Нарежьте свиную вырезку медальонами, обжарьте по 3 минуты и потушите с овощами 12 минут.', 'Отварите булгур до готовности.']
+    },
+    {
+      id: 'l14', type: 'lunch', level: 'simple', protein: 'fish_white', title: 'Уха домашняя из судака с картофелем и зеленью', time: 30,
+      benefit: 'Прозрачный ароматный рыбный суп без мелких костей',
+      ingredients: [
+        { name: 'Филе судака', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Картофель', amount: 100, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Лук репчатый', amount: 20, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Отварите кубики картофеля, морковь и луковицу 12 минут.', 'Добавьте крупные кусочки филе судака, варите 8 минут и посыпьте свежим укропом.']
+    },
+    {
+      id: 'l15', type: 'lunch', level: 'simple', protein: 'offal', title: 'Бефстроганов из куриной печени в сметане с рисом', time: 25,
+      benefit: 'Рекордсмен по содержанию железа и витамина А, готовится за 20 минут',
+      ingredients: [
+        { name: 'Печень куриная или индейки', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Сметана 15%', amount: 35, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Лук репчатый', amount: 25, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Рис басмати', amount: 65, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Обжарьте кусочки печени с луком 5 минут, добавьте сметану и потушите под крышкой 7 минут.', 'Подавайте с отварным рисом.']
+    },
+
+    // --- ДОПОЛНИТЕЛЬНЫЕ ОБЕДЫ: С ИЗЮМИНКОЙ / МИРОВАЯ КУХНЯ ---
+    {
+      id: 'li7', type: 'lunch', level: 'interesting', protein: 'beef', cuisine: 'Грузинская', title: 'Харчо с нежной говядиной, рисом и грецкими орехами', time: 55,
+      benefit: 'Ароматный грузинский суп с умеренной пряностью для всей семьи',
+      ingredients: [
+        { name: 'Говядина (мякоть)', amount: 125, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Рис круглозёрный', amount: 35, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Помидоры протёртые', amount: 60, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Грецкие орехи', amount: 12, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Хмели-сунели и зелень', amount: 4, unit: 'г', category: 'Специи и прочее' }
+      ],
+      steps: ['Сварите бульон из говядины (40 минут), добавьте промытый рис.', 'Через 10 минут добавьте томаты, измельчённые грецкие орехи и хмели-сунели, проварите ещё 7 минут.']
+    },
+    {
+      id: 'li8', type: 'lunch', level: 'interesting', protein: 'fish_red', cuisine: 'Французская', title: 'Форель, запечённая в пергаменте (ан папийот) с овощами', time: 25,
+      benefit: 'Изысканный французский способ готовки в собственном соку',
+      ingredients: [
+        { name: 'Филе форели', amount: 135, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Кабачок', amount: 70, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры черри', amount: 55, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Масло сливочное', amount: 8, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Выложите на лист пергамента тонкие кружочки кабачка, сверху филе форели, черри и кусочек масла.', 'Заверните конвертом и запекайте 18 минут при 190 °C.']
+    },
+    {
+      id: 'li9', type: 'lunch', level: 'interesting', protein: 'veal', cuisine: 'Итальянская', title: 'Оссобуко по-домашнему из телятины с овощами', time: 55,
+      benefit: 'Томлёная телятина с ароматным соусом из моркови и томатов',
+      ingredients: [
+        { name: 'Телятина', amount: 140, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Морковь', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры протёртые', amount: 65, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Картофель', amount: 120, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Обжарьте кусочки телятины до румяности, добавьте морковь и томаты, томите под крышкой 45 минут.', 'Подавайте с отварным картофелем или пюре.']
+    },
+
+    // --- ДОПОЛНИТЕЛЬНЫЕ УЖИНЫ: НА КАЖДЫЙ ДЕНЬ ---
+    {
+      id: 'd10', type: 'dinner', level: 'simple', protein: 'offal', title: 'Нежные печёночные оладьи со сметаной', time: 25,
+      benefit: 'Воздушные оладушки из печени, которые с удовольствием едят даже дети',
+      ingredients: [
+        { name: 'Печень куриная или говяжья', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Яйцо куриное', amount: 0.5, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Морковь', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Мука пшеничная или овсяная', amount: 15, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Сметана 15%', amount: 25, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Измельчите печень в блендере с яйцом, натёртой морковью и мукой.', 'Выпекайте небольшие оладьи по 2–3 минуты с каждой стороны, подавайте со сметаной.']
+    },
+    {
+      id: 'd11', type: 'dinner', level: 'simple', protein: 'fish_red', title: 'Горбуша, запечённая под шубкой из помидоров и сыра', time: 30,
+      benefit: 'Сочная красная рыба, которая не пересыхает в духовке',
+      ingredients: [
+        { name: 'Филе горбуши', amount: 135, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Помидоры', amount: 55, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр твёрдый', amount: 25, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Сметана 15%', amount: 15, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Выложите филе горбуши в форму, смажьте сметаной, сверху положите кружочки помидоров и тёртый сыр.', 'Запекайте 22 минуты при 185 °C.']
+    },
+    {
+      id: 'd12', type: 'dinner', level: 'simple', protein: 'fish_white', title: 'Хек, тушённый с морковью и луком в томатной подливке', time: 30,
+      benefit: 'Классическая мягкая рыба как в детстве, без единой косточки',
+      ingredients: [
+        { name: 'Филе хека', amount: 140, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Морковь', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Лук репчатый', amount: 25, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Томатная паста', amount: 10, unit: 'г', category: 'Специи и прочее' },
+        { name: 'Картофель', amount: 110, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Потушите тёртую морковь с луком и томатной пастой 5 минут, сверху выложите кусочки хека и тушите под крышкой 15 минут.', 'На гарнир отварите картофель.']
+    },
+    {
+      id: 'd13', type: 'dinner', level: 'simple', protein: 'fish_red', title: 'Запечённая скумбрия с лимоном и картофельными дольками', time: 35,
+      benefit: 'Максимум Омега-3 и витамина D при минимуме усилий',
+      ingredients: [
+        { name: 'Скумбрия свежемороженая (филе)', amount: 140, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Картофель', amount: 130, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Лимон', amount: 0.25, unit: 'шт', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Сбрызните филе скумбрии лимонным соком, выложите на противень вместе с дольками картофеля.', 'Запекайте 30 минут при 190 °C.']
+    },
+    {
+      id: 'd14', type: 'dinner', level: 'simple', protein: 'beef', title: 'Паровые или запечённые говяжьи котлеты с гречкой', time: 35,
+      benefit: 'Сочные домашние котлеты на 2–3 дня',
+      ingredients: [
+        { name: 'Фарш говяжий', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Кабачок или картофель тёртый (для сочности)', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Гречневая крупа', amount: 60, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Смешайте говяжий фарш с мелко натёртым кабачком, сформируйте котлеты и запеките 25 минут при 190 °C.', 'Подавайте с отварной гречкой.']
+    },
+    {
+      id: 'd15', type: 'dinner', level: 'simple', protein: 'pork', title: 'Жаркое из свинины с картофелем и морковью в горшочке / сотейнике', time: 45,
+      benefit: 'Сытный домашний ужин в одной посуде на пару вечеров',
+      ingredients: [
+        { name: 'Свинина нежирная (окорок или вырезка)', amount: 125, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Картофель', amount: 150, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Лук репчатый', amount: 25, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Обжарьте кусочки свинины с луком и морковью 7 минут.', 'Добавьте кубики картофеля, залейте водой наполовину и тушите под крышкой 30 минут.']
+    },
+    {
+      id: 'd16', type: 'dinner', level: 'simple', protein: 'seafood', title: 'Кальмары, тушённые в сметанном соусе с рисом', time: 20,
+      benefit: 'Лёгкий чистый белок за 15 минут активной готовки',
+      ingredients: [
+        { name: 'Кальмары очищенные (тушки или кольца)', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Сметана 15%', amount: 35, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Рис басмати', amount: 60, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Нарежьте кальмары кольцами, прогрейте на сковороде со сметаной ровно 3–4 минуты, чтобы они остались мягкими.', 'Подавайте с отварным рисом.']
+    },
+
+    // --- ДОПОЛНИТЕЛЬНЫЕ УЖИНЫ: С ИЗЮМИНКОЙ / МИРОВАЯ КУХНЯ ---
+    {
+      id: 'di7', type: 'dinner', level: 'interesting', protein: 'beef', cuisine: 'Средиземноморская', title: 'Бефстроганов из говядины с шампиньонами и пюре', time: 35,
+      benefit: 'Нежные полоски говядины в сливочно-грибном соусе',
+      ingredients: [
+        { name: 'Говядина (вырезка или тонкий край)', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Шампиньоны', amount: 55, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сметана 15% или сливки', amount: 35, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Картофель', amount: 140, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Быстро обжарьте тонкие полоски говядины с грибами 5 минут, добавьте сметану и потушите под крышкой 15 минут.', 'Подавайте с картофельным пюре.']
+    },
+    {
+      id: 'di8', type: 'dinner', level: 'interesting', protein: 'fish_white', cuisine: 'Средиземноморская', title: 'Филе судака в сливочно-лимонном соусе с зелёным горошком', time: 25,
+      benefit: 'Нежнейшая белая рыба ресторанного уровня за 20 минут',
+      ingredients: [
+        { name: 'Филе судака', amount: 140, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Сливки 10%', amount: 45, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Горошек зелёный (замороженный)', amount: 50, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Рис или картофель', amount: 65, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Обжарьте филе судака по 3 минуты с каждой стороны, влейте сливки и добавьте зелёный горошек, прогрейте 4 минуты.', 'Подавайте с рисом или молодым картофелем.']
+    },
+    {
+      id: 'di9', type: 'dinner', level: 'interesting', protein: 'seafood', cuisine: 'Итальянская', title: 'Паста с кальмарами, черри и базиликом', time: 20,
+      benefit: 'Лёгкая итальянская паста с морепродуктами',
+      ingredients: [
+        { name: 'Спагетти или лингвини', amount: 70, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Кальмары очищенные', amount: 110, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Помидоры черри', amount: 65, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Масло оливковое', amount: 8, unit: 'мл', category: 'Специи и прочее' }
+      ],
+      steps: ['Отварите пасту аль денте.', 'Обжарьте кольца кальмаров с половинками черри на оливковом масле 3 минуты и перемешайте с пастой.']
+    },
+    {
+      id: 'di10', type: 'dinner', level: 'interesting', protein: 'rabbit', cuisine: 'Французская', title: 'Фрикасе из кролика с шампиньонами и тимьяном', time: 45,
+      benefit: 'Деликатесное французское рагу в нежном сливочном соусе',
+      ingredients: [
+        { name: 'Филе кролика', amount: 135, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Шампиньоны', amount: 55, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сливки 10%', amount: 50, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Рис басмати', amount: 60, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Потушите кусочки кролика с грибами и щепоткой тимьяна 30 минут, в конце влейте сливки и прогрейте 5 минут.', 'Подавайте с отварным рисом.']
     }
   ];
 
@@ -2673,7 +2909,22 @@
     return count;
   }
 
-  function pickRecipe(type, excludeIds = [], overrideLevel = null) {
+  function getRecipeProteinKey(rec) {
+    if (rec.protein) return rec.protein;
+    const txt = (rec.title + ' ' + (rec.ingredients || []).map(i => i.name).join(' ')).toLowerCase();
+    if (txt.includes('куриц') || txt.includes('курин')) return 'chicken';
+    if (txt.includes('индейк')) return 'turkey';
+    if (txt.includes('говядин') || txt.includes('телятин')) return 'beef';
+    if (txt.includes('свинин')) return 'pork';
+    if (txt.includes('кролик')) return 'rabbit';
+    if (txt.includes('печен')) return 'offal';
+    if (txt.includes('лосос') || txt.includes('форел') || txt.includes('горбуш') || txt.includes('скумбри')) return 'fish_red';
+    if (txt.includes('треск') || txt.includes('минта') || txt.includes('судак') || txt.includes('хек') || txt.includes('рыб')) return 'fish_white';
+    if (txt.includes('кревет') || txt.includes('кальмар')) return 'seafood';
+    return 'other';
+  }
+
+  function pickRecipe(type, excludeIds = [], overrideLevel = null, avoidProteins = []) {
     const targetLevel = overrideLevel || state.complexity;
     const notDisliked = getAllRecipes().filter(r => r.type === type && r.level !== 'festive' && !state.dislikedIds.includes(r.id));
 
@@ -2683,6 +2934,14 @@
     let pool = levelPool.filter(r => !excludeIds.includes(r.id));
     if (pool.length === 0) pool = levelPool;
     if (pool.length === 0) pool = BASE_RECIPES.filter(r => r.type === type);
+
+    // Стараемся чередовать виды мяса и рыбы, чтобы не было 3 куриных блюда подряд
+    if (avoidProteins && avoidProteins.length > 0 && type !== 'breakfast') {
+      const varied = pool.filter(r => !avoidProteins.includes(getRecipeProteinKey(r)));
+      if (varied.length > 0) {
+        pool = varied;
+      }
+    }
 
     const weighted = [];
     pool.forEach(r => {
@@ -2726,9 +2985,11 @@
     const lunchSpans = getSpansForMode(state.blockMode);
     let dayPtr = 0;
     const usedLunch = [];
+    const usedLunchProteins = [];
     lunchSpans.forEach((span, idx) => {
-      const rec = pickRecipe('lunch', usedLunch);
+      const rec = pickRecipe('lunch', usedLunch, null, usedLunchProteins);
       usedLunch.push(rec.id);
+      usedLunchProteins.push(getRecipeProteinKey(rec));
       const groupId = 'L_' + idx + '_' + Math.random().toString(36).slice(2, 7);
       for (let k = 0; k < span && dayPtr < 7; k++) {
         plan[dayPtr].lunch = { id: rec.id, groupId, dayNum: k + 1, totalDays: span };
@@ -2739,9 +3000,11 @@
     const dinnerSpans = getSpansForMode(state.blockMode);
     dayPtr = 0;
     const usedDinner = [];
+    const usedDinnerProteins = [];
     dinnerSpans.forEach((span, idx) => {
-      const rec = pickRecipe('dinner', usedDinner);
+      const rec = pickRecipe('dinner', usedDinner, null, usedDinnerProteins);
       usedDinner.push(rec.id);
+      usedDinnerProteins.push(getRecipeProteinKey(rec));
       const groupId = 'D_' + idx + '_' + Math.random().toString(36).slice(2, 7);
       for (let k = 0; k < span && dayPtr < 7; k++) {
         plan[dayPtr].dinner = { id: rec.id, groupId, dayNum: k + 1, totalDays: span };
