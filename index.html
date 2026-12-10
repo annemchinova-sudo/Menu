@@ -199,7 +199,7 @@
       background: var(--bg-subtle);
     }
 
-    /* Bottom Mobile Nav (6 вкладок, адаптивно под ширину экрана) */
+    /* Bottom Mobile Nav */
     .mobile-nav {
       position: fixed;
       bottom: 0;
@@ -2066,7 +2066,7 @@
   let state = {
     servings: 2,
     blockMode: '2-3',
-    complexity: 'simple', // 'simple' | 'interesting'
+    complexity: 'simple',
     weekPlan: [],
     prevWeekPlan: null,
     wishIngredients: [],
@@ -2085,13 +2085,12 @@
   let modalCtx = { recipeId: null, days: 1, servingsOverride: 2, editIdx: null, addingIng: false };
   let assignTargetId = null;
 
-  // Состояние вкладки "Праздник и мир"
   let specialState = {
-    mode: 'festive', // 'festive' | 'world'
+    mode: 'festive',
     cuisine: 'Все кухни мира',
     servings: 4,
     ingredients: [],
-    generatedItems: [] // [{ role, recipeId }]
+    generatedItems: []
   };
 
   function loadState() {
@@ -2154,6 +2153,14 @@
     if (n === 1) return '1 порция';
     if (n >= 2 && n <= 4) return n + ' порции';
     return n + ' порций';
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   // ==================== TOAST И ШАРИНГ ====================
@@ -2429,8 +2436,8 @@
     showToast('Продукт учтён для следующей генерации!');
   }
 
-  function removeWishIngredient(tag) {
-    state.wishIngredients = state.wishIngredients.filter(t => t !== tag);
+  function removeWishIngredient(idx) {
+    state.wishIngredients.splice(idx, 1);
     saveState();
     renderWishChips();
   }
@@ -2446,8 +2453,8 @@
     const clearBtn = document.getElementById('btn-clear-wishes');
     if (!wrap) return;
     if (clearBtn) clearBtn.style.display = state.wishIngredients.length ? 'inline-block' : 'none';
-    wrap.innerHTML = state.wishIngredients.map(t => `
-      <button type="button" class="ing-chip wish-chip" onclick="removeWishIngredient('${t.replace(/'/g, "\'")}')">✓ ${t} ✕</button>
+    wrap.innerHTML = state.wishIngredients.map((t, idx) => `
+      <button type="button" class="ing-chip wish-chip" onclick="removeWishIngredient(${idx})">✓ ${escHtml(t)} ✕</button>
     `).join('');
   }
 
@@ -2597,8 +2604,8 @@
           ${cookBadgeHtml}
         </div>
 
-        <div class="meal-title">${recipe.title}</div>
-        <div class="meal-meta">${recipe.benefit || 'Простой домашний рецепт'}</div>
+        <div class="meal-title">${escHtml(recipe.title)}</div>
+        <div class="meal-meta">${escHtml(recipe.benefit || 'Простой домашний рецепт')}</div>
 
         <div class="meal-footer">
           <span class="time-pill">⏱ ${recipe.time} мин</span>
@@ -2644,8 +2651,8 @@
     renderSpecialTab();
   }
 
-  function removeSpecialIngredient(tag) {
-    specialState.ingredients = specialState.ingredients.filter(t => t !== tag);
+  function removeSpecialIngredient(idx) {
+    specialState.ingredients.splice(idx, 1);
     renderSpecialTab();
   }
 
@@ -2786,8 +2793,8 @@
 
     const spWrap = document.getElementById('special-chips-wrap');
     if (spWrap) {
-      spWrap.innerHTML = specialState.ingredients.map(t => `
-        <button type="button" class="ing-chip selected" onclick="removeSpecialIngredient('${t.replace(/'/g, "\'")}')">✓ ${t} ✕</button>
+      spWrap.innerHTML = specialState.ingredients.map((t, idx) => `
+        <button type="button" class="ing-chip selected" onclick="removeSpecialIngredient(${idx})">✓ ${escHtml(t)} ✕</button>
       `).join('');
     }
 
@@ -2817,13 +2824,13 @@
         <div class="recipe-card" onclick="openRecipeModal('${rec.id}', 1, ${specialState.servings})">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-              <span class="meal-type-tag tag-special">${item.role}</span>
+              <span class="meal-type-tag tag-special">${escHtml(item.role)}</span>
               <span class="time-pill">⏱ ${rec.time} мин</span>
             </div>
-            <div class="meal-title" style="font-size:15px;">${rec.title}</div>
-            <div class="meal-meta" style="margin-top:4px;">${rec.benefit || ''}</div>
+            <div class="meal-title" style="font-size:15px;">${escHtml(rec.title)}</div>
+            <div class="meal-meta" style="margin-top:4px;">${escHtml(rec.benefit || '')}</div>
             <div class="meal-meta" style="margin-top:6px; font-size:11.5px; color:var(--text-faint);">
-              Состав: ${rec.ingredients.map(i => i.name).join(', ')}
+              Состав: ${escHtml(rec.ingredients.map(i => i.name).join(', '))}
             </div>
           </div>
 
@@ -2897,18 +2904,18 @@
 
             ${hints.length ? `
               <div class="sub-chips">
-                ${hints.map(h => `<button type="button" class="sub-chip" onclick="applyIngHint('${h.replace(/'/g, "\'")}')">${h}</button>`).join('')}
+                ${hints.map(h => `<button type="button" class="sub-chip" data-hint="${escHtml(h)}" onclick="applyIngHint(this.dataset.hint)">${escHtml(h)}</button>`).join('')}
               </div>
             ` : ''}
 
             <div class="edit-grid">
-              <input type="text" id="edit-ing-name" class="mini-input full" value="${ing.name.replace(/"/g, '&quot;')}" placeholder="Название продукта" />
+              <input type="text" id="edit-ing-name" class="mini-input full" value="${escHtml(ing.name)}" placeholder="Название продукта" />
               <div>
                 <input type="number" step="any" min="0.1" id="edit-ing-amt" class="mini-input" value="${ing.amount}" />
                 <span style="font-size:10px; color:var(--text-muted);">на 1 порцию</span>
               </div>
               <div>
-                <input type="text" id="edit-ing-unit" class="mini-input" value="${ing.unit}" placeholder="г, мл, шт" />
+                <input type="text" id="edit-ing-unit" class="mini-input" value="${escHtml(ing.unit)}" placeholder="г, мл, шт" />
                 <span style="font-size:10px; color:var(--text-muted);">единица</span>
               </div>
               <select id="edit-ing-cat" class="mini-select full">
@@ -2926,8 +2933,8 @@
       return `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 0; border-bottom:1px solid var(--border-soft);">
           <div style="font-size:14px;">
-            <span>${ing.name}</span>
-            <strong style="margin-left:6px; background:var(--bg-subtle); padding:2px 8px; border-radius:7px; font-size:12px;">${calcQty} ${ing.unit}</strong>
+            <span>${escHtml(ing.name)}</span>
+            <strong style="margin-left:6px; background:var(--bg-subtle); padding:2px 8px; border-radius:7px; font-size:12px;">${calcQty} ${escHtml(ing.unit)}</strong>
           </div>
           <div style="display:flex; gap:5px; flex-shrink:0;">
             <button type="button" class="icon-btn" title="Заменить ингредиент" onclick="startIngEdit(${idx})">⇄</button>
@@ -2973,20 +2980,20 @@
     const stepsHtml = recipe.steps.map((st, i) => `
       <div style="display:flex; gap:10px; align-items:flex-start; font-size:14px;">
         <span style="width:24px; height:24px; border-radius:50%; background:var(--sage-light); color:var(--sage); font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;">${i + 1}</span>
-        <span>${st}</span>
+        <span>${escHtml(st)}</span>
       </div>
     `).join('');
 
     document.getElementById('recipe-modal-body').innerHTML = `
       <div style="padding-right:34px;">
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-          <span class="meal-type-tag tag-lunch">${typeTitle}</span>
+          <span class="meal-type-tag tag-lunch">${escHtml(typeTitle)}</span>
           <span class="meal-type-tag" style="background:var(--bg-subtle); color:var(--text-main);">⏱ ${recipe.time} мин</span>
           <span class="meal-type-tag" style="background:var(--oat-light); color:var(--oat-dark);">Рассчитано: ${multLabel}</span>
           ${recipe.isEdited ? '<span class="edited-badge">Состав изменён</span>' : ''}
         </div>
-        <h3 style="font-size:20px; font-weight:800; line-height:1.25;">${recipe.title}</h3>
-        <p style="font-size:12px; color:var(--sage); font-weight:600; margin-top:4px;">${recipe.benefit || ''}</p>
+        <h3 style="font-size:20px; font-weight:800; line-height:1.25;">${escHtml(recipe.title)}</h3>
+        <p style="font-size:12px; color:var(--sage); font-weight:600; margin-top:4px;">${escHtml(recipe.benefit || '')}</p>
       </div>
 
       <div style="background:#fff; border:1px solid var(--border-soft); border-radius:18px; padding:14px; margin-top:14px;">
@@ -3180,8 +3187,8 @@
     if (selectedFridge.length > 0) {
       selWrap.style.display = 'block';
       clearBtn.style.display = 'inline-flex';
-      selChips.innerHTML = selectedFridge.map(tag => `
-        <button type="button" class="ing-chip selected" onclick="toggleFridgeTag('${tag}')">${tag} ✕</button>
+      selChips.innerHTML = selectedFridge.map((tag, idx) => `
+        <button type="button" class="ing-chip selected" onclick="selectedFridge.splice(${idx},1); renderFridgeTab();">${escHtml(tag)} ✕</button>
       `).join('');
     } else {
       selWrap.style.display = 'none';
@@ -3225,10 +3232,10 @@
               <span class="meal-type-tag tag-lunch">${typeLabel}</span>
               <span class="match-tag ${isFull ? 'full' : ''}">${isFull ? 'Всё есть (100%)' : `Совпадение ${pct}%`}</span>
             </div>
-            <div class="meal-title" style="font-size:15px;">${recipe.title}</div>
+            <div class="meal-title" style="font-size:15px;">${escHtml(recipe.title)}</div>
             <div class="chips-wrap" style="margin-top:8px;">
-              ${has.map(h => `<span class="mini-ing has">✓ ${h}</span>`).join('')}
-              ${miss.map(m => `<span class="mini-ing miss">+ ${m}</span>`).join('')}
+              ${has.map(h => `<span class="mini-ing has">✓ ${escHtml(h)}</span>`).join('')}
+              ${miss.map(m => `<span class="mini-ing miss">+ ${escHtml(m)}</span>`).join('')}
             </div>
           </div>
 
@@ -3271,12 +3278,12 @@
         <div class="recipe-card" onclick="openRecipeModal('${r.id}', 1, ${state.servings})">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-              <span class="meal-type-tag tag-lunch">${typeLabel}</span>
+              <span class="meal-type-tag tag-lunch">${escHtml(typeLabel)}</span>
               <span class="time-pill">⏱ ${r.time} мин</span>
             </div>
-            <div class="meal-title" style="font-size:15px;">${r.title}</div>
-            <div class="meal-meta" style="margin-top:4px;">${r.benefit || ''}</div>
-            <div class="meal-meta" style="margin-top:6px; font-size:11.5px; color:var(--text-faint);">${r.ingredients.map(i => i.name).join(', ')}</div>
+            <div class="meal-title" style="font-size:15px;">${escHtml(r.title)}</div>
+            <div class="meal-meta" style="margin-top:4px;">${escHtml(r.benefit || '')}</div>
+            <div class="meal-meta" style="margin-top:6px; font-size:11.5px; color:var(--text-faint);">${escHtml(r.ingredients.map(i => i.name).join(', '))}</div>
           </div>
 
           <div class="meal-footer" onclick="event.stopPropagation()">
@@ -3404,14 +3411,14 @@
           </div>
           <div>
             ${catItems.map(item => `
-              <div class="shop-item ${item.checked ? 'checked' : ''}" onclick="toggleShopItem('${item.key}', ${item.isCustom})">
+              <div class="shop-item ${item.checked ? 'checked' : ''}" data-key="${escHtml(item.key)}" data-custom="${item.isCustom ? '1' : '0'}" onclick="toggleShopItem(this.dataset.key, this.dataset.custom === '1')">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                   <span class="checkbox-box">${item.checked ? '✓' : ''}</span>
-                  <span class="shop-name" style="font-size:14px; font-weight:500;">${item.name}</span>
+                  <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px;">
                   ${item.amount !== null
-                    ? `<span class="shop-qty">${item.amount} ${item.unit}</span>`
+                    ? `<span class="shop-qty">${item.amount} ${escHtml(item.unit)}</span>`
                     : `<button type="button" style="color:var(--danger); font-weight:700; padding:4px 8px;" onclick="removeCustomShopItem('${item.key}', event)">✕</button>`
                   }
                 </div>
@@ -3480,8 +3487,7 @@
       showToast('Все продукты уже куплены!');
       return;
     }
-    const lines = [`🛒 Список покупок (${formatServings(state.servings)}):
-`];
+    const lines = [`🛒 Список покупок (${formatServings(state.servings)}):\n`];
     CATEGORIES.forEach(cat => {
       const sub = items.filter(i => i.category === cat);
       if (sub.length) {
@@ -3490,8 +3496,7 @@
         lines.push('');
       }
     });
-    copyFallback(lines.join('
-').trim(), 'Список покупок скопирован!');
+    copyFallback(lines.join('\n').trim(), 'Список покупок скопирован!');
   }
 
   // ==================== ВКЛАДКА 6: БАЗА РЕЦЕПТОВ ====================
@@ -3542,15 +3547,15 @@
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
               <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-                <span class="meal-type-tag tag-lunch">${typeLabel}</span>
+                <span class="meal-type-tag tag-lunch">${escHtml(typeLabel)}</span>
                 ${r.level === 'interesting' ? '<span class="level-badge">С изюминкой</span>' : ''}
                 ${r.isCustom ? '<span class="edited-badge">Мой рецепт</span>' : ''}
                 ${r.isEdited && !r.isCustom ? '<span class="edited-badge">Изм.</span>' : ''}
               </div>
               <span class="time-pill">⏱ ${r.time} мин</span>
             </div>
-            <div class="meal-title" style="font-size:15px;">${r.title}</div>
-            <div class="meal-meta" style="margin-top:4px;">${r.ingredients.map(i => i.name).join(', ')}</div>
+            <div class="meal-title" style="font-size:15px;">${escHtml(r.title)}</div>
+            <div class="meal-meta" style="margin-top:4px;">${escHtml(r.ingredients.map(i => i.name).join(', '))}</div>
           </div>
 
           <div class="meal-footer" onclick="event.stopPropagation()">
@@ -3630,8 +3635,7 @@
     }
 
     const steps = stepsRaw
-      ? stepsRaw.split('
-').map(s => s.trim()).filter(Boolean)
+      ? stepsRaw.split('\n').map(s => s.trim()).filter(Boolean)
       : ['Подготовьте ингредиенты и приготовьте блюдо привычным способом.'];
 
     const newRec = {
