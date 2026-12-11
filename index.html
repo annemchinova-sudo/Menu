@@ -1217,7 +1217,7 @@
         <div class="control-top">
           <div>
             <div class="eyebrow" style="background:#F1ECF8; color:#6B4D8A;">🎉 Особые случаи и вдохновение</div>
-            <h2 class="section-title">Праздничный стол и кухни мира</h2>
+            <h2 class="section-title">Праздник, кухни мира и диетическое меню</h2>
             <p class="section-desc">Подберите сет блюд из имеющихся продуктов или откройте чистые рекомендации.</p>
           </div>
         </div>
@@ -1226,8 +1226,9 @@
           <div class="selector-box">
             <span class="selector-label">🍽 Формат:</span>
             <div class="seg-group" id="special-mode-group">
-              <button type="button" class="seg-btn active-sage" data-smode="festive" onclick="setSpecialMode('festive')">Праздничное меню</button>
-              <button type="button" class="seg-btn" data-smode="world" onclick="setSpecialMode('world')">Кухни мира</button>
+              <button type="button" class="seg-btn active-sage" data-smode="festive" onclick="setSpecialMode('festive')">🎉 Праздничное</button>
+              <button type="button" class="seg-btn" data-smode="world" onclick="setSpecialMode('world')">🌍 Кухни мира</button>
+              <button type="button" class="seg-btn" data-smode="diet" onclick="setSpecialMode('diet')">🥗 Диетическое</button>
             </div>
           </div>
 
@@ -1388,6 +1389,7 @@
           <button type="button" class="day-pill" data-rfilter="interesting" onclick="setRecipeFilter('interesting')">✨ С изюминкой</button>
           <button type="button" class="day-pill" data-rfilter="festive" onclick="setRecipeFilter('festive')">🎉 Праздничные</button>
           <button type="button" class="day-pill" data-rfilter="world" onclick="setRecipeFilter('world')">🌍 Кухни мира</button>
+          <button type="button" class="day-pill" data-rfilter="diet" onclick="setRecipeFilter('diet')">🥗 Диетическое</button>
           <button type="button" class="day-pill" data-rfilter="disliked" onclick="setRecipeFilter('disliked')">🚫 Скрытые</button>
         </div>
 
@@ -1500,6 +1502,7 @@
             <option value="simple">На каждый день</option>
             <option value="interesting">С изюминкой</option>
             <option value="festive">Праздничное</option>
+            <option value="diet">Диетическое</option>
           </select>
         </div>
         <div>
@@ -2393,6 +2396,127 @@
         { name: 'Рис басмати', amount: 60, unit: 'г', category: 'Бакалея и крупы' }
       ],
       steps: ['Потушите кусочки кролика с грибами и щепоткой тимьяна 30 минут, в конце влейте сливки и прогрейте 5 минут.', 'Подавайте с отварным рисом.']
+    },
+
+    // --- ДИЕТИЧЕСКОЕ МЕНЮ (ЛЁГКИЕ НИЗКОКАЛОРИЙНЫЕ БЛЮДА 165–255 ККАЛ) ---
+    {
+      id: 'dt1', type: 'breakfast', level: 'diet', dietRole: 'Завтрак', kcal: 185, title: 'Белковый омлет со шпинатом и черри на пару', time: 12,
+      benefit: 'Минимум калорий (185 ккал), максимум лёгкого белка и фолиевой кислоты',
+      ingredients: [
+        { name: 'Яйцо куриное', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Белок яичный', amount: 2, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Шпинат свежий', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры черри', amount: 50, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Взбейте яйцо и дополнительные белки с ложкой воды и щепоткой соли.', 'Выложите листья шпината и половинки черри на антипригарную сковороду без масла, залейте яйцами и готовьте под крышкой 5 минут.']
+    },
+    {
+      id: 'dt2', type: 'breakfast', level: 'diet', dietRole: 'Завтрак', kcal: 195, title: 'Нежный творожный мусс с ягодами и семенами чиа', time: 10,
+      benefit: 'Лёгкий десертный завтрак без сахара (195 ккал)',
+      ingredients: [
+        { name: 'Творог мягкий 0–2%', amount: 120, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Йогурт натуральный 2%', amount: 40, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Ягоды (черника, малина или клубника)', amount: 60, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Семена чиа или льна', amount: 5, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Взбейте мягкий творог с натуральным йогуртом до воздушности.', 'Добавьте ягоды и посыпьте семенами чиа.']
+    },
+    {
+      id: 'dt3', type: 'breakfast', level: 'diet', dietRole: 'Завтрак', kcal: 210, title: 'Ленивая овсянка в банке с яблоком и кефиром', time: 10,
+      benefit: 'Очищающий завтрак с клетчаткой (210 ккал), готовится с вечера',
+      ingredients: [
+        { name: 'Овсяные хлопья долгой варки', amount: 35, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Кефир 1%', amount: 130, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Яблоко зелёное', amount: 0.5, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Корица молотая', amount: 0.5, unit: 'ч.л.', category: 'Специи и прочее' }
+      ],
+      steps: ['Залейте овсяные хлопья кефиром, добавьте натёртое яблоко и корицу.', 'Оставьте в холодильнике на ночь (или на 20 минут при комнатной температуре).']
+    },
+    {
+      id: 'dt4', type: 'lunch', level: 'diet', dietRole: 'Обед', kcal: 225, title: 'Суп-пюре из цветной капусты и кабачка с куриной грудкой', time: 25,
+      benefit: 'Лёгкий овощной крем-суп без картофеля и сливок (225 ккал)',
+      ingredients: [
+        { name: 'Куриное филе', amount: 95, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Цветная капуста', amount: 130, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Кабачок', amount: 90, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь', amount: 30, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Отварите куриное филе 15 минут, выньте и нарежьте кусочками.', 'В бульоне отварите цветную капусту, кабачок и морковь 12 минут, пробейте блендером и верните курицу в тарелку.']
+    },
+    {
+      id: 'dt5', type: 'lunch', level: 'diet', dietRole: 'Обед', kcal: 240, title: 'Паровые котлеты из индейки с салатом из свежих овощей', time: 25,
+      benefit: 'Чистый белок и клетчатка для лёгкости после обеда (240 ккал)',
+      ingredients: [
+        { name: 'Филе индейки', amount: 120, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Кабачок тёртый (в фарш)', amount: 40, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Огурец свежий', amount: 80, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры', amount: 70, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Масло оливковое', amount: 4, unit: 'мл', category: 'Специи и прочее' }
+      ],
+      steps: ['Измельчите филе индейки с кабачком, сформируйте котлеты и приготовьте на пару или в духовке 18 минут.', 'Подавайте со свежим салатом из огурцов и помидоров.']
+    },
+    {
+      id: 'dt6', type: 'lunch', level: 'diet', dietRole: 'Обед', kcal: 230, title: 'Филе судака на пару с брокколи и лимонным соком', time: 20,
+      benefit: 'Идеальный диетический обед с омега-кислотами (230 ккал)',
+      ingredients: [
+        { name: 'Филе судака', amount: 135, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Брокколи', amount: 140, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Лимон', amount: 0.25, unit: 'шт', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Приготовьте филе судака и соцветия брокколи на пару или в сотейнике с каплей воды 12 минут.', 'Сбрызните свежим лимонным соком при подаче.']
+    },
+    {
+      id: 'dt7', type: 'dinner', level: 'diet', dietRole: 'Ужин', kcal: 255, title: 'Тёплый салат с креветками, авокадо и рукколой', time: 15,
+      benefit: 'Ресторанный диетический ужин за 15 минут (255 ккал)',
+      ingredients: [
+        { name: 'Креветки очищенные', amount: 110, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Авокадо', amount: 0.35, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Руккола или салатный микс', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры черри', amount: 60, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Быстро обжарьте креветки на сухой сковороде 2–3 минуты.', 'Выложите на подушку из рукколы с черри и ломтиками авокадо, сбрызните лимонным соком.']
+    },
+    {
+      id: 'dt8', type: 'dinner', level: 'diet', dietRole: 'Ужин', kcal: 245, title: 'Кабачковые лодочки, запечённые с курицей и моцареллой лайт', time: 30,
+      benefit: 'Сытный объёмный ужин с минимальной калорийностью (245 ккал)',
+      ingredients: [
+        { name: 'Кабачок молодой', amount: 180, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Куриное филе', amount: 100, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Помидоры', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр моцарелла', amount: 20, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Разрежьте кабачок вдоль, выньте мякоть ложкой и наполните рубленым куриным филе с помидорами.', 'Запекайте 25 минут при 185 °C, посыпав сыром за 5 минут до готовности.']
+    },
+    {
+      id: 'dt9', type: 'dinner', level: 'diet', dietRole: 'Ужин', kcal: 215, title: 'Запечённый хек в пергаменте с зелёной фасолью и морковью', time: 25,
+      benefit: 'Лёгкий вечерний белок без капли жареного масла (215 ккал)',
+      ingredients: [
+        { name: 'Филе хека', amount: 140, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Стручковая фасоль', amount: 90, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь', amount: 40, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Выложите стручковую фасоль, тонкую соломку моркови и филе хека на пергамент.', 'Заверните конвертом и запекайте 20 минут при 190 °C.']
+    },
+    {
+      id: 'dt10', type: 'breakfast', level: 'diet', dietRole: 'Лёгкий перекус', kcal: 175, title: 'Запечённая тыква с корицей и натуральным йогуртом', time: 25,
+      benefit: 'Сладкий полезный перекус или десерт без сахара (175 ккал)',
+      ingredients: [
+        { name: 'Тыква очищенная', amount: 160, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Йогурт греческий 2%', amount: 45, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Корица молотая', amount: 0.5, unit: 'ч.л.', category: 'Специи и прочее' }
+      ],
+      steps: ['Нарежьте тыкву ломтиками, посыпьте корицей и запеките 20 минут при 185 °C.', 'Подавайте тёплой с ложкой греческого йогурта.']
+    },
+    {
+      id: 'dt11', type: 'dinner', level: 'diet', dietRole: 'Ужин', kcal: 165, title: 'Салат с кальмарами, свежим огурцом и яйцом', time: 15,
+      benefit: 'Высокобелковый лёгкий ужин (165 ккал)',
+      ingredients: [
+        { name: 'Кальмары отварные', amount: 110, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Огурец свежий', amount: 90, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Яйцо куриное отварное', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Йогурт натуральный 2%', amount: 25, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Отварите очищенные кальмары в кипящей воде ровно 2 минуты и нарежьте соломкой.', 'Соедините с огурцом и яйцом, заправьте натуральным йогуртом с зеленью.']
     }
   ];
 
@@ -2825,6 +2949,58 @@
     return all.find(r => r.id === id) || all[0];
   }
 
+
+  // Примерная калорийность 1 порции (ккал) для базовых рецептов + автоматический расчёт по составу при изменении ингредиентов или создании своего рецепта
+  const RECIPE_KCAL_BASE = {
+    b1: 285, b2: 340, b3: 310, b4: 330, b5: 320, b6: 295, b7: 335,
+    bi1: 390, bi2: 290, bi3: 325, bi4: 310,
+    l1: 240, l2: 290, l3: 230, l4: 430, l5: 380, l6: 375, l7: 270, l8: 350, l9: 260,
+    l10: 310, l11: 395, l12: 390, l13: 410, l14: 250, l15: 365,
+    li1: 480, li2: 410, li3: 420, li4: 460, li5: 395, li6: 340, li7: 390, li8: 320, li9: 405,
+    d1: 235, d2: 280, d3: 265, d4: 375, d5: 420, d6: 435, d7: 275, d8: 340, d9: 415,
+    d10: 275, d11: 295, d12: 285, d13: 370, d14: 385, d15: 410, d16: 315,
+    di1: 430, di2: 440, di3: 470, di4: 415, di5: 420, di6: 445, di7: 435, di8: 330, di9: 390, di10: 365,
+    f1: 260, f2: 235, f3: 295, f4: 320, f5: 420, f6: 440, f7: 340, f8: 225,
+    // Диетические блюда
+    dt1: 185, dt2: 195, dt3: 210, dt4: 225, dt5: 240, dt6: 230, dt7: 255, dt8: 245, dt9: 215, dt10: 175, dt11: 165, dt12: 190
+  };
+
+  function estimateRecipeKcal(recipe) {
+    if (!recipe) return 300;
+    if (recipe.kcal && !recipe.isEdited) return recipe.kcal;
+    if (RECIPE_KCAL_BASE[recipe.id] && !recipe.isEdited) return RECIPE_KCAL_BASE[recipe.id];
+
+    // Расчёт по ингредиентам (на 1 порцию) для пользовательских или отредактированных блюд
+    let total = 0;
+    (recipe.ingredients || []).forEach(ing => {
+      const n = (ing.name || '').toLowerCase();
+      const amt = Number(ing.amount) || 0;
+      const u = (ing.unit || '').toLowerCase();
+      let grams = amt;
+      if (u === 'шт') grams = amt * 65;
+      else if (u === 'ч.л.') grams = amt * 5;
+      else if (u === 'ст.л.') grams = amt * 15;
+
+      let kcalPer100 = 110;
+      if (n.includes('масло')) kcalPer100 = 750;
+      else if (n.includes('орех') || n.includes('кунжут') || n.includes('арахис')) kcalPer100 = 600;
+      else if (n.includes('сыр') || n.includes('пармезан') || n.includes('моцарелл') || n.includes('сулугуни') || n.includes('маскарпоне')) kcalPer100 = 310;
+      else if (n.includes('круп') || n.includes('рис') || n.includes('греч') || n.includes('макарон') || n.includes('спагетти') || n.includes('булгур') || n.includes('овсян') || n.includes('мук') || n.includes('хлеб') || n.includes('багет') || n.includes('тесто') || n.includes('лапш') || n.includes('перлов') || n.includes('киноа')) kcalPer100 = 330;
+      else if (n.includes('свинин') || n.includes('утк') || n.includes('скумбри') || n.includes('лосос') || n.includes('форел')) kcalPer100 = 210;
+      else if (n.includes('говядин') || n.includes('телятин') || n.includes('фарш')) kcalPer100 = 185;
+      else if (n.includes('куриц') || n.includes('курин') || n.includes('индейк') || n.includes('кролик') || n.includes('печен')) kcalPer100 = 135;
+      else if (n.includes('треск') || n.includes('минта') || n.includes('хек') || n.includes('судак') || n.includes('кревет') || n.includes('кальмар') || n.includes('рыб')) kcalPer100 = 95;
+      else if (n.includes('творог') || n.includes('сметан') || n.includes('сливк') || n.includes('йогурт')) kcalPer100 = 135;
+      else if (n.includes('яйц')) kcalPer100 = 155;
+      else if (n.includes('молок') || n.includes('кефир')) kcalPer100 = 52;
+      else if (n.includes('картофел') || n.includes('банан') || n.includes('авокадо')) kcalPer100 = 85;
+      else if (n.includes('овощ') || n.includes('кабачок') || n.includes('брокколи') || n.includes('капуст') || n.includes('помидор') || n.includes('огурец') || n.includes('морков') || n.includes('тыкв') || n.includes('перец') || n.includes('салат') || n.includes('шпинат') || n.includes('яблок') || n.includes('груш') || n.includes('ягод')) kcalPer100 = 35;
+
+      total += (grams * kcalPer100) / 100;
+    });
+    return Math.max(60, Math.round(total / 5) * 5);
+  }
+
   function formatServings(n) {
     if (n === 1) return '1 порция';
     if (n >= 2 && n <= 4) return n + ' порции';
@@ -2926,7 +3102,7 @@
 
   function pickRecipe(type, excludeIds = [], overrideLevel = null, avoidProteins = []) {
     const targetLevel = overrideLevel || state.complexity;
-    const notDisliked = getAllRecipes().filter(r => r.type === type && r.level !== 'festive' && !state.dislikedIds.includes(r.id));
+    const notDisliked = getAllRecipes().filter(r => r.type === type && r.level !== 'festive' && r.level !== 'diet' && !state.dislikedIds.includes(r.id));
 
     let levelPool = notDisliked.filter(r => r.level === targetLevel);
     if (levelPool.length === 0) levelPool = notDisliked;
@@ -3259,6 +3435,7 @@
       const bRec = getRecipe(dayPlan.breakfast);
       const lRec = getRecipe(dayPlan.lunch.id);
       const dRec = getRecipe(dayPlan.dinner.id);
+      const dayTotalKcal = estimateRecipeKcal(bRec) + estimateRecipeKcal(lRec) + estimateRecipeKcal(dRec);
       const hideOnMobile = (mobileDayFilter !== 'all' && mobileDayFilter !== dayIdx) ? 'hidden-mobile' : '';
 
       return `
@@ -3266,7 +3443,10 @@
           <div class="day-header">
             <div class="day-name-wrap">
               <span class="day-short-badge">${dayInfo.short}</span>
-              <h2 class="day-full-name">${dayInfo.full}</h2>
+              <div>
+                <h2 class="day-full-name">${dayInfo.full}</h2>
+                <div style="font-size:11px; color:var(--text-muted); font-weight:600;">Всего за день: ~${dayTotalKcal} ккал / порц.</div>
+              </div>
             </div>
             <button type="button" class="day-regen-btn" title="Перегенерировать весь день" onclick="refreshWholeDay(${dayIdx}, event)">
               🔄 Обновить день
@@ -3311,7 +3491,10 @@
         <div class="meal-meta">${escHtml(recipe.benefit || 'Простой домашний рецепт')}</div>
 
         <div class="meal-footer">
-          <span class="time-pill">⏱ ${recipe.time} мин</span>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="time-pill">⏱ ${recipe.time} мин</span>
+            <span class="time-pill" style="color:var(--oat-dark); background:var(--oat-light); padding:2px 7px; border-radius:7px;">🔥 ${estimateRecipeKcal(recipe)} ккал</span>
+          </div>
           <div class="slot-actions" onclick="event.stopPropagation()">
             <button type="button" class="icon-btn" title="Обновить блюдо" onclick="refreshSingleSlot(${dayIdx}, '${mealType}', event)">🔄</button>
             <button type="button" class="icon-btn ${isLiked ? 'liked' : ''}" title="В избранное" onclick="toggleLike('${recipe.id}', event)">${isLiked ? '❤️' : '🤍'}</button>
@@ -3398,6 +3581,22 @@
           items.push({ role, recipeId: rec.id });
         }
       });
+    } else if (specialState.mode === 'diet') {
+      const dietSlots = [
+        { role: 'Диетический завтрак', filter: r => r.type === 'breakfast' },
+        { role: 'Диетический обед', filter: r => r.type === 'lunch' },
+        { role: 'Лёгкий ужин', filter: r => r.type === 'dinner' }
+      ];
+      const dietPool = all.filter(r => r.level === 'diet');
+      dietSlots.forEach(sl => {
+        let pool = dietPool.filter(sl.filter);
+        if (pool.length === 0) pool = dietPool;
+        const rec = pickSpecialRecipe(pool, wishList, used);
+        if (rec) {
+          used.push(rec.id);
+          items.push({ role: sl.role, recipeId: rec.id });
+        }
+      });
     } else {
       let worldPool = all.filter(r => r.cuisine);
       if (specialState.cuisine !== 'Все кухни мира') {
@@ -3435,6 +3634,10 @@
     let pool = [];
     if (specialState.mode === 'festive') {
       pool = all.filter(r => r.level === 'festive' && r.festiveRole === item.role);
+    } else if (specialState.mode === 'diet') {
+      const curRec = getRecipe(item.recipeId);
+      pool = all.filter(r => r.level === 'diet' && r.type === curRec.type);
+      if (pool.length <= 1) pool = all.filter(r => r.level === 'diet');
     } else {
       pool = all.filter(r => r.cuisine);
       if (specialState.cuisine !== 'Все кухни мира') {
@@ -3458,7 +3661,9 @@
     const srv = specialState.servings;
     const labelMode = specialState.mode === 'festive'
       ? `Праздник (${formatServings(srv)})`
-      : `${specialState.cuisine} (${formatServings(srv)})`;
+      : specialState.mode === 'diet'
+        ? `Диетическое меню (${formatServings(srv)})`
+        : `${specialState.cuisine} (${formatServings(srv)})`;
 
     const map = new Map();
     specialState.generatedItems.forEach(item => {
@@ -3530,20 +3735,29 @@
     }
 
     if (head) {
-      head.textContent = specialState.mode === 'festive'
-        ? `🎉 Праздничное меню на ${formatServings(specialState.servings)}:`
-        : `🌍 Гастросет (${specialState.cuisine}) на ${formatServings(specialState.servings)}:`;
+      const totalSetKcal = specialState.generatedItems.reduce((sum, it) => sum + estimateRecipeKcal(getRecipe(it.recipeId)), 0);
+      if (specialState.mode === 'festive') {
+        head.textContent = `🎉 Праздничное меню на ${formatServings(specialState.servings)} (~${totalSetKcal} ккал / порц. за весь сет):`;
+      } else if (specialState.mode === 'diet') {
+        head.textContent = `🥗 Диетический рацион на ${formatServings(specialState.servings)} (итого ~${totalSetKcal} ккал / порц. за день):`;
+      } else {
+        head.textContent = `🌍 Гастросет (${specialState.cuisine}) на ${formatServings(specialState.servings)} (~${totalSetKcal} ккал / порц.):`;
+      }
     }
 
     grid.innerHTML = specialState.generatedItems.map((item, idx) => {
       const rec = getRecipe(item.recipeId);
       const isLiked = state.likedIds.includes(rec.id);
+      const isDiet = rec.level === 'diet';
       return `
         <div class="recipe-card" onclick="openRecipeModal('${rec.id}', 1, ${specialState.servings})">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-              <span class="meal-type-tag tag-special">${escHtml(item.role)}</span>
-              <span class="time-pill">⏱ ${rec.time} мин</span>
+              <span class="meal-type-tag ${isDiet ? 'tag-lunch' : 'tag-special'}">${escHtml(item.role)}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="time-pill">⏱ ${rec.time} мин</span>
+                <span class="time-pill" style="color:var(--oat-dark); background:var(--oat-light); padding:2px 7px; border-radius:7px;">🔥 ${estimateRecipeKcal(rec)} ккал</span>
+              </div>
             </div>
             <div class="meal-title" style="font-size:15px;">${escHtml(rec.title)}</div>
             <div class="meal-meta" style="margin-top:4px;">${escHtml(rec.benefit || '')}</div>
@@ -3557,7 +3771,7 @@
               <button type="button" class="icon-btn" title="Заменить блюдо" onclick="replaceSingleSpecialItem(${idx})">🔄</button>
               <button type="button" class="icon-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${rec.id}', event)">${isLiked ? '❤️' : '🤍'}</button>
             </div>
-            <button type="button" class="btn-secondary" style="padding:7px 11px; font-size:12px;" onclick="openAssignModal('${rec.id}')">+ В план недели</button>
+            <button type="button" class="btn-primary" style="padding:7px 12px; font-size:12px;" onclick="openAssignModal('${rec.id}')">+ В общее меню</button>
           </div>
         </div>
       `;
@@ -3707,6 +3921,7 @@
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
           <span class="meal-type-tag tag-lunch">${escHtml(typeTitle)}</span>
           <span class="meal-type-tag" style="background:var(--bg-subtle); color:var(--text-main);">⏱ ${recipe.time} мин</span>
+          <span class="meal-type-tag" style="background:#FDF4E7; color:#A86D28;">🔥 ~${estimateRecipeKcal(recipe)} ккал / порц.</span>
           <span class="meal-type-tag" style="background:var(--oat-light); color:var(--oat-dark);">Рассчитано: ${multLabel}</span>
           ${recipe.isEdited ? '<span class="edited-badge">Состав изменён</span>' : ''}
         </div>
@@ -3958,8 +4173,11 @@
           </div>
 
           <div class="meal-footer" onclick="event.stopPropagation()">
-            <span class="time-pill">⏱ ${recipe.time} мин</span>
-            <button type="button" class="btn-secondary" style="color:var(--sage); padding:7px 11px; font-size:12px;" onclick="openAssignModal('${recipe.id}')">+ Поставить в меню</button>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="time-pill">⏱ ${recipe.time} мин</span>
+              <span class="time-pill" style="color:var(--oat-dark); background:var(--oat-light); padding:2px 7px; border-radius:7px;">🔥 ${estimateRecipeKcal(recipe)} ккал</span>
+            </div>
+            <button type="button" class="btn-secondary" style="color:var(--sage); padding:7px 11px; font-size:12px;" onclick="openAssignModal('${recipe.id}')">+ В меню</button>
           </div>
         </div>
       `;
@@ -3997,7 +4215,10 @@
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
               <span class="meal-type-tag tag-lunch">${escHtml(typeLabel)}</span>
-              <span class="time-pill">⏱ ${r.time} мин</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="time-pill">⏱ ${r.time} мин</span>
+                <span class="time-pill" style="color:var(--oat-dark); background:var(--oat-light); padding:2px 7px; border-radius:7px;">🔥 ${estimateRecipeKcal(r)} ккал</span>
+              </div>
             </div>
             <div class="meal-title" style="font-size:15px;">${escHtml(r.title)}</div>
             <div class="meal-meta" style="margin-top:4px;">${escHtml(r.benefit || '')}</div>
@@ -4322,6 +4543,7 @@
       if (recipeFilter === 'interesting' && r.level !== 'interesting') return false;
       if (recipeFilter === 'festive' && r.level !== 'festive') return false;
       if (recipeFilter === 'world' && !r.cuisine) return false;
+      if (recipeFilter === 'diet' && r.level !== 'diet') return false;
       if (recipeFilter === 'disliked' && !state.dislikedIds.includes(r.id)) return false;
       if (query) {
         const inTitle = r.title.toLowerCase().includes(query);
@@ -4340,7 +4562,7 @@
     }
 
     grid.innerHTML = filtered.map(r => {
-      const typeLabel = r.festiveRole ? `Праздник • ${r.festiveRole}` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : 'Ужин');
+      const typeLabel = r.festiveRole ? `Праздник • ${r.festiveRole}` : r.dietRole ? `Диета • ${r.dietRole}` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : 'Ужин');
       const isLiked = state.likedIds.includes(r.id);
       const isDisliked = state.dislikedIds.includes(r.id);
 
@@ -4354,7 +4576,10 @@
                 ${r.isCustom ? '<span class="edited-badge">Мой рецепт</span>' : ''}
                 ${r.isEdited && !r.isCustom ? '<span class="edited-badge">Изм.</span>' : ''}
               </div>
-              <span class="time-pill">⏱ ${r.time} мин</span>
+              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                <span class="time-pill">⏱ ${r.time} мин</span>
+                <span class="time-pill" style="color:var(--oat-dark); background:var(--oat-light); padding:2px 7px; border-radius:7px;">🔥 ${estimateRecipeKcal(r)} ккал</span>
+              </div>
             </div>
             <div class="meal-title" style="font-size:15px;">${escHtml(r.title)}</div>
             <div class="meal-meta" style="margin-top:4px;">${escHtml(r.ingredients.map(i => i.name).join(', '))}</div>
