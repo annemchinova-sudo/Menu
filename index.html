@@ -1033,6 +1033,105 @@
       opacity: 1;
     }
 
+
+    /* Store Order Builder */
+    .order-mode-bar {
+      background: linear-gradient(135deg, #EEF3F0 0%, #F9F8F6 100%);
+      border: 1px solid var(--sage-mid);
+      border-radius: var(--radius-xl);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .store-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .store-pills {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .store-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 13px;
+      background: #fff;
+      border: 2px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .store-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .store-btn.active {
+      border-color: var(--sage);
+      background: var(--sage-light);
+      color: var(--sage);
+    }
+
+    .store-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .order-select-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--sage);
+      background: #fff;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .order-select-pill.selected {
+      background: var(--sage);
+    }
+
+    .order-queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .order-queue-item.done {
+      opacity: 0.55;
+      background: var(--bg-subtle);
+    }
+
+    .order-queue-item.done .oq-title {
+      text-decoration: line-through;
+    }
+
     /* Desktop Breakpoints */
     @media (min-width: 860px) {
       .app-shell {
@@ -1333,6 +1432,7 @@
             <p class="section-desc">Рассчитан на <strong id="shop-srv-text">2 порции</strong> только на дни первой готовки (без дублей).</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="btn-toggle-order-mode" class="btn-oat" style="padding:10px 15px; font-size:13px;" onclick="toggleOrderSelectionMode()">🛍 Заказать в магазине</button>
             <button type="button" class="btn-primary" style="padding:10px 15px; font-size:13px;" onclick="copyShoppingList()">📋 Скопировать список</button>
             <button type="button" class="btn-secondary" onclick="clearCheckedShopping()">Очистить купленное</button>
           </div>
@@ -1348,6 +1448,45 @@
             <option value="Специи и прочее" selected>Специи и прочее</option>
           </select>
           <button type="button" class="btn-secondary" style="background:var(--text-main); color:#fff;" onclick="addCustomShopItem()">+ Добавить</button>
+        </div>
+      </div>
+
+      <!-- Панель выбора продуктов для заказа в магазине -->
+      <div id="order-mode-panel" class="order-mode-bar" style="display:none;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong style="font-size:15px; color:var(--sage);">🛍 Сборка заказа в доставке (<span id="order-selected-count">0</span> выбрано)</strong>
+            <div style="font-size:12.5px; color:var(--text-muted);">Нажимайте на нужные продукты в списке ниже (или выделите все), выберите магазин и нажмите «Сформировать заказ».</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" class="btn-secondary" style="padding:7px 11px; font-size:12px;" onclick="selectAllUncheckedForOrder()">✓ Выделить все некупленные</button>
+            <button type="button" class="btn-secondary" style="padding:7px 11px; font-size:12px;" onclick="clearOrderSelection()">Сбросить</button>
+            <button type="button" class="btn-secondary" style="padding:7px 11px; font-size:12px; color:var(--danger);" onclick="toggleOrderSelectionMode(false)">✕ Закрыть режим</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Выберите магазин доставки:</div>
+          <div class="store-pills" id="store-selector-pills">
+            <button type="button" class="store-btn active" data-store="magnit" onclick="selectStore('magnit')">
+              <span class="store-dot" style="background:#E60000;"></span> Магнит
+            </button>
+            <button type="button" class="store-btn" data-store="vkusvill" onclick="selectStore('vkusvill')">
+              <span class="store-dot" style="background:#2E9E44;"></span> ВкусВилл
+            </button>
+            <button type="button" class="store-btn" data-store="pyaterochka" onclick="selectStore('pyaterochka')">
+              <span class="store-dot" style="background:#D9272E;"></span> Пятёрочка
+            </button>
+            <button type="button" class="store-btn" data-store="lenta" onclick="selectStore('lenta')">
+              <span class="store-dot" style="background:#004B93;"></span> Лента
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:2px;">
+          <button type="button" class="btn-primary" style="flex:1; min-width:220px;" onclick="openStoreOrderModal()">
+            🚀 Сформировать заказ в выбранном магазине
+          </button>
         </div>
       </div>
 
@@ -1538,6 +1677,15 @@
   </div>
 </div>
 
+
+
+<!-- ==================== МОДАЛКА: ОФОРМЛЕНИЕ ЗАКАЗА В МАГАЗИНЕ ==================== -->
+<div id="store-order-modal" class="modal-backdrop" onclick="if(event.target===this) closeStoreOrderModal()">
+  <div class="modal-sheet" style="max-width:560px;">
+    <button type="button" class="modal-close-btn" onclick="closeStoreOrderModal()" aria-label="Закрыть">✕</button>
+    <div id="store-order-modal-body"></div>
+  </div>
+</div>
 
 <!-- Firebase SDK (App + Firestore) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -4350,10 +4498,16 @@
             <span class="badge-pill">${catItems.filter(i => !i.checked).length} / ${catItems.length}</span>
           </div>
           <div>
-            ${catItems.map(item => `
-              <div class="shop-item ${item.checked ? 'checked' : ''}" data-key="${escHtml(item.key)}" data-custom="${item.isCustom ? '1' : '0'}" onclick="toggleShopItem(this.dataset.key, this.dataset.custom === '1')">
+            ${catItems.map(item => {
+              const orderId = 'reg:' + item.key;
+              const isOrderSel = orderSelectedIds.includes(orderId);
+              return `
+              <div class="shop-item ${item.checked ? 'checked' : ''}" data-key="${escHtml(item.key)}" data-custom="${item.isCustom ? '1' : '0'}" onclick="handleShopRowClick(this.dataset.key, this.dataset.custom === '1', '${escHtml(orderId)}')">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                  <span class="checkbox-box">${item.checked ? '✓' : ''}</span>
+                  ${orderSelectionMode
+                    ? `<span class="order-select-pill ${isOrderSel ? 'selected' : ''}">${isOrderSel ? '✓' : ''}</span>`
+                    : `<span class="checkbox-box">${item.checked ? '✓' : ''}</span>`
+                  }
                   <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px;">
@@ -4363,7 +4517,7 @@
                   }
                 </div>
               </div>
-            `).join('')}
+            `;}).join('')}
           </div>
         </div>
       `;
@@ -4393,10 +4547,16 @@
             <span class="badge-pill" style="background:#F1ECF8; color:#6B4D8A;">${catItems.filter(i => !i.checked).length} / ${catItems.length}</span>
           </div>
           <div>
-            ${catItems.map(item => `
-              <div class="shop-item ${item.checked ? 'checked' : ''}" onclick="toggleSpecialShopItem('${item.id}')">
+            ${catItems.map(item => {
+              const orderId = 'sp:' + item.id;
+              const isOrderSel = orderSelectedIds.includes(orderId);
+              return `
+              <div class="shop-item ${item.checked ? 'checked' : ''}" onclick="handleSpecialShopRowClick('${item.id}', '${orderId}')">
                 <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                  <span class="checkbox-box" style="${item.checked ? 'background:#6B4D8A; border-color:#6B4D8A;' : ''}">${item.checked ? '✓' : ''}</span>
+                  ${orderSelectionMode
+                    ? `<span class="order-select-pill ${isOrderSel ? 'selected' : ''}" style="border-color:#6B4D8A; ${isOrderSel ? 'background:#6B4D8A;' : ''}">${isOrderSel ? '✓' : ''}</span>`
+                    : `<span class="checkbox-box" style="${item.checked ? 'background:#6B4D8A; border-color:#6B4D8A;' : ''}">${item.checked ? '✓' : ''}</span>`
+                  }
                   <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px;">
@@ -4404,7 +4564,7 @@
                   <button type="button" style="color:var(--danger); font-weight:700; padding:4px 6px;" title="Убрать" onclick="removeSpecialShopItem('${item.id}', event)">✕</button>
                 </div>
               </div>
-            `).join('')}
+            `;}).join('')}
           </div>
         </div>
       `;
@@ -4451,6 +4611,283 @@
       }
     });
     copyFallback(lines.join('\n').trim(), 'Список для праздника / кухонь мира скопирован!');
+  }
+
+
+  // ==================== СБОРКА ЗАКАЗА В МАГАЗИНЕ (МАГНИТ, ВКУСВИЛЛ, ПЯТЁРОЧКА, ЛЕНТА) ====================
+  const STORES_CONFIG = {
+    magnit: {
+      id: 'magnit',
+      name: 'Магнит Доставка',
+      color: '#E60000',
+      bgLight: '#FFF2F2',
+      homeUrl: 'https://magnit.ru/',
+      searchUrl: q => `https://magnit.ru/search?q=${encodeURIComponent(q)}`,
+      tip: 'Нажимайте «Найти» рядом с нужным продуктом — откроется поиск в Магните. Добавьте товар в корзину и вернитесь сюда к следующему пункту.'
+    },
+    vkusvill: {
+      id: 'vkusvill',
+      name: 'ВкусВилл',
+      color: '#2E9E44',
+      bgLight: '#EFF9F1',
+      homeUrl: 'https://vkusvill.ru/',
+      searchUrl: q => `https://vkusvill.ru/search/?q=${encodeURIComponent(q)}`,
+      tip: 'Во ВкусВилле можно искать товары по одному кнопкой «Найти» или скопировать весь список одной кнопкой и вставить в поиск на сайте.'
+    },
+    pyaterochka: {
+      id: 'pyaterochka',
+      name: 'Пятёрочка Доставка',
+      color: '#D9272E',
+      bgLight: '#FDF2F2',
+      homeUrl: 'https://5ka.ru/',
+      searchUrl: q => `https://5ka.ru/search/?q=${encodeURIComponent(q)}`,
+      tip: 'Нажимайте «Найти» напротив выбранных продуктов — откроется поиск в Пятёрочке, после чего пункт отметится как обработанный.'
+    },
+    lenta: {
+      id: 'lenta',
+      name: 'Лента Онлайн',
+      color: '#004B93',
+      bgLight: '#F0F5FA',
+      homeUrl: 'https://lenta.com/',
+      searchUrl: q => `https://lenta.com/search/?searchText=${encodeURIComponent(q)}`,
+      tip: 'Нажимайте «Найти» рядом с каждым продуктом из вашего заказа, чтобы быстро собрать корзину в Ленте.'
+    }
+  };
+
+  let orderSelectionMode = false;
+  let orderSelectedIds = [];
+  let selectedStoreId = 'magnit';
+  let orderQueueDoneIds = [];
+
+  function cleanProductQuery(rawName) {
+    let s = String(rawName || '');
+    const openIdx = s.indexOf(String.fromCharCode(40));
+    if (openIdx > -1) s = s.slice(0, openIdx);
+    return s.replace(/\d+\s*%/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function updateOrderSelectionCounter() {
+    const el = document.getElementById('order-selected-count');
+    if (el) el.textContent = orderSelectedIds.length;
+  }
+
+  function toggleOrderSelectionMode(forceState) {
+    orderSelectionMode = (typeof forceState === 'boolean') ? forceState : !orderSelectionMode;
+    const panel = document.getElementById('order-mode-panel');
+    const btn = document.getElementById('btn-toggle-order-mode');
+    if (panel) panel.style.display = orderSelectionMode ? 'flex' : 'none';
+    if (btn) {
+      btn.textContent = orderSelectionMode ? '✓ Выберите продукты ниже' : '🛍 Заказать в магазине';
+    }
+    if (orderSelectionMode && orderSelectedIds.length === 0) {
+      selectAllUncheckedForOrder(true);
+    } else {
+      updateOrderSelectionCounter();
+      renderShoppingTab();
+    }
+  }
+
+  function selectAllUncheckedForOrder(silent) {
+    const regItems = buildShoppingItems().filter(i => !i.checked).map(i => 'reg:' + i.key);
+    const spItems = (state.specialShopItems || []).filter(i => !i.checked).map(i => 'sp:' + i.id);
+    orderSelectedIds = [...regItems, ...spItems];
+    updateOrderSelectionCounter();
+    renderShoppingTab();
+    if (!silent) showToast(`Выбрано продуктов: ${orderSelectedIds.length}`);
+  }
+
+  function clearOrderSelection() {
+    orderSelectedIds = [];
+    updateOrderSelectionCounter();
+    renderShoppingTab();
+  }
+
+  function handleShopRowClick(key, isCustom, orderId) {
+    if (!orderSelectionMode) {
+      toggleShopItem(key, isCustom);
+      return;
+    }
+    const idx = orderSelectedIds.indexOf(orderId);
+    if (idx > -1) orderSelectedIds.splice(idx, 1);
+    else orderSelectedIds.push(orderId);
+    updateOrderSelectionCounter();
+    renderShoppingTab();
+  }
+
+  function handleSpecialShopRowClick(id, orderId) {
+    if (!orderSelectionMode) {
+      toggleSpecialShopItem(id);
+      return;
+    }
+    const idx = orderSelectedIds.indexOf(orderId);
+    if (idx > -1) orderSelectedIds.splice(idx, 1);
+    else orderSelectedIds.push(orderId);
+    updateOrderSelectionCounter();
+    renderShoppingTab();
+  }
+
+  function selectStore(storeId) {
+    selectedStoreId = storeId;
+    document.querySelectorAll('#store-selector-pills .store-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.store === storeId);
+    });
+    if (document.getElementById('store-order-modal')?.classList.contains('open')) {
+      renderStoreOrderModal();
+    }
+  }
+
+  function getSelectedOrderItems() {
+    const regMap = new Map(buildShoppingItems().map(i => ['reg:' + i.key, i]));
+    const spMap = new Map((state.specialShopItems || []).map(i => ['sp:' + i.id, {
+      key: i.id,
+      name: i.name,
+      amount: i.amount,
+      unit: i.unit,
+      category: i.category,
+      isSpecial: true
+    }]));
+
+    const result = [];
+    orderSelectedIds.forEach(oid => {
+      if (regMap.has(oid)) result.push({ oid, ...regMap.get(oid) });
+      else if (spMap.has(oid)) result.push({ oid, ...spMap.get(oid) });
+    });
+    return result;
+  }
+
+  function openStoreOrderModal() {
+    const items = getSelectedOrderItems();
+    if (items.length === 0) {
+      showToast('Сначала выберите хотя бы 1 продукт в списке!');
+      return;
+    }
+    orderQueueDoneIds = [];
+    renderStoreOrderModal();
+    document.getElementById('store-order-modal').classList.add('open');
+  }
+
+  function closeStoreOrderModal() {
+    document.getElementById('store-order-modal').classList.remove('open');
+  }
+
+  function launchStoreSearchForItem(oid, query) {
+    const store = STORES_CONFIG[selectedStoreId] || STORES_CONFIG.magnit;
+    if (!orderQueueDoneIds.includes(oid)) {
+      orderQueueDoneIds.push(oid);
+    }
+    renderStoreOrderModal();
+    window.open(store.searchUrl(query), '_blank', 'noopener');
+  }
+
+  function toggleOrderQueueDone(oid) {
+    const idx = orderQueueDoneIds.indexOf(oid);
+    if (idx > -1) orderQueueDoneIds.splice(idx, 1);
+    else orderQueueDoneIds.push(oid);
+    renderStoreOrderModal();
+  }
+
+  function copySelectedOrderForStore() {
+    const store = STORES_CONFIG[selectedStoreId] || STORES_CONFIG.magnit;
+    const items = getSelectedOrderItems();
+    if (!items.length) return;
+    const lines = items.map(it => {
+      const q = cleanProductQuery(it.name);
+      return it.amount !== null ? `${q} — ${it.amount} ${it.unit}` : q;
+    });
+    copyFallback(lines.join('\n'), `Список для «${store.name}» (${items.length} поз.) скопирован!`);
+  }
+
+  function copyCleanNamesOnlyAndOpenStore() {
+    const store = STORES_CONFIG[selectedStoreId] || STORES_CONFIG.magnit;
+    const items = getSelectedOrderItems();
+    if (!items.length) return;
+    const cleanLines = items.map(it => cleanProductQuery(it.name));
+    copyFallback(cleanLines.join('\n'), `Названия товаров скопированы — открываем ${store.name}...`);
+    setTimeout(() => {
+      window.open(store.homeUrl, '_blank', 'noopener');
+    }, 350);
+  }
+
+  function markOrderedItemsAsBought() {
+    const items = getSelectedOrderItems();
+    items.forEach(it => {
+      if (it.isSpecial) {
+        const sp = (state.specialShopItems || []).find(x => x.id === it.key);
+        if (sp) sp.checked = true;
+      } else if (it.isCustom) {
+        const cs = state.customShopItems.find(x => x.id === it.key);
+        if (cs) cs.checked = true;
+      } else {
+        if (!state.checkedShopKeys.includes(it.key)) {
+          state.checkedShopKeys.push(it.key);
+        }
+      }
+    });
+    saveState();
+    renderShoppingTab();
+    closeStoreOrderModal();
+    toggleOrderSelectionMode(false);
+    showToast('Выбранные товары отмечены как купленные!');
+  }
+
+  function renderStoreOrderModal() {
+    const body = document.getElementById('store-order-modal-body');
+    if (!body) return;
+    const store = STORES_CONFIG[selectedStoreId] || STORES_CONFIG.magnit;
+    const items = getSelectedOrderItems();
+    const doneCount = items.filter(i => orderQueueDoneIds.includes(i.oid)).length;
+
+    body.innerHTML = `
+      <div style="padding-right:34px;">
+        <div class="eyebrow" style="background:${store.bgLight}; color:${store.color};">🛍 Сборка корзины • ${doneCount} из ${items.length}</div>
+        <h3 class="section-title">Заказ в «${store.name}»</h3>
+        <p class="section-desc" style="margin-top:4px;">${store.tip}</p>
+      </div>
+
+      <div class="store-pills" style="margin-top:12px;">
+        ${Object.values(STORES_CONFIG).map(st => `
+          <button type="button" class="store-btn ${st.id === selectedStoreId ? 'active' : ''}" style="padding:8px 6px; font-size:12px;" onclick="selectStore('${st.id}')">
+            <span class="store-dot" style="background:${st.color};"></span> ${st.name.split(' ')[0]}
+          </button>
+        `).join('')}
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+        <button type="button" class="btn-primary" style="flex:1; background:${store.color}; box-shadow:none; padding:10px 14px; font-size:12.5px;" onclick="copyCleanNamesOnlyAndOpenStore()">
+          📋 Скопировать списком и открыть ${store.name.split(' ')[0]}
+        </button>
+        <button type="button" class="btn-secondary" style="padding:10px 12px; font-size:12.5px;" onclick="copySelectedOrderForStore()">
+          Скопировать с граммами
+        </button>
+      </div>
+
+      <div style="margin-top:14px; max-height:44vh; overflow-y:auto; padding-right:2px;">
+        ${items.map(it => {
+          const isDone = orderQueueDoneIds.includes(it.oid);
+          const searchQ = cleanProductQuery(it.name);
+          const qtyTxt = it.amount !== null ? `${it.amount} ${it.unit}` : 'по вкусу';
+          return `
+            <div class="order-queue-item ${isDone ? 'done' : ''}">
+              <div style="display:flex; align-items:center; gap:10px; min-width:0; cursor:pointer;" onclick="toggleOrderQueueDone('${it.oid}')">
+                <span class="checkbox-box" style="${isDone ? `background:${store.color}; border-color:${store.color};` : ''}">${isDone ? '✓' : ''}</span>
+                <div style="min-width:0;">
+                  <div class="oq-title" style="font-size:13.5px; font-weight:700;">${escHtml(it.name)}</div>
+                  <div style="font-size:11.5px; color:var(--text-muted);">Нужно: <b>${escHtml(qtyTxt)}</b></div>
+                </div>
+              </div>
+              <button type="button" class="btn-secondary" style="padding:7px 11px; font-size:12px; background:${store.bgLight}; color:${store.color}; border-color:transparent; flex-shrink:0;" data-oid="${escHtml(it.oid)}" data-q="${escHtml(searchQ)}" onclick="launchStoreSearchForItem(this.dataset.oid, this.dataset.q)">
+                🔍 Найти
+              </button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-soft); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+        <button type="button" class="btn-secondary" onclick="closeStoreOrderModal()">Закрыть</button>
+        <button type="button" class="btn-primary" style="padding:10px 16px; font-size:13px;" onclick="markOrderedItemsAsBought()">✓ Отметить всё купленным</button>
+      </div>
+    `;
   }
 
   function toggleShopItem(key, isCustom) {
