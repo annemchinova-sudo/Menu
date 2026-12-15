@@ -279,7 +279,7 @@
 
     .mobile-nav-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       height: 64px;
       max-width: 680px;
       margin: 0 auto;
@@ -1086,6 +1086,110 @@
       flex-shrink: 0;
     }
 
+
+    .ing-chip.exclude-chip {
+      background: var(--danger-light);
+      border-color: #EBB5B5;
+      color: var(--danger);
+    }
+    .exclude-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #EBB5B5;
+    }
+    .custom-menu-slot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+
+    /* UX Improvements: Onboarding Banner, Collapsible Filters & Card Action Hint */
+    .welcome-banner {
+      background: linear-gradient(135deg, #EEF3F0 0%, #F9F1EB 100%);
+      border: 1px solid var(--sage-mid);
+      border-radius: var(--radius-xl);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .welcome-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    @media (min-width: 760px) {
+      .welcome-steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .welcome-step-item {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+
+    .filter-drawer-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-main);
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: background 0.15s ease;
+    }
+
+    .filter-drawer-toggle:hover {
+      background: var(--bg-subtle);
+    }
+
+    .filter-drawer-body {
+      display: none;
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .filter-drawer-body.open {
+      display: block;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .card-open-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sage);
+      margin-top: 6px;
+    }
+
     /* Desktop Breakpoints */
     @media (min-width: 860px) {
       .app-shell {
@@ -1159,6 +1263,7 @@
 
       <nav class="desk-nav" aria-label="Разделы">
         <button type="button" class="desk-nav-btn active" data-tab="week" onclick="switchTab('week')">Меню</button>
+        <button type="button" class="desk-nav-btn" data-tab="custom" onclick="switchTab('custom')">Своё меню</button>
         <button type="button" class="desk-nav-btn" data-tab="special" onclick="switchTab('special')">Праздник и мир</button>
         <button type="button" class="desk-nav-btn" data-tab="fridge" onclick="switchTab('fridge')">Холодильник</button>
         <button type="button" class="desk-nav-btn" data-tab="favorites" onclick="switchTab('favorites')">
@@ -1189,6 +1294,32 @@
 
   <!-- Main Content -->
   <main class="container main-content">
+
+    <!-- Приветственная подсказка для новых пользователей (скрывается навсегда после нажатия "Понятно") -->
+    <div id="welcome-banner" class="welcome-banner" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div>
+          <span class="eyebrow" style="background:#fff; color:var(--sage);">👋 Добро пожаловать в «Домашнее меню»</span>
+          <h2 style="font-size:16px; font-weight:800; margin-top:4px;">Как здесь всё устроено за 10 секунд:</h2>
+        </div>
+        <button type="button" class="btn-primary" style="padding:8px 14px; font-size:12.5px; flex-shrink:0;" onclick="dismissWelcomeBanner()">Понятно ✓</button>
+      </div>
+      <div class="welcome-steps">
+        <div class="welcome-step-item">
+          <b>1. Настройте план на неделю</b><br/>
+          Выберите число порций и на сколько дней готовить (1, 2 или 3), затем нажмите <b>«Сгенерировать неделю»</b>.
+        </div>
+        <div class="welcome-step-item">
+          <b>2. Нажмите на любое блюдо</b><br/>
+          Откроется пошаговый рецепт, где можно <b>заменить любой продукт</b>, если его нет дома или вы его не любите.
+        </div>
+        <div class="welcome-step-item">
+          <b>3. Готовый список и семья</b><br/>
+          Во вкладке <b>«Покупки»</b> уже посчитаны все продукты по отделам, а кнопка <b>«Семья»</b> вверху свяжет телефоны близких.
+        </div>
+      </div>
+    </div>
+
 
     <!-- ==================== ВКЛАДКА 1: МЕНЮ НА НЕДЕЛЮ ==================== -->
     <section id="tab-week" class="tab-section active">
@@ -1231,17 +1362,43 @@
           </div>
         </div>
 
-        <!-- Пожелания по продуктам для меню -->
-        <div class="wish-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span style="font-size:12.5px; font-weight:700; color:var(--text-main);">🥕 Хочу включить в меню (продукты из холодильника или по желанию):</span>
-            <button type="button" id="btn-clear-wishes" style="display:none; font-size:11.5px; font-weight:600; color:var(--text-muted);" onclick="clearWishIngredients()">Очистить</button>
+        <!-- Компактная кнопка раскрытия фильтров продуктов (включить / исключить) -->
+        <button type="button" class="filter-drawer-toggle" onclick="toggleWeekFiltersDrawer()">
+          <span>⚙️ Учесть или исключить продукты (аллергия, пожелания) <span id="week-filters-badge" class="badge-pill" style="display:none; margin-left:4px;">0</span></span>
+          <span id="week-filters-arrow" style="color:var(--text-muted); font-size:12px;">Развернуть ▾</span>
+        </button>
+
+        <!-- Сводка активных чипов, даже когда панель свёрнута -->
+        <div id="week-active-filters-summary" style="display:none; margin-top:8px;">
+          <div class="chips-wrap" style="margin-top:0;" id="week-summary-chips"></div>
+        </div>
+
+        <div id="week-filters-drawer" class="filter-drawer-body">
+          <!-- Пожелания по продуктам для меню -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span style="font-size:12.5px; font-weight:700; color:var(--text-main);">🥕 Хочу включить в меню (продукты из холодильника или по желанию):</span>
+              <button type="button" id="btn-clear-wishes" style="display:none; font-size:11.5px; font-weight:600; color:var(--text-muted);" onclick="clearWishIngredients()">Очистить</button>
+            </div>
+            <div class="input-row">
+              <input type="text" id="wish-ing-input" class="text-input" style="padding:9px 12px; font-size:13px;" placeholder="Например: лосось, тыква, брокколи, творог..." onkeydown="if(event.key==='Enter') addWishIngredient()" />
+              <button type="button" class="btn-secondary" style="padding:9px 14px;" onclick="addWishIngredient()">+ Учесть</button>
+            </div>
+            <div class="chips-wrap" id="wish-chips-wrap"></div>
           </div>
-          <div class="input-row">
-            <input type="text" id="wish-ing-input" class="text-input" style="padding:9px 12px; font-size:13px;" placeholder="Например: лосось, тыква, брокколи, творог..." onkeydown="if(event.key==='Enter') addWishIngredient()" />
-            <button type="button" class="btn-secondary" style="padding:9px 14px;" onclick="addWishIngredient()">+ Учесть</button>
+
+          <!-- Исключённые продукты (аллергия / не любим) -->
+          <div class="exclude-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span style="font-size:12.5px; font-weight:700; color:var(--danger);">🚫 Исключить из меню (аллергия или не любим — работает во всех разделах):</span>
+              <button type="button" class="btn-clear-excludes" style="display:none; font-size:11.5px; font-weight:600; color:var(--text-muted);" onclick="clearExcludedIngredients()">Очистить</button>
+            </div>
+            <div class="input-row">
+              <input type="text" id="exclude-ing-input-week" class="text-input" style="padding:9px 12px; font-size:13px;" placeholder="Например: орехи, мёд, грибы, лук, рыба, молоко..." onkeydown="if(event.key==='Enter') addExcludedIngredient('exclude-ing-input-week')" />
+              <button type="button" class="btn-secondary" style="padding:9px 14px; color:var(--danger); border-color:#EBB5B5; background:var(--danger-light);" onclick="addExcludedIngredient('exclude-ing-input-week')">− Исключить</button>
+            </div>
+            <div class="chips-wrap exclude-chips-wrap"></div>
           </div>
-          <div class="chips-wrap" id="wish-chips-wrap"></div>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; padding-top:14px; border-top:1px solid var(--border-soft);">
@@ -1263,6 +1420,85 @@
 
       <!-- Карточки дней недели -->
       <div class="week-grid" id="week-grid"></div>
+    </section>
+
+
+    <!-- ==================== ВКЛАДКА 1.5: СВОЁ МЕНЮ ==================== -->
+    <section id="tab-custom" class="tab-section">
+      <div class="panel-card">
+        <div class="control-top">
+          <div>
+            <div class="eyebrow">✍️ Личный конструктор</div>
+            <h2 class="section-title">Своё меню</h2>
+            <p class="section-desc">Выбирайте блюда из базы, создавайте свои рецепты или просто впишите название — приложение само подберёт или составит рецепт, позволит заменить любой продукт и соберёт список покупок.</p>
+          </div>
+          <div class="selector-box" style="flex-shrink:0;">
+            <span class="selector-label">👥 Порций:</span>
+            <div class="seg-group" id="custom-srv-group">
+              <button type="button" class="seg-btn" data-csrv="1" onclick="setCustomMenuServings(1)">1</button>
+              <button type="button" class="seg-btn active-sage" data-csrv="2" onclick="setCustomMenuServings(2)">2</button>
+              <button type="button" class="seg-btn" data-csrv="3" onclick="setCustomMenuServings(3)">3</button>
+              <button type="button" class="seg-btn" data-csrv="4" onclick="setCustomMenuServings(4)">4</button>
+              <button type="button" class="seg-btn" data-csrv="6" onclick="setCustomMenuServings(6)">6</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Умный ввод названия блюда с автоподбором рецепта -->
+        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-soft);">
+          <label style="font-size:13px; font-weight:700; display:block; margin-bottom:6px;">🪄 Впишите название блюда — приложение найдёт или автоматически составит рецепт:</label>
+          <div class="input-row" style="flex-wrap:wrap;">
+            <input type="text" id="smart-dish-input" class="text-input" placeholder="Например: Карбонара, Сырники, Борщ, Плов с курицей, Салат греческий..." oninput="onSmartDishInput(this.value)" onkeydown="if(event.key==='Enter') smartAddDishByName()" />
+            <select id="smart-dish-day" class="mini-select" style="width:auto; min-width:135px;">
+              <option value="Без дня">В общий список</option>
+              <option value="Понедельник">Понедельник</option>
+              <option value="Вторник">Вторник</option>
+              <option value="Среда">Среда</option>
+              <option value="Четверг">Четверг</option>
+              <option value="Пятница">Пятница</option>
+              <option value="Суббота">Суббота</option>
+              <option value="Воскресенье">Воскресенье</option>
+            </select>
+            <button type="button" class="btn-primary" style="padding:10px 16px;" onclick="smartAddDishByName()">✨ Подобрать и добавить</button>
+          </div>
+          <!-- Живые подсказки из базы при вводе -->
+          <div id="smart-dish-suggestions" class="chips-wrap" style="margin-top:8px;"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-strong);">
+          <button type="button" class="btn-secondary" style="background:var(--sage-light); color:var(--sage); border-color:var(--sage-mid);" onclick="openPickFromBaseModal()">
+            📖 Выбрать из базы рецептов
+          </button>
+          <button type="button" class="btn-oat" style="padding:10px 15px; font-size:13px;" onclick="openAddRecipeModal(true)">
+            + Создать свой рецепт с нуля
+          </button>
+          <button type="button" id="btn-clear-custom-menu" class="btn-secondary" style="display:none; color:var(--danger); margin-left:auto;" onclick="clearCustomMenu()">
+            🗑 Очистить моё меню
+          </button>
+        </div>
+      </div>
+
+      <!-- Список блюд в "Своём меню" -->
+      <div id="custom-menu-summary" style="margin: 4px 2px 12px; font-weight:700; font-size:15px;"></div>
+      <div class="cards-grid" id="custom-menu-grid"></div>
+
+      <!-- Список покупок прямо под "Своим меню" -->
+      <div id="custom-menu-shopping-wrap" style="display:none; margin-top:22px;">
+        <div class="panel-card" style="background:linear-gradient(180deg, #F3F7F4 0%, #FFFFFF 100%); border-color:var(--sage-mid);">
+          <div class="control-top">
+            <div>
+              <div class="eyebrow">🛒 Авторасчёт по вашему меню</div>
+              <h3 class="section-title" style="font-size:18px;">Список покупок для «Своего меню»</h3>
+              <p class="section-desc">Учитывает все выбранные блюда, количество порций (<strong id="custom-shop-srv-lbl">2 порции</strong>) и все ваши замены ингредиентов.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn-primary" style="padding:10px 14px; font-size:13px;" onclick="copyCustomMenuShopping()">📋 Скопировать список</button>
+              <button type="button" class="btn-secondary" style="padding:10px 14px; font-size:13px;" onclick="sendCustomShoppingToMain()">➕ В общие Покупки</button>
+            </div>
+          </div>
+        </div>
+        <div class="cards-grid" id="custom-menu-shopping-grid"></div>
+      </div>
     </section>
 
     <!-- ==================== ВКЛАДКА 2: ПРАЗДНИЧНОЕ МЕНЮ И МИРОВАЯ КУХНЯ ==================== -->
@@ -1313,6 +1549,18 @@
           <div class="chips-wrap" id="special-chips-wrap"></div>
         </div>
 
+        <div class="exclude-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:12.5px; font-weight:700; color:var(--danger);">🚫 Исключить продукты (аллергия / не едим):</span>
+            <button type="button" class="btn-clear-excludes" style="display:none; font-size:11.5px; font-weight:600; color:var(--text-muted);" onclick="clearExcludedIngredients()">Очистить</button>
+          </div>
+          <div class="input-row">
+            <input type="text" id="exclude-ing-input-special" class="text-input" style="padding:9px 12px; font-size:13px;" placeholder="Например: креветки, орехи, мёд, сливки..." onkeydown="if(event.key==='Enter') addExcludedIngredient('exclude-ing-input-special')" />
+            <button type="button" class="btn-secondary" style="padding:9px 14px; color:var(--danger); border-color:#EBB5B5; background:var(--danger-light);" onclick="addExcludedIngredient('exclude-ing-input-special')">− Исключить</button>
+          </div>
+          <div class="chips-wrap exclude-chips-wrap"></div>
+        </div>
+
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
           <button type="button" class="btn-primary" onclick="generateSpecialMenu('fridge')">
             🧺 Подобрать по моим продуктам
@@ -1354,6 +1602,18 @@
         <div style="margin-top:14px;">
           <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Быстрый выбор:</div>
           <div class="chips-wrap" id="fridge-quick-chips"></div>
+        </div>
+
+        <div class="exclude-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-size:12.5px; font-weight:700; color:var(--danger);">🚫 Исключить продукты из подбора (аллергия / не любим):</span>
+            <button type="button" class="btn-clear-excludes" style="display:none; font-size:11.5px; font-weight:600; color:var(--text-muted);" onclick="clearExcludedIngredients()">Очистить</button>
+          </div>
+          <div class="input-row">
+            <input type="text" id="exclude-ing-input-fridge" class="text-input" style="padding:9px 12px; font-size:13px;" placeholder="Например: лук, грибы, орехи, молоко..." onkeydown="if(event.key==='Enter') addExcludedIngredient('exclude-ing-input-fridge')" />
+            <button type="button" class="btn-secondary" style="padding:9px 14px; color:var(--danger); border-color:#EBB5B5; background:var(--danger-light);" onclick="addExcludedIngredient('exclude-ing-input-fridge')">− Исключить</button>
+          </div>
+          <div class="chips-wrap exclude-chips-wrap"></div>
         </div>
       </div>
 
@@ -1480,8 +1740,12 @@
   <nav class="mobile-nav" aria-label="Нижнее меню">
     <div class="mobile-nav-grid">
       <button type="button" class="mob-nav-btn active" data-tab="week" onclick="switchTab('week')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Меню</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-tab="custom" onclick="switchTab('custom')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Своё</span>
       </button>
       <button type="button" class="mob-nav-btn" data-tab="special" onclick="switchTab('special')">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
@@ -1614,6 +1878,30 @@
 </div>
 
 
+
+
+<!-- ==================== МОДАЛКА: ВЫБРАТЬ РЕЦЕПТ ИЗ БАЗЫ В СВОЁ МЕНЮ ==================== -->
+<div id="pick-base-modal" class="modal-backdrop" onclick="if(event.target===this) closePickFromBaseModal()">
+  <div class="modal-sheet" style="max-width:620px;">
+    <button type="button" class="modal-close-btn" onclick="closePickFromBaseModal()" aria-label="Закрыть">✕</button>
+    <h3 class="section-title" style="padding-right:36px;">Выбрать блюдо из базы</h3>
+    <p class="section-desc">Нажмите на любое блюдо, чтобы добавить его в «Своё меню» (ингредиенты можно будет заменить).</p>
+    <div class="input-row" style="margin-top:12px;">
+      <input type="text" id="pick-base-search" class="text-input" placeholder="Поиск по названию или продукту..." oninput="renderPickFromBaseList()" />
+      <select id="pick-base-day" class="mini-select" style="width:auto;">
+        <option value="Без дня">Общий список</option>
+        <option value="Понедельник">Понедельник</option>
+        <option value="Вторник">Вторник</option>
+        <option value="Среда">Среда</option>
+        <option value="Четверг">Четверг</option>
+        <option value="Пятница">Пятница</option>
+        <option value="Суббота">Суббота</option>
+        <option value="Воскресенье">Воскресенье</option>
+      </select>
+    </div>
+    <div id="pick-base-list" style="margin-top:12px; max-height:55vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+  </div>
+</div>
 
 <!-- Firebase SDK (App + Firestore) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2660,20 +2948,24 @@
     weekPlan: [],
     prevWeekPlan: null,
     wishIngredients: [],
+    excludedIngredients: [],
     likedIds: [],
     dislikedIds: [],
     customRecipes: [],
     editedIngredients: {},
     checkedShopKeys: [],
     customShopItems: [],
-    specialShopItems: []
+    specialShopItems: [],
+    customMenuServings: 2,
+    customMenuItems: [], // [{ uid, recipeId, dayLabel, customIngredients: null | [...] }]
+    customMenuCheckedKeys: []
   };
 
   let activeTab = 'week';
   let mobileDayFilter = 'all';
   let selectedFridge = [];
   let recipeFilter = 'all';
-  let modalCtx = { recipeId: null, days: 1, servingsOverride: 2, editIdx: null, addingIng: false };
+  let modalCtx = { recipeId: null, days: 1, servingsOverride: 2, editIdx: null, addingIng: false, customSlotUid: null };
   let assignTargetId = null;
 
   let specialState = {
@@ -2701,13 +2993,17 @@
             weekPlan: Array.isArray(parsed.weekPlan) ? parsed.weekPlan : [],
             prevWeekPlan: Array.isArray(parsed.prevWeekPlan) ? parsed.prevWeekPlan : null,
             wishIngredients: Array.isArray(parsed.wishIngredients) ? parsed.wishIngredients : [],
+            excludedIngredients: Array.isArray(parsed.excludedIngredients) ? parsed.excludedIngredients : [],
             likedIds: Array.isArray(parsed.likedIds) ? parsed.likedIds : [],
             dislikedIds: Array.isArray(parsed.dislikedIds) ? parsed.dislikedIds : [],
             customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
             editedIngredients: (parsed.editedIngredients && typeof parsed.editedIngredients === 'object') ? parsed.editedIngredients : {},
             checkedShopKeys: Array.isArray(parsed.checkedShopKeys) ? parsed.checkedShopKeys : [],
             customShopItems: Array.isArray(parsed.customShopItems) ? parsed.customShopItems : [],
-            specialShopItems: Array.isArray(parsed.specialShopItems) ? parsed.specialShopItems : []
+            specialShopItems: Array.isArray(parsed.specialShopItems) ? parsed.specialShopItems : [],
+            customMenuServings: Number(parsed.customMenuServings) || 2,
+            customMenuItems: Array.isArray(parsed.customMenuItems) ? parsed.customMenuItems : [],
+            customMenuCheckedKeys: Array.isArray(parsed.customMenuCheckedKeys) ? parsed.customMenuCheckedKeys : []
           };
         }
       }
@@ -2748,7 +3044,7 @@
       dot.className = 'sync-dot ' + (syncStatus === 'online' ? 'online' : 'syncing');
     } else {
       btn.classList.remove('connected');
-      lbl.textContent = 'Семья';
+      lbl.textContent = 'Семья • Синхр.';
       dot.className = 'sync-dot';
     }
   }
@@ -2847,13 +3143,17 @@
           weekPlan: Array.isArray(parsed.weekPlan) ? parsed.weekPlan : state.weekPlan,
           prevWeekPlan: Array.isArray(parsed.prevWeekPlan) ? parsed.prevWeekPlan : null,
           wishIngredients: Array.isArray(parsed.wishIngredients) ? parsed.wishIngredients : [],
+          excludedIngredients: Array.isArray(parsed.excludedIngredients) ? parsed.excludedIngredients : [],
           likedIds: Array.isArray(parsed.likedIds) ? parsed.likedIds : [],
           dislikedIds: Array.isArray(parsed.dislikedIds) ? parsed.dislikedIds : [],
           customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
           editedIngredients: (parsed.editedIngredients && typeof parsed.editedIngredients === 'object') ? parsed.editedIngredients : {},
           checkedShopKeys: Array.isArray(parsed.checkedShopKeys) ? parsed.checkedShopKeys : [],
           customShopItems: Array.isArray(parsed.customShopItems) ? parsed.customShopItems : [],
-          specialShopItems: Array.isArray(parsed.specialShopItems) ? parsed.specialShopItems : []
+          specialShopItems: Array.isArray(parsed.specialShopItems) ? parsed.specialShopItems : [],
+          customMenuServings: Number(parsed.customMenuServings) || 2,
+          customMenuItems: Array.isArray(parsed.customMenuItems) ? parsed.customMenuItems : [],
+          customMenuCheckedKeys: Array.isArray(parsed.customMenuCheckedKeys) ? parsed.customMenuCheckedKeys : []
         };
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -3139,6 +3439,7 @@
       btn.classList.toggle('active', btn.dataset.tab === tabName);
     });
 
+    if (tabName === 'custom') renderCustomMenuTab();
     if (tabName === 'shopping') renderShoppingTab();
     if (tabName === 'recipes') renderRecipesTab();
     if (tabName === 'fridge') renderFridgeTab();
@@ -3147,6 +3448,69 @@
   }
 
   // ==================== ПОДБОР БЛЮД С УЧЁТОМ СЛОЖНОСТИ И ПОЖЕЛАНИЙ ====================
+
+  // ==================== ИСКЛЮЧЕНИЕ ПРОДУКТОВ (АЛЛЕРГИЯ / НЕ ЛЮБИМ) ПО ВСЕМ РАЗДЕЛАМ ====================
+  function recipeContainsExcluded(recipe) {
+    const exList = state.excludedIngredients || [];
+    if (!exList.length || !recipe) return false;
+    return exList.some(ex => {
+      const s = String(ex || '').toLowerCase().replace(/ё/g, 'е').trim();
+      if (!s) return false;
+      const root = s.length >= 4 ? s.slice(0, -1) : s;
+      const inIngs = (recipe.ingredients || []).some(ing =>
+        String(ing.name || '').toLowerCase().replace(/ё/g, 'е').includes(root)
+      );
+      const inTitle = String(recipe.title || '').toLowerCase().replace(/ё/g, 'е').includes(root);
+      return inIngs || inTitle;
+    });
+  }
+
+  function addExcludedIngredient(inputId) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const raw = inp.value.trim();
+    if (!raw) return;
+    if (!Array.isArray(state.excludedIngredients)) state.excludedIngredients = [];
+    raw.split(',').forEach(part => {
+      const clean = part.trim().toLowerCase();
+      if (clean && !state.excludedIngredients.includes(clean)) {
+        state.excludedIngredients.push(clean);
+      }
+    });
+    inp.value = '';
+    saveState();
+    renderAll();
+    showToast('Исключение сохранено для всех разделов меню!');
+  }
+
+  function removeExcludedIngredient(idx) {
+    if (!Array.isArray(state.excludedIngredients)) return;
+    state.excludedIngredients.splice(idx, 1);
+    saveState();
+    renderAll();
+  }
+
+  function clearExcludedIngredients() {
+    state.excludedIngredients = [];
+    saveState();
+    renderAll();
+    showToast('Список исключённых продуктов очищен');
+  }
+
+  function renderExcludedChipsEverywhere() {
+    const list = state.excludedIngredients || [];
+    document.querySelectorAll('.btn-clear-excludes').forEach(btn => {
+      btn.style.display = list.length ? 'inline-block' : 'none';
+    });
+    const chipsHtml = list.map((t, idx) => `
+      <button type="button" class="ing-chip exclude-chip" onclick="removeExcludedIngredient(${idx})">✕ Без: ${escHtml(t)}</button>
+    `).join('');
+    document.querySelectorAll('.exclude-chips-wrap').forEach(wrap => {
+      wrap.innerHTML = chipsHtml;
+    });
+    updateWeekFilterBadges();
+  }
+
   function countWishMatches(recipe, wishList) {
     if (!wishList || wishList.length === 0) return 0;
     let count = 0;
@@ -3178,7 +3542,13 @@
 
   function pickRecipe(type, excludeIds = [], overrideLevel = null, avoidProteins = []) {
     const targetLevel = overrideLevel || state.complexity;
-    const notDisliked = getAllRecipes().filter(r => r.type === type && r.level !== 'festive' && r.level !== 'diet' && !state.dislikedIds.includes(r.id));
+    const notDisliked = getAllRecipes().filter(r =>
+      r.type === type &&
+      r.level !== 'festive' &&
+      r.level !== 'diet' &&
+      !state.dislikedIds.includes(r.id) &&
+      !recipeContainsExcluded(r)
+    );
 
     let levelPool = notDisliked.filter(r => r.level === targetLevel);
     if (levelPool.length === 0) levelPool = notDisliked;
@@ -3395,6 +3765,8 @@
     state.wishIngredients.splice(idx, 1);
     saveState();
     renderWishChips();
+    renderExcludedChipsEverywhere();
+    updateWeekFilterBadges();
   }
 
   function clearWishIngredients() {
@@ -3411,6 +3783,64 @@
     wrap.innerHTML = state.wishIngredients.map((t, idx) => `
       <button type="button" class="ing-chip wish-chip" onclick="removeWishIngredient(${idx})">✓ ${escHtml(t)} ✕</button>
     `).join('');
+  }
+
+
+  // ==================== ОНБОРДИНГ ДЛЯ НОВЫХ ПОЛЬЗОВАТЕЛЕЙ И СВОРАЧИВАЕМЫЕ ФИЛЬТРЫ ====================
+  const WELCOME_DISMISSED_KEY = 'domashnee_menu_welcome_seen_v1';
+  let weekDrawerOpen = false;
+
+  function checkAndShowWelcomeBanner() {
+    try {
+      const seen = localStorage.getItem(WELCOME_DISMISSED_KEY);
+      const banner = document.getElementById('welcome-banner');
+      if (banner && !seen) {
+        banner.style.display = 'block';
+      }
+    } catch (e) {}
+  }
+
+  function dismissWelcomeBanner() {
+    const banner = document.getElementById('welcome-banner');
+    if (banner) banner.style.display = 'none';
+    try {
+      localStorage.setItem(WELCOME_DISMISSED_KEY, '1');
+    } catch (e) {}
+  }
+
+  function toggleWeekFiltersDrawer(forceState) {
+    weekDrawerOpen = (typeof forceState === 'boolean') ? forceState : !weekDrawerOpen;
+    const body = document.getElementById('week-filters-drawer');
+    const arrow = document.getElementById('week-filters-arrow');
+    if (body) body.classList.toggle('open', weekDrawerOpen);
+    if (arrow) arrow.textContent = weekDrawerOpen ? 'Свернуть ▴' : 'Развернуть ▾';
+    updateWeekFilterBadges();
+  }
+
+  function updateWeekFilterBadges() {
+    const wishes = state.wishIngredients || [];
+    const excludes = state.excludedIngredients || [];
+    const total = wishes.length + excludes.length;
+
+    const badge = document.getElementById('week-filters-badge');
+    if (badge) {
+      badge.style.display = total > 0 ? 'inline-flex' : 'none';
+      badge.textContent = total;
+    }
+
+    const sumWrap = document.getElementById('week-active-filters-summary');
+    const sumChips = document.getElementById('week-summary-chips');
+    if (sumWrap && sumChips) {
+      if (!weekDrawerOpen && total > 0) {
+        sumWrap.style.display = 'block';
+        const wHtml = wishes.map((t, idx) => `<button type="button" class="ing-chip wish-chip" onclick="removeWishIngredient(${idx})">✓ ${escHtml(t)} ✕</button>`).join('');
+        const eHtml = excludes.map((t, idx) => `<button type="button" class="ing-chip exclude-chip" onclick="removeExcludedIngredient(${idx})">✕ Без: ${escHtml(t)}</button>`).join('');
+        sumChips.innerHTML = wHtml + eHtml;
+      } else {
+        sumWrap.style.display = 'none';
+        sumChips.innerHTML = '';
+      }
+    }
   }
 
   function updateTopSelectors() {
@@ -3565,6 +3995,7 @@
 
         <div class="meal-title">${escHtml(recipe.title)}</div>
         <div class="meal-meta">${escHtml(recipe.benefit || 'Простой домашний рецепт')}</div>
+        <div class="card-open-hint">Рецепт и замена продуктов ›</div>
 
         <div class="meal-footer">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -3619,9 +4050,11 @@
   }
 
   function pickSpecialRecipe(pool, wishList, excludeIds) {
-    let filtered = pool.filter(r => !excludeIds.includes(r.id) && !state.dislikedIds.includes(r.id));
-    if (filtered.length === 0) filtered = pool.filter(r => !state.dislikedIds.includes(r.id));
-    if (filtered.length === 0) filtered = pool;
+    const safePool = pool.filter(r => !recipeContainsExcluded(r));
+    const basePool = safePool.length > 0 ? safePool : pool;
+    let filtered = basePool.filter(r => !excludeIds.includes(r.id) && !state.dislikedIds.includes(r.id));
+    if (filtered.length === 0) filtered = basePool.filter(r => !state.dislikedIds.includes(r.id));
+    if (filtered.length === 0) filtered = basePool;
 
     const weighted = [];
     filtered.forEach(r => {
@@ -3840,6 +4273,7 @@
             <div class="meal-meta" style="margin-top:6px; font-size:11.5px; color:var(--text-faint);">
               Состав: ${escHtml(rec.ingredients.map(i => i.name).join(', '))}
             </div>
+            <div class="card-open-hint">Открыть рецепт и состав ›</div>
           </div>
 
           <div class="meal-footer" onclick="event.stopPropagation()">
@@ -3865,13 +4299,14 @@
     return [];
   }
 
-  function openRecipeModal(recipeId, days = 1, customServings = null) {
+  function openRecipeModal(recipeId, days = 1, customServings = null, customSlotUid = null) {
     modalCtx = {
       recipeId,
       days,
       servingsOverride: customServings || state.servings,
       editIdx: null,
-      addingIng: false
+      addingIng: false,
+      customSlotUid: customSlotUid || null
     };
     renderRecipeModal();
     document.getElementById('recipe-modal').classList.add('open');
@@ -3881,9 +4316,25 @@
     document.getElementById('recipe-modal').classList.remove('open');
   }
 
+  function getModalActiveRecipe() {
+    const { recipeId, customSlotUid } = modalCtx;
+    const base = getRecipe(recipeId);
+    if (customSlotUid) {
+      const slot = (state.customMenuItems || []).find(x => x.uid === customSlotUid);
+      if (slot && Array.isArray(slot.customIngredients)) {
+        return {
+          ...base,
+          ingredients: slot.customIngredients.map(i => ({ ...i })),
+          isEdited: true
+        };
+      }
+    }
+    return base;
+  }
+
   function renderRecipeModal() {
     const { recipeId, days, servingsOverride, editIdx, addingIng } = modalCtx;
-    const recipe = getRecipe(recipeId);
+    const recipe = getModalActiveRecipe();
     const isLiked = state.likedIds.includes(recipe.id);
     const baseSrv = servingsOverride || state.servings;
     const totalPortions = baseSrv * days;
@@ -4034,6 +4485,16 @@
   }
 
   function commitIngredientsEdit(recipeId, newIngList) {
+    if (modalCtx.customSlotUid) {
+      const slot = (state.customMenuItems || []).find(x => x.uid === modalCtx.customSlotUid);
+      if (slot) {
+        slot.customIngredients = newIngList;
+        saveState();
+        renderAll();
+        renderRecipeModal();
+        return;
+      }
+    }
     const customIdx = state.customRecipes.findIndex(r => r.id === recipeId);
     if (customIdx > -1) {
       state.customRecipes[customIdx].ingredients = newIngList;
@@ -4072,7 +4533,7 @@
       return;
     }
 
-    const recipe = getRecipe(modalCtx.recipeId);
+    const recipe = getModalActiveRecipe();
     const list = recipe.ingredients.map(i => ({ ...i }));
     list[idx] = {
       name,
@@ -4087,7 +4548,7 @@
   }
 
   function deleteIngFromRecipe(idx) {
-    const recipe = getRecipe(modalCtx.recipeId);
+    const recipe = getModalActiveRecipe();
     if (recipe.ingredients.length <= 1) {
       showToast('В рецепте должен остаться хотя бы 1 продукт');
       return;
@@ -4116,7 +4577,7 @@
       return;
     }
 
-    const recipe = getRecipe(modalCtx.recipeId);
+    const recipe = getModalActiveRecipe();
     const list = recipe.ingredients.map(i => ({ ...i }));
     list.push({
       name,
@@ -4131,7 +4592,12 @@
   }
 
   function resetRecipeIngs(recipeId) {
-    delete state.editedIngredients[recipeId];
+    if (modalCtx.customSlotUid) {
+      const slot = (state.customMenuItems || []).find(x => x.uid === modalCtx.customSlotUid);
+      if (slot) slot.customIngredients = null;
+    } else {
+      delete state.editedIngredients[recipeId];
+    }
     modalCtx.editIdx = null;
     modalCtx.addingIng = false;
     saveState();
@@ -4210,7 +4676,7 @@
       return;
     }
 
-    const candidates = getAllRecipes().filter(r => !state.dislikedIds.includes(r.id));
+    const candidates = getAllRecipes().filter(r => !state.dislikedIds.includes(r.id) && !recipeContainsExcluded(r));
     const scored = candidates.map(r => {
       const has = [];
       const miss = [];
@@ -4701,8 +5167,549 @@
     }).join('');
   }
 
+
+  // ==================== РАЗДЕЛ «СВОЁ МЕНЮ» И АВТОПОДБОР РЕЦЕПТА ПО НАЗВАНИЮ ====================
+  let addRecipeToCustomMenuAfterSave = false;
+
+  // Словарь кулинарных шаблонов: если пользователь вводит название блюда, которого нет 1-в-1 в базе,
+  // приложение автоматически подбирает подходящий рецепт из базы или генерирует готовый рецепт с граммовкой на 1 порцию!
+  const SMART_DISH_TEMPLATES = [
+    {
+      keys: ['карбонар', 'паст', 'спагетти', 'макарон'],
+      titleDefault: 'Паста Карбонара домашняя',
+      type: 'dinner', time: 20, kcal: 440,
+      benefit: 'Классическая итальянская паста со сливочным соусом',
+      ingredients: [
+        { name: 'Спагетти', amount: 75, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Ветчина или грудинка нежирная', amount: 65, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Сливки 10%', amount: 50, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Яйцо куриное (желток)', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Сыр пармезан или твёрдый', amount: 25, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Отварите спагетти аль денте.', 'Обжарьте нарезанную ветчину 3 минуты, добавьте отварные спагетти и влейте смесь желтка, сливок и тёртого сыра, быстро перемешайте на выключенной плите.']
+    },
+    {
+      keys: ['плов'],
+      titleDefault: 'Домашний плов с курицей и морковью',
+      type: 'lunch', time: 45, kcal: 410,
+      benefit: 'Рассыпчатый ароматный плов без лишнего жира',
+      ingredients: [
+        { name: 'Куриное филе или бедро без кости', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Рис длиннозёрный или басмати', amount: 70, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Морковь', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Лук репчатый', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Зира и куркума', amount: 2, unit: 'г', category: 'Специи и прочее' }
+      ],
+      steps: ['Обжарьте кусочки курицы с луком и соломкой моркови 8 минут.', 'Всыпьте промытый рис, добавьте специи, залейте водой на 1,5 см выше риса и томите под крышкой 22 минуты.']
+    },
+    {
+      keys: ['греческ', 'салат'],
+      titleDefault: 'Салат Греческий со свежими овощами и фетой',
+      type: 'dinner', time: 12, kcal: 195,
+      benefit: 'Свежие витамины и лёгкий сыр',
+      ingredients: [
+        { name: 'Помидоры', amount: 80, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Огурец свежий', amount: 75, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Перец болгарский', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр фета или брынза', amount: 40, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Масло оливковое', amount: 7, unit: 'мл', category: 'Специи и прочее' }
+      ],
+      steps: ['Нарежьте овощи крупными кусочками, добавьте кубики феты и заправьте оливковым маслом с орегано.']
+    },
+    {
+      keys: ['оливье'],
+      titleDefault: 'Домашний салат «Оливье» с индейкой',
+      type: 'lunch', time: 35, kcal: 270,
+      benefit: 'Лёгкая домашняя версия любимого салата',
+      ingredients: [
+        { name: 'Филе индейки отварное', amount: 70, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Картофель отварной', amount: 65, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь отварная', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Яйцо куриное отварное', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Огурец свежий или солёный', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Горошек зелёный консервированный', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сметана 15% или греческий йогурт', amount: 25, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Нарежьте все ингредиенты мелкими кубиками, добавьте зелёный горошек и заправьте сметаной.']
+    },
+    {
+      keys: ['винегрет'],
+      titleDefault: 'Винегрет овощной с зелёным горошком',
+      type: 'lunch', time: 40, kcal: 165,
+      benefit: 'Полезный овощной салат для пищеварения',
+      ingredients: [
+        { name: 'Свёкла отварная', amount: 75, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Картофель отварной', amount: 65, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь отварная', amount: 40, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Огурцы солёные', amount: 40, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Горошек зелёный', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Масло растительное ароматное', amount: 7, unit: 'мл', category: 'Специи и прочее' }
+      ],
+      steps: ['Нарежьте отварные овощи и солёные огурцы кубиками, добавьте горошек и заправьте маслом.']
+    },
+    {
+      keys: ['блин', 'оладь'],
+      titleDefault: 'Тонкие домашние блинчики на молоке',
+      type: 'breakfast', time: 25, kcal: 310,
+      benefit: 'Нежные румяные блинчики к завтраку',
+      ingredients: [
+        { name: 'Молоко', amount: 120, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Яйцо куриное', amount: 0.5, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Мука пшеничная', amount: 45, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Масло растительное', amount: 5, unit: 'мл', category: 'Специи и прочее' }
+      ],
+      steps: ['Взбейте яйцо с молоком и мукой до гладкого теста без комочков.', 'Выпекайте тонкие блинчики на разогретой сковороде по 1 минуте с каждой стороны.']
+    },
+    {
+      keys: ['каш', 'пшен', 'манн', 'рисов'],
+      titleDefault: 'Молочная каша с маслом и ягодами',
+      type: 'breakfast', time: 18, kcal: 280,
+      benefit: 'Тёплый питательный завтрак для ребёнка и взрослого',
+      ingredients: [
+        { name: 'Крупа (пшённая или рисовая)', amount: 45, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Молоко', amount: 150, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Масло сливочное', amount: 8, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Ягоды или изюм', amount: 25, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Отварите промытую крупу в молоке на слабом огне 15 минут.', 'Заправьте сливочным маслом и украсьте ягодами.']
+    },
+    {
+      keys: ['пицц'],
+      titleDefault: 'Домашняя пицца с курицей, томатами и моцареллой',
+      type: 'dinner', time: 25, kcal: 420,
+      benefit: 'Быстрая домашняя пицца на тонкой основе',
+      ingredients: [
+        { name: 'Основа для пиццы или тортилья', amount: 85, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Куриное филе запечённое', amount: 70, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Помидоры', amount: 55, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр моцарелла', amount: 45, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Томатный соус', amount: 20, unit: 'г', category: 'Специи и прочее' }
+      ],
+      steps: ['Смажьте основу томатным соусом, выложите курицу, кружочки помидоров и тёртую моцареллу.', 'Запекайте 12 минут при 200 °C.']
+    },
+    {
+      keys: ['котлет', 'биточк'],
+      titleDefault: 'Домашние сочные котлеты с гарниром',
+      type: 'dinner', time: 35, kcal: 365,
+      benefit: 'Классические домашние котлеты на пару или в духовке',
+      ingredients: [
+        { name: 'Фарш (индейка или говядина)', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Лук репчатый', amount: 25, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Кабачок тёртый', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Гречка или рис на гарнир', amount: 60, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Смешайте фарш с измельчённым луком и кабачком, сформируйте котлеты.', 'Запекайте 25 минут при 190 °C, подавайте с отварным гарниром.']
+    },
+    {
+      keys: ['суп', 'щи', 'солянк', 'окрош'],
+      titleDefault: 'Лёгкий домашний овощной суп с курицей',
+      type: 'lunch', time: 30, kcal: 235,
+      benefit: 'Сбалансированный лёгкий суп на каждый день',
+      ingredients: [
+        { name: 'Куриное филе', amount: 100, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Картофель', amount: 90, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Капуста или брокколи', amount: 60, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Сварите бульон из куриного филе 15 минут, добавьте нарезанные овощи и варите ещё 12 минут до мягкости.']
+    }
+  ];
+
+  function buildAutoRecipeFromTitle(rawTitle) {
+    const cleanTitle = rawTitle.trim();
+    const low = cleanTitle.toLowerCase().replace(/ё/g, 'е');
+
+    // 1. Проверяем шаблоны
+    for (const tpl of SMART_DISH_TEMPLATES) {
+      if (tpl.keys.some(k => low.includes(k))) {
+        return {
+          id: 'cust_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          type: tpl.type,
+          level: 'simple',
+          title: cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1),
+          time: tpl.time,
+          kcal: tpl.kcal,
+          benefit: tpl.benefit + ' (рецепт подобран автоматически)',
+          isCustom: true,
+          ingredients: tpl.ingredients.map(i => ({ ...i })),
+          steps: [...tpl.steps]
+        };
+      }
+    }
+
+    // 2. Умный конструктор по ключевым ингредиентам из названия блюда
+    const ings = [];
+    let type = 'dinner';
+    let time = 30;
+
+    if (low.includes('завтрак') || low.includes('творог') || low.includes('яичн') || low.includes('омлет') || low.includes('сырник')) {
+      type = 'breakfast';
+      time = 15;
+    } else if (low.includes('суп') || low.includes('борщ') || low.includes('уха')) {
+      type = 'lunch';
+      time = 35;
+    }
+
+    if (low.includes('куриц') || low.includes('курин')) ings.push({ name: 'Куриное филе', amount: 130, unit: 'г', category: 'Мясо и рыба' });
+    else if (low.includes('индейк')) ings.push({ name: 'Филе индейки', amount: 130, unit: 'г', category: 'Мясо и рыба' });
+    else if (low.includes('говядин') || low.includes('телятин')) ings.push({ name: 'Говядина (мякоть)', amount: 130, unit: 'г', category: 'Мясо и рыба' });
+    else if (low.includes('свинин')) ings.push({ name: 'Свиная вырезка', amount: 130, unit: 'г', category: 'Мясо и рыба' });
+    else if (low.includes('рыб') || low.includes('лосос') || low.includes('треск') || low.includes('судак') || low.includes('горбуш')) ings.push({ name: 'Филе рыбы', amount: 140, unit: 'г', category: 'Мясо и рыба' });
+    else if (low.includes('кревет') || low.includes('кальмар')) ings.push({ name: 'Морепродукты очищенные', amount: 120, unit: 'г', category: 'Мясо и рыба' });
+    else if (low.includes('творог')) ings.push({ name: 'Творог 5%', amount: 130, unit: 'г', category: 'Молочное и яйца' });
+    else if (low.includes('яйц') || low.includes('омлет')) ings.push({ name: 'Яйцо куриное', amount: 2, unit: 'шт', category: 'Молочное и яйца' });
+
+    if (low.includes('картофел') || low.includes('пюре')) ings.push({ name: 'Картофель', amount: 140, unit: 'г', category: 'Овощи и фрукты' });
+    if (low.includes('рис')) ings.push({ name: 'Рис басмати', amount: 65, unit: 'г', category: 'Бакалея и крупы' });
+    if (low.includes('греч')) ings.push({ name: 'Гречневая крупа', amount: 65, unit: 'г', category: 'Бакалея и крупы' });
+    if (low.includes('сыр')) ings.push({ name: 'Сыр твёрдый', amount: 30, unit: 'г', category: 'Молочное и яйца' });
+    if (low.includes('гриб') || low.includes('шампиньон')) ings.push({ name: 'Шампиньоны', amount: 60, unit: 'г', category: 'Овощи и фрукты' });
+    if (low.includes('кабач')) ings.push({ name: 'Кабачок', amount: 90, unit: 'г', category: 'Овощи и фрукты' });
+    if (low.includes('брокколи')) ings.push({ name: 'Брокколи', amount: 90, unit: 'г', category: 'Овощи и фрукты' });
+    if (low.includes('помидор') || low.includes('томат')) ings.push({ name: 'Помидоры', amount: 65, unit: 'г', category: 'Овощи и фрукты' });
+
+    if (ings.length === 0) {
+      ings.push(
+        { name: 'Основной продукт (филе или овощи)', amount: 130, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Овощи сезонные (морковь/кабачок)', amount: 70, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Гарнир или крупа на выбор', amount: 60, unit: 'г', category: 'Бакалея и крупы' }
+      );
+    } else if (ings.length === 1) {
+      ings.push({ name: 'Овощи свежие или тушёные', amount: 80, unit: 'г', category: 'Овощи и фрукты' });
+    }
+
+    return {
+      id: 'cust_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      type,
+      level: 'simple',
+      title: cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1),
+      time,
+      benefit: 'Автоматически подобранный состав (ингредиенты можно заменить под себя)',
+      isCustom: true,
+      ingredients: ings,
+      steps: [
+        'Подготовьте и нарежьте все ингредиенты.',
+        'Приготовьте блюдо привычным способом (тушение, запекание или на пару) до готовности. Вы можете изменить список продуктов кнопкой «Заменить ингредиенты».'
+      ]
+    };
+  }
+
+  function onSmartDishInput(val) {
+    const wrap = document.getElementById('smart-dish-suggestions');
+    if (!wrap) return;
+    const q = val.trim().toLowerCase().replace(/ё/g, 'е');
+    if (q.length < 2) {
+      wrap.innerHTML = '';
+      return;
+    }
+    const matches = getAllRecipes()
+      .filter(r => !recipeContainsExcluded(r) && r.title.toLowerCase().replace(/ё/g, 'е').includes(q))
+      .slice(0, 5);
+
+    if (matches.length === 0) {
+      wrap.innerHTML = `<span style="font-size:12px; color:var(--sage); font-weight:600;">✨ Нажмите «Подобрать и добавить» — приложение автоматически составит рецепт для «${escHtml(val.trim())}»</span>`;
+      return;
+    }
+
+    wrap.innerHTML = `<span style="font-size:11.5px; color:var(--text-muted); align-self:center;">Найдено в базе:</span>` +
+      matches.map(m => `
+        <button type="button" class="ing-chip" style="background:var(--sage-light); border-color:var(--sage-mid); color:var(--sage);" onclick="addRecipeToCustomMenu('${m.id}')">
+          + ${escHtml(m.title)} (${estimateRecipeKcal(m)} ккал)
+        </button>
+      `).join('');
+  }
+
+  function smartAddDishByName() {
+    const inp = document.getElementById('smart-dish-input');
+    const daySel = document.getElementById('smart-dish-day');
+    if (!inp) return;
+    const raw = inp.value.trim();
+    if (!raw) {
+      showToast('Введите название блюда');
+      return;
+    }
+    const dayLabel = daySel ? daySel.value : 'Без дня';
+    const q = raw.toLowerCase().replace(/ё/g, 'е');
+
+    // Ищем точное или близкое совпадение в базе рецептов
+    const all = getAllRecipes();
+    let found = all.find(r => r.title.toLowerCase().replace(/ё/g, 'е') === q)
+             || all.find(r => !recipeContainsExcluded(r) && r.title.toLowerCase().replace(/ё/g, 'е').includes(q));
+
+    if (found) {
+      addRecipeToCustomMenu(found.id, dayLabel);
+      inp.value = '';
+      document.getElementById('smart-dish-suggestions').innerHTML = '';
+      showToast(`Подобран рецепт «${found.title}» и добавлен в Своё меню!`);
+      return;
+    }
+
+    // Если в базе нет — автоматически формируем рецепт, сохраняем в пользовательские и добавляем в Своё меню
+    const autoRec = buildAutoRecipeFromTitle(raw);
+    state.customRecipes.unshift(autoRec);
+    addRecipeToCustomMenu(autoRec.id, dayLabel);
+    inp.value = '';
+    document.getElementById('smart-dish-suggestions').innerHTML = '';
+    showToast(`Составлен рецепт «${autoRec.title}»! Вы можете поменять ингредиенты при необходимости.`);
+  }
+
+  function addRecipeToCustomMenu(recipeId, dayLabelOverride = null) {
+    if (!Array.isArray(state.customMenuItems)) state.customMenuItems = [];
+    const daySel = document.getElementById('smart-dish-day');
+    const dayLabel = dayLabelOverride || (daySel ? daySel.value : 'Без дня');
+    const uid = 'cm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+
+    state.customMenuItems.push({
+      uid,
+      recipeId,
+      dayLabel,
+      customIngredients: null
+    });
+    saveState();
+    renderAll();
+    if (document.getElementById('smart-dish-suggestions')) {
+      document.getElementById('smart-dish-suggestions').innerHTML = '';
+    }
+    if (document.getElementById('smart-dish-input')) {
+      document.getElementById('smart-dish-input').value = '';
+    }
+  }
+
+  function removeCustomMenuItem(uid) {
+    state.customMenuItems = (state.customMenuItems || []).filter(i => i.uid !== uid);
+    saveState();
+    renderCustomMenuTab();
+    showToast('Блюдо убрано из Своего меню');
+  }
+
+  function clearCustomMenu() {
+    state.customMenuItems = [];
+    state.customMenuCheckedKeys = [];
+    saveState();
+    renderCustomMenuTab();
+    showToast('Своё меню очищено');
+  }
+
+  function setCustomMenuServings(srv) {
+    state.customMenuServings = srv;
+    saveState();
+    renderCustomMenuTab();
+    showToast(`Расчёт Своего меню: ${formatServings(srv)}`);
+  }
+
+  function getCustomSlotResolvedRecipe(slot) {
+    const base = getRecipe(slot.recipeId);
+    if (Array.isArray(slot.customIngredients)) {
+      return {
+        ...base,
+        ingredients: slot.customIngredients.map(i => ({ ...i })),
+        isEdited: true
+      };
+    }
+    return base;
+  }
+
+  function buildCustomMenuShoppingItems() {
+    const map = new Map();
+    const srv = state.customMenuServings || 2;
+    (state.customMenuItems || []).forEach(slot => {
+      const rec = getCustomSlotResolvedRecipe(slot);
+      addRecipeToShopMap(rec, srv, map);
+    });
+    return Array.from(map.values()).map(item => ({
+      ...item,
+      amount: Math.round(item.amount * 10) / 10,
+      checked: (state.customMenuCheckedKeys || []).includes(item.key)
+    }));
+  }
+
+  function toggleCustomMenuShopItem(key) {
+    if (!Array.isArray(state.customMenuCheckedKeys)) state.customMenuCheckedKeys = [];
+    const idx = state.customMenuCheckedKeys.indexOf(key);
+    if (idx > -1) state.customMenuCheckedKeys.splice(idx, 1);
+    else state.customMenuCheckedKeys.push(key);
+    saveState();
+    renderCustomMenuTab();
+  }
+
+  function copyCustomMenuShopping() {
+    const items = buildCustomMenuShoppingItems().filter(i => !i.checked);
+    if (items.length === 0) {
+      showToast('Список покупок пуст или всё уже куплено!');
+      return;
+    }
+    const srv = state.customMenuServings || 2;
+    const lines = [`🛒 Список покупок (Своё меню — ${formatServings(srv)}):\n`];
+    CATEGORIES.forEach(cat => {
+      const sub = items.filter(i => i.category === cat);
+      if (sub.length) {
+        lines.push(`▪ ${cat}:`);
+        sub.forEach(i => lines.push(`  — ${i.name} (${i.amount} ${i.unit})`));
+        lines.push('');
+      }
+    });
+    copyFallback(lines.join('\n').trim(), 'Список покупок для Своего меню скопирован!');
+  }
+
+  function sendCustomShoppingToMain() {
+    const items = buildCustomMenuShoppingItems().filter(i => !i.checked);
+    if (!items.length) return;
+    items.forEach(it => {
+      state.customShopItems.push({
+        id: 'cmshop_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: `${it.name} (${it.amount} ${it.unit})`,
+        category: it.category || 'Специи и прочее',
+        checked: false
+      });
+    });
+    saveState();
+    renderShoppingTab();
+    showToast(`Добавлено ${items.length} позиций в общие Покупки!`);
+  }
+
+  function renderCustomMenuTab() {
+    const srv = state.customMenuServings || 2;
+    document.querySelectorAll('#custom-srv-group .seg-btn').forEach(b => {
+      b.classList.toggle('active-sage', Number(b.dataset.csrv) === srv);
+    });
+    const srvLbl = document.getElementById('custom-shop-srv-lbl');
+    if (srvLbl) srvLbl.textContent = formatServings(srv);
+
+    const items = state.customMenuItems || [];
+    const clearBtn = document.getElementById('btn-clear-custom-menu');
+    if (clearBtn) clearBtn.style.display = items.length ? 'inline-flex' : 'none';
+
+    const sumEl = document.getElementById('custom-menu-summary');
+    const grid = document.getElementById('custom-menu-grid');
+    const shopWrap = document.getElementById('custom-menu-shopping-wrap');
+    const shopGrid = document.getElementById('custom-menu-shopping-grid');
+    if (!grid) return;
+
+    if (items.length === 0) {
+      if (sumEl) sumEl.textContent = '';
+      grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; color:var(--text-muted); font-size:14px;">В «Своём меню» пока нет блюд. Впишите название любого блюда выше, выберите готовое из базы или создайте свой рецепт.</div>`;
+      if (shopWrap) shopWrap.style.display = 'none';
+      return;
+    }
+
+    const totalKcal = items.reduce((s, sl) => s + estimateRecipeKcal(getCustomSlotResolvedRecipe(sl)), 0);
+    if (sumEl) {
+      sumEl.textContent = `Выбрано блюд: ${items.length} • Общая калорийность: ~${totalKcal} ккал / порц.`;
+    }
+
+    grid.innerHTML = items.map(slot => {
+      const rec = getCustomSlotResolvedRecipe(slot);
+      const hasEx = recipeContainsExcluded(rec);
+      return `
+        <div class="custom-menu-slot-card" style="${hasEx ? 'border-color:#EBB5B5;' : ''}">
+          <div style="cursor:pointer;" onclick="openRecipeModal('${rec.id}', 1, ${srv}, '${slot.uid}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+              <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <span class="meal-type-tag tag-lunch">${escHtml(slot.dayLabel || 'Моё меню')}</span>
+                ${slot.customIngredients ? '<span class="edited-badge">Состав изменён</span>' : ''}
+                ${hasEx ? '<span class="edited-badge" style="background:var(--danger-light); color:var(--danger);">Есть исключённый продукт</span>' : ''}
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="time-pill">⏱ ${rec.time} мин</span>
+                <span class="time-pill" style="color:var(--oat-dark); background:var(--oat-light); padding:2px 7px; border-radius:7px;">🔥 ${estimateRecipeKcal(rec)} ккал</span>
+              </div>
+            </div>
+            <div class="meal-title" style="font-size:15px;">${escHtml(rec.title)}</div>
+            <div class="meal-meta" style="margin-top:5px;">
+              Состав: ${escHtml(rec.ingredients.map(i => `${i.name} (${Math.round(i.amount * srv * 10)/10} ${i.unit})`).join(', '))}
+            </div>
+          </div>
+
+          <div class="meal-footer">
+            <button type="button" class="btn-secondary" style="padding:7px 11px; font-size:12px; color:var(--sage); background:var(--sage-light);" onclick="openRecipeModal('${rec.id}', 1, ${srv}, '${slot.uid}')">
+              ⇄ Заменить ингредиенты
+            </button>
+            <button type="button" class="icon-btn" style="color:var(--danger);" title="Убрать блюдо" onclick="removeCustomMenuItem('${slot.uid}')">🗑</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Render dedicated shopping list right below Custom Menu
+    if (shopWrap && shopGrid) {
+      const shopItems = buildCustomMenuShoppingItems();
+      shopWrap.style.display = 'block';
+      shopGrid.innerHTML = CATEGORIES.map(cat => {
+        const catItems = shopItems.filter(i => i.category === cat);
+        if (catItems.length === 0) return '';
+        catItems.sort((a, b) => Number(a.checked) - Number(b.checked));
+        return `
+          <div class="panel-card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-soft); margin-bottom:4px;">
+              <strong style="font-size:15px;">${cat}</strong>
+              <span class="badge-pill">${catItems.filter(i => !i.checked).length} / ${catItems.length}</span>
+            </div>
+            <div>
+              ${catItems.map(item => `
+                <div class="shop-item ${item.checked ? 'checked' : ''}" data-key="${escHtml(item.key)}" onclick="toggleCustomMenuShopItem(this.dataset.key)">
+                  <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                    <span class="checkbox-box">${item.checked ? '✓' : ''}</span>
+                    <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
+                  </div>
+                  <span class="shop-qty">${item.amount} ${escHtml(item.unit)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  // Modal: Pick recipe from base for Custom Menu
+  function openPickFromBaseModal() {
+    const inp = document.getElementById('pick-base-search');
+    if (inp) inp.value = '';
+    renderPickFromBaseList();
+    document.getElementById('pick-base-modal').classList.add('open');
+  }
+
+  function closePickFromBaseModal() {
+    document.getElementById('pick-base-modal').classList.remove('open');
+  }
+
+  function renderPickFromBaseList() {
+    const listEl = document.getElementById('pick-base-list');
+    if (!listEl) return;
+    const q = (document.getElementById('pick-base-search')?.value || '').trim().toLowerCase().replace(/ё/g, 'е');
+    const all = getAllRecipes().filter(r => !state.dislikedIds.includes(r.id) && !recipeContainsExcluded(r));
+    const filtered = q
+      ? all.filter(r => r.title.toLowerCase().replace(/ё/g, 'е').includes(q) || r.ingredients.some(i => i.name.toLowerCase().replace(/ё/g, 'е').includes(q)))
+      : all;
+
+    listEl.innerHTML = filtered.map(r => {
+      const typeLabel = r.festiveRole ? `Праздник` : r.dietRole ? `Диета` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : 'Ужин');
+      return `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:#fff; border:1px solid var(--border-soft); border-radius:14px;">
+          <div style="min-width:0;">
+            <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap; margin-bottom:3px;">
+              <span class="meal-type-tag tag-lunch">${escHtml(typeLabel)}</span>
+              <span class="time-pill">⏱ ${r.time} мин • 🔥 ${estimateRecipeKcal(r)} ккал</span>
+            </div>
+            <div style="font-size:13.5px; font-weight:700;">${escHtml(r.title)}</div>
+            <div style="font-size:11.5px; color:var(--text-muted);">${escHtml(r.ingredients.map(i => i.name).join(', '))}</div>
+          </div>
+          <button type="button" class="btn-primary" style="padding:8px 12px; font-size:12px; flex-shrink:0;" onclick="pickBaseRecipeConfirm('${r.id}')">+ Добавить</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function pickBaseRecipeConfirm(recipeId) {
+    const dayLabel = document.getElementById('pick-base-day')?.value || 'Без дня';
+    addRecipeToCustomMenu(recipeId, dayLabel);
+    closePickFromBaseModal();
+    showToast('Блюдо добавлено в Своё меню!');
+  }
+
   // ==================== ДОБАВЛЕНИЕ СВОЕГО РЕЦЕПТА ====================
-  function openAddRecipeModal() {
+  function openAddRecipeModal(autoAddToCustom = false) {
+    addRecipeToCustomMenuAfterSave = Boolean(autoAddToCustom);
     document.getElementById('new-rec-title').value = '';
     document.getElementById('new-rec-time').value = '25';
     document.getElementById('new-rec-steps').value = '';
@@ -4777,10 +5784,14 @@
 
     state.customRecipes.unshift(newRec);
     state.likedIds.push(newRec.id);
+    if (addRecipeToCustomMenuAfterSave) {
+      addRecipeToCustomMenu(newRec.id);
+      addRecipeToCustomMenuAfterSave = false;
+    }
     saveState();
     closeAddRecipeModal();
     renderAll();
-    showToast('Рецепт сохранён и добавлен в избранное!');
+    showToast('Рецепт сохранён!');
   }
 
   function deleteCustomRecipe(id) {
@@ -4800,6 +5811,7 @@
   function renderAll() {
     updateTopSelectors();
     renderWeekTab();
+    renderCustomMenuTab();
     renderSpecialTab();
     renderFridgeTab();
     renderFavoritesTab();
@@ -4809,6 +5821,7 @@
 
   (function initApp() {
     loadState();
+    checkAndShowWelcomeBanner();
     initFirebaseIfAvailable();
     updateFamilyHeaderUI();
 
