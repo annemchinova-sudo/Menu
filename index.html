@@ -1725,6 +1725,7 @@
           <button type="button" class="day-pill" data-rfilter="festive" onclick="setRecipeFilter('festive')">🎉 Праздничные</button>
           <button type="button" class="day-pill" data-rfilter="world" onclick="setRecipeFilter('world')">🌍 Кухни мира</button>
           <button type="button" class="day-pill" data-rfilter="diet" onclick="setRecipeFilter('diet')">🥗 Диетическое</button>
+          <button type="button" class="day-pill" data-rfilter="desserts" onclick="setRecipeFilter('desserts')">🍰 Десерты</button>
           <button type="button" class="day-pill" data-rfilter="disliked" onclick="setRecipeFilter('disliked')">🚫 Скрытые</button>
         </div>
 
@@ -1833,6 +1834,7 @@
             <option value="breakfast">Завтрак</option>
             <option value="lunch">Обед</option>
             <option value="dinner">Ужин</option>
+            <option value="dessert">Десерт</option>
           </select>
         </div>
         <div>
@@ -2881,6 +2883,174 @@
         { name: 'Йогурт натуральный 2%', amount: 25, unit: 'г', category: 'Молочное и яйца' }
       ],
       steps: ['Отварите очищенные кальмары в кипящей воде ровно 2 минуты и нарежьте соломкой.', 'Соедините с огурцом и яйцом, заправьте натуральным йогуртом с зеленью.']
+    },
+
+    // --- ДЕСЕРТЫ: ПРАЗДНИЧНЫЕ (level: 'festive', festiveRole: 'Десерт') ---
+    {
+      id: 'fd1', type: 'dessert', level: 'festive', festiveRole: 'Десерт', kcal: 360, title: 'Тирамису классический в креманках с какао', time: 25,
+      benefit: 'Изысканный итальянский десерт без выпечки для праздничного стола',
+      ingredients: [
+        { name: 'Сыр маскарпоне', amount: 65, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Печенье савоярди', amount: 30, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Сливки 20% или молоко для пропитки', amount: 35, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Какао-порошок', amount: 4, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Взбейте маскарпоне со сливками и щепоткой ванили до нежного крема.', 'Обмакните печенье савоярди в тёплое молоко или слабый какао-напиток, выложите слоями с кремом в креманки и посыпьте какао.']
+    },
+    {
+      id: 'fd2', type: 'dessert', level: 'festive', festiveRole: 'Десерт', kcal: 330, title: 'Панна-котта сливочно-ванильная с ягодным соусом', time: 20,
+      benefit: 'Нежный итальянский пудинг с яркой кислинкой ягод',
+      ingredients: [
+        { name: 'Сливки 10–20%', amount: 95, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Молоко', amount: 35, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Желатин пищевой', amount: 3, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Ягоды замороженные или свежие', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Мёд или сахарная пудра', amount: 8, unit: 'г', category: 'Специи и прочее' }
+      ],
+      steps: ['Замочите желатин в 2 ст.л. холодной воды на 10 минут.', 'Прогрейте сливки с молоком и ванилью (не кипятя), растворите желатин, разлейте по формочкам и охладите 2 часа. Подавайте с протёртыми ягодами.']
+    },
+    {
+      id: 'fd3', type: 'dessert', level: 'festive', festiveRole: 'Десерт', kcal: 380, title: 'Шоколадный фондан с жидкой серединкой и мороженым', time: 20,
+      benefit: 'Эффектный ресторанный десерт за 12 минут в духовке',
+      ingredients: [
+        { name: 'Шоколад тёмный или молочный', amount: 40, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Масло сливочное', amount: 25, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Яйцо куриное', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Мука пшеничная', amount: 15, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Растопите шоколад со сливочным маслом, вмешайте взбитое яйцо и муку.', 'Разлейте по смазанным формочкам и выпекайте ровно 9–10 минут при 200 °C, чтобы серединка осталась жидкой.']
+    },
+    {
+      id: 'fd4', type: 'dessert', level: 'festive', festiveRole: 'Десерт', kcal: 315, title: 'Чизкейк без выпечки с клубникой и творожным сыром', time: 25,
+      benefit: 'Нежный творожно-сливочный тортик на песочной крошке',
+      ingredients: [
+        { name: 'Сыр творожный сливочный', amount: 75, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Печенье песочное', amount: 30, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Масло сливочное', amount: 12, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Клубника или малина свежая', amount: 50, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Измельчите печенье в крошку, смешайте с растопленным маслом и утрамбуйте на дно стаканчиков или формы.', 'Сверху выложите взбитый творожный сыр и украсьте свежей клубникой.']
+    },
+
+    // --- ДЕСЕРТЫ КУХОНЬ МИРА (cuisine + type: 'dessert') ---
+    {
+      id: 'wd1', type: 'dessert', level: 'interesting', cuisine: 'Итальянская', kcal: 345, title: 'Канноли в стаканчиках с кремом из рикотты, апельсином и фисташками', time: 15,
+      benefit: 'Сицилийский десерт с нежной рикоттой и цитрусовой цедрой',
+      ingredients: [
+        { name: 'Сыр рикотта', amount: 85, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Вафельные трубочки или хрустящее печенье', amount: 25, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Апельсин (цедра и дольки)', amount: 0.3, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Фисташки или грецкие орехи', amount: 10, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Взбейте рикотту с ложкой мёда и тёртой цедрой апельсина.', 'Выложите крем в креманки, украсьте кусочками хрустящей вафли, дольками апельсина и дроблеными орехами.']
+    },
+    {
+      id: 'wd2', type: 'dessert', level: 'interesting', cuisine: 'Французская', kcal: 320, title: 'Крем-брюле ванильное с карамельной корочкой', time: 35,
+      benefit: 'Классический французский заварной десерт',
+      ingredients: [
+        { name: 'Сливки 10–20%', amount: 90, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Яйцо куриное (желток)', amount: 1.5, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Сахар тростниковый или обычный', amount: 15, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Взбейте желтки с половиной сахара и ванилью, влейте тёплые сливки.', 'Разлейте по рамекинам и запекайте на водяной бане 25 минут при 150 °C. Перед подачей посыпьте оставшимся сахаром и подрумяньте под грилем.']
+    },
+    {
+      id: 'wd3', type: 'dessert', level: 'interesting', cuisine: 'Грузинская', kcal: 290, title: 'Пеламуши — грузинский виноградный пудинг с грецкими орехами', time: 20,
+      benefit: 'Аутентичный десерт из виноградного сока без сахара и масла',
+      ingredients: [
+        { name: 'Сок виноградный натуральный (тёмный)', amount: 150, unit: 'мл', category: 'Овощи и фрукты' },
+        { name: 'Мука кукурузная мелкая', amount: 22, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Грецкие орехи', amount: 15, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Разведите кукурузную муку в холодном виноградном соке без комочков.', 'Варите на слабом огне, постоянно помешивая венчиком, 8–10 минут до загустения. Разлейте по формочкам и украсьте половинками грецких орехов.']
+    },
+    {
+      id: 'wd4', type: 'dessert', level: 'interesting', cuisine: 'Азиатская', kcal: 280, title: 'Тайский десерт «Манго стики райс» в кокосовом молоке', time: 25,
+      benefit: 'Нежный сладкий рис на кокосовом молоке со спелым манго',
+      ingredients: [
+        { name: 'Рис круглозёрный или жасмин', amount: 45, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Молоко кокосовое', amount: 75, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Манго спелое', amount: 65, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Кунжут', amount: 3, unit: 'г', category: 'Специи и прочее' }
+      ],
+      steps: ['Отварите рис до готовности, влейте тёплое кокосовое молоко со щепоткой соли и дайте настояться 10 минут.', 'Подавайте с ломтиками спелого манго, посыпав кунжутом.']
+    },
+    {
+      id: 'wd5', type: 'dessert', level: 'interesting', cuisine: 'Средиземноморская', kcal: 245, title: 'Греческий йогурт с печёным инжиром или грушей, мёдом и орехами', time: 20,
+      benefit: 'Лёгкий средиземноморский десерт с пробиотиками',
+      ingredients: [
+        { name: 'Йогурт греческий густой', amount: 110, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Груша или инжир свежий', amount: 70, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Грецкие орехи или миндаль', amount: 12, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Мёд натуральный', amount: 1, unit: 'ч.л.', category: 'Специи и прочее' }
+      ],
+      steps: ['Запеките дольки груши или половинки инжира 12 минут при 180 °C.', 'Выложите на охлаждённый греческий йогурт, полейте мёдом и посыпьте орехами.']
+    },
+    {
+      id: 'wd6', type: 'dessert', level: 'interesting', cuisine: 'Мексиканская', kcal: 330, title: 'Запечённые чуррос-палочки с корицей и тёплым шоколадом', time: 25,
+      benefit: 'Хрустящий мексиканский десерт в духовке без фритюра',
+      ingredients: [
+        { name: 'Тесто слоёное', amount: 65, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Корица молотая и сахар', amount: 8, unit: 'г', category: 'Специи и прочее' },
+        { name: 'Шоколад тёмный или молочный', amount: 25, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Молоко', amount: 20, unit: 'мл', category: 'Молочное и яйца' }
+      ],
+      steps: ['Нарежьте тесто полосками, посыпьте смесью корицы с сахаром и выпекайте 12 минут при 200 °C.', 'Растопите шоколад с молоком для соуса и подавайте тёплым.']
+    },
+
+    // --- ДИЕТИЧЕСКИЕ ДЕСЕРТЫ (level: 'diet', dietRole: 'Десерт', type: 'dessert') ---
+    {
+      id: 'dtd1', type: 'dessert', level: 'diet', dietRole: 'Десерт', kcal: 145, title: 'Ягодно-творожное суфле без сахара и выпечки', time: 15,
+      benefit: 'Воздушный белковый десерт всего на 145 ккал',
+      ingredients: [
+        { name: 'Творог мягкий 0–2%', amount: 100, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Ягоды (малина или клубника)', amount: 60, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Желатин пищевой', amount: 3, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Распустите набухший желатин в 30 мл тёплой воды.', 'Взбейте блендером мягкий творог с ягодами, влейте желатин, разлейте по креманкам и уберите в холодильник на 1 час.']
+    },
+    {
+      id: 'dtd2', type: 'dessert', level: 'diet', dietRole: 'Десерт', kcal: 160, title: 'Чиа-пудинг на кокосовом или овсяном молоке с манго', time: 10,
+      benefit: 'Омега-3, клетчатка и тропическая сладость без сахара (160 ккал)',
+      ingredients: [
+        { name: 'Семена чиа', amount: 15, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Молоко овсяное или кокосовое лайт', amount: 110, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Манго или банан', amount: 45, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Залейте семена чиа молоком, перемешайте дважды с интервалом 5 минут и оставьте набухать на 30 минут.', 'Сверху выложите пюре или кубики спелого манго.']
+    },
+    {
+      id: 'dtd3', type: 'dessert', level: 'diet', dietRole: 'Десерт', kcal: 155, title: 'Запечённая груша с рикоттой, корицей и капелькой мёда', time: 20,
+      benefit: 'Нежный тёплый десерт с кальцием и клетчаткой (155 ккал)',
+      ingredients: [
+        { name: 'Груша спелая', amount: 1, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Сыр рикотта', amount: 40, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Корица молотая', amount: 0.5, unit: 'ч.л.', category: 'Специи и прочее' }
+      ],
+      steps: ['Разрежьте грушу пополам, выньте сердцевину, выложите в углубления рикотту, посыпьте корицей и запеките 15 минут при 180 °C.']
+    },
+
+    // --- ПОВСЕДНЕВНЫЕ ДОМАШНИЕ ДЕСЕРТЫ (level: 'simple', type: 'dessert') ---
+    {
+      id: 'ds1', type: 'dessert', level: 'simple', kcal: 210, title: 'Банановое мороженое «Найскрим» с какао за 5 минут', time: 5,
+      benefit: 'Натуральное мороженое из замороженного банана без сливок и сахара',
+      ingredients: [
+        { name: 'Банан спелый (замороженный кружочками)', amount: 1, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Какао-порошок', amount: 5, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Молоко', amount: 20, unit: 'мл', category: 'Молочное и яйца' }
+      ],
+      steps: ['Пробейте замороженные кружочки банана в блендере с какао и ложкой молока до кремовой текстуры мягкого мороженого.']
+    },
+    {
+      id: 'ds2', type: 'dessert', level: 'simple', kcal: 265, title: 'Яблочный крамбл с овсяными хлопьями и корицей', time: 30,
+      benefit: 'Ароматный тёплый пирог с хрустящей овсяной крошкой',
+      ingredients: [
+        { name: 'Яблоко', amount: 1, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Овсяные хлопья', amount: 30, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Масло сливочное', amount: 12, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Корица молотая', amount: 0.5, unit: 'ч.л.', category: 'Специи и прочее' }
+      ],
+      steps: ['Нарежьте яблоко кубиками в формочку, посыпьте корицей.', 'Разотрите овсяные хлопья с холодным сливочным маслом в крошку, выложите сверху и запекайте 20 минут при 185 °C.']
     }
   ];
 
@@ -3338,7 +3508,12 @@
     di1: 430, di2: 440, di3: 470, di4: 415, di5: 420, di6: 445, di7: 435, di8: 330, di9: 390, di10: 365,
     f1: 260, f2: 235, f3: 295, f4: 320, f5: 420, f6: 440, f7: 340, f8: 225,
     // Диетические блюда
-    dt1: 185, dt2: 195, dt3: 210, dt4: 225, dt5: 240, dt6: 230, dt7: 255, dt8: 245, dt9: 215, dt10: 175, dt11: 165, dt12: 190
+    dt1: 185, dt2: 195, dt3: 210, dt4: 225, dt5: 240, dt6: 230, dt7: 255, dt8: 245, dt9: 215, dt10: 175, dt11: 165, dt12: 190,
+    // Десерты
+    fd1: 360, fd2: 330, fd3: 380, fd4: 315,
+    wd1: 345, wd2: 320, wd3: 290, wd4: 280, wd5: 245, wd6: 330,
+    dtd1: 145, dtd2: 160, dtd3: 155,
+    ds1: 210, ds2: 265
   };
 
   function estimateRecipeKcal(recipe) {
@@ -4094,7 +4269,8 @@
       const dietSlots = [
         { role: 'Диетический завтрак', filter: r => r.type === 'breakfast' },
         { role: 'Диетический обед', filter: r => r.type === 'lunch' },
-        { role: 'Лёгкий ужин', filter: r => r.type === 'dinner' }
+        { role: 'Лёгкий ужин', filter: r => r.type === 'dinner' },
+        { role: 'Лёгкий десерт', filter: r => r.type === 'dessert' }
       ];
       const dietPool = all.filter(r => r.level === 'diet');
       dietSlots.forEach(sl => {
@@ -4113,9 +4289,10 @@
         if (byC.length) worldPool = byC;
       }
       const slots = [
-        { role: 'Утро / Выпечка', filter: r => r.type === 'breakfast' },
+        { role: 'Завтрак', filter: r => r.type === 'breakfast' },
         { role: 'Основное блюдо', filter: r => r.type === 'lunch' },
-        { role: 'Вечернее блюдо', filter: r => r.type === 'dinner' }
+        { role: 'Ужин', filter: r => r.type === 'dinner' },
+        { role: 'Десерт', filter: r => r.type === 'dessert' }
       ];
       slots.forEach(sl => {
         let pool = worldPool.filter(sl.filter);
@@ -4123,7 +4300,10 @@
         const rec = pickSpecialRecipe(pool, wishList, used);
         if (rec) {
           used.push(rec.id);
-          items.push({ role: rec.cuisine || sl.role, recipeId: rec.id });
+          const roleLabel = rec.type === 'dessert'
+            ? `${rec.cuisine || ''} • Десерт`.replace(/^\s*•\s*/, '')
+            : (rec.cuisine || sl.role);
+          items.push({ role: roleLabel, recipeId: rec.id });
         }
       });
     }
@@ -4148,17 +4328,20 @@
       pool = all.filter(r => r.level === 'diet' && r.type === curRec.type);
       if (pool.length <= 1) pool = all.filter(r => r.level === 'diet');
     } else {
+      const curRec = getRecipe(item.recipeId);
       pool = all.filter(r => r.cuisine);
       if (specialState.cuisine !== 'Все кухни мира') {
         const byC = pool.filter(r => r.cuisine === specialState.cuisine);
         if (byC.length) pool = byC;
       }
+      const sameType = pool.filter(r => r.type === curRec.type);
+      if (sameType.length > 1) pool = sameType;
     }
     const next = pickSpecialRecipe(pool, wishList, used);
     if (next) {
       specialState.generatedItems[idx].recipeId = next.id;
       if (specialState.mode === 'world' && next.cuisine) {
-        specialState.generatedItems[idx].role = next.cuisine;
+        specialState.generatedItems[idx].role = next.type === 'dessert' ? `${next.cuisine} • Десерт` : next.cuisine;
       }
       renderSpecialTab();
       showToast('Блюдо заменено!');
@@ -4347,7 +4530,7 @@
       ? `Праздник • ${recipe.festiveRole}`
       : recipe.cuisine
         ? `Кухня: ${recipe.cuisine}`
-        : recipe.type === 'breakfast' ? 'Завтрак' : recipe.type === 'lunch' ? 'Обед' : 'Ужин';
+        : recipe.type === 'breakfast' ? 'Завтрак' : recipe.type === 'lunch' ? 'Обед' : recipe.type === 'dessert' ? 'Десерт' : 'Ужин';
 
     const ingRowsHtml = recipe.ingredients.map((ing, idx) => {
       const calcQty = Math.round(ing.amount * totalPortions * 10) / 10;
@@ -4698,7 +4881,7 @@
     }
 
     grid.innerHTML = scored.map(({ recipe, has, miss, pct }) => {
-      const typeLabel = recipe.type === 'breakfast' ? 'Завтрак' : recipe.type === 'lunch' ? 'Обед' : 'Ужин';
+      const typeLabel = recipe.type === 'breakfast' ? 'Завтрак' : recipe.type === 'lunch' ? 'Обед' : recipe.type === 'dessert' ? 'Десерт' : 'Ужин';
       const isFull = miss.length === 0;
       return `
         <div class="recipe-card" onclick="openRecipeModal('${recipe.id}', 1, ${state.servings})">
@@ -4751,7 +4934,7 @@
     }
 
     grid.innerHTML = favRecipes.map(r => {
-      const typeLabel = r.festiveRole ? `Праздник • ${r.festiveRole}` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : 'Ужин');
+      const typeLabel = r.festiveRole ? `Праздник • ${r.festiveRole}` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : r.type === 'dessert' ? 'Десерт' : 'Ужин');
       return `
         <div class="recipe-card" onclick="openRecipeModal('${r.id}', 1, ${state.servings})">
           <div>
@@ -5108,6 +5291,7 @@
       if (recipeFilter === 'festive' && r.level !== 'festive') return false;
       if (recipeFilter === 'world' && !r.cuisine) return false;
       if (recipeFilter === 'diet' && r.level !== 'diet') return false;
+      if (recipeFilter === 'desserts' && r.type !== 'dessert' && r.festiveRole !== 'Десерт') return false;
       if (recipeFilter === 'disliked' && !state.dislikedIds.includes(r.id)) return false;
       if (query) {
         const inTitle = r.title.toLowerCase().includes(query);
@@ -5126,7 +5310,7 @@
     }
 
     grid.innerHTML = filtered.map(r => {
-      const typeLabel = r.festiveRole ? `Праздник • ${r.festiveRole}` : r.dietRole ? `Диета • ${r.dietRole}` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : 'Ужин');
+      const typeLabel = r.festiveRole ? `Праздник • ${r.festiveRole}` : r.dietRole ? `Диета • ${r.dietRole}` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : r.type === 'dessert' ? 'Десерт' : 'Ужин');
       const isLiked = state.likedIds.includes(r.id);
       const isDisliked = state.dislikedIds.includes(r.id);
 
@@ -5312,6 +5496,19 @@
         { name: 'Капуста или брокколи', amount: 60, unit: 'г', category: 'Овощи и фрукты' }
       ],
       steps: ['Сварите бульон из куриного филе 15 минут, добавьте нарезанные овощи и варите ещё 12 минут до мягкости.']
+    },
+    {
+      keys: ['тирамису', 'чизкейк', 'панна', 'десерт', 'торт', 'кекс', 'брауни', 'морожен'],
+      titleDefault: 'Домашний сливочно-ягодный десерт в стаканчиках',
+      type: 'dessert', time: 15, kcal: 290,
+      benefit: 'Нежный десерт с творожным сыром и свежими ягодами',
+      ingredients: [
+        { name: 'Сыр творожный сливочный', amount: 70, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Печенье савоярди или песочное', amount: 25, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Ягоды свежие или замороженные', amount: 50, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Мёд или сахарная пудра', amount: 8, unit: 'г', category: 'Специи и прочее' }
+      ],
+      steps: ['Взбейте творожный сыр с мёдом и ванилью.', 'Выложите слоями раскрошенное печенье, крем и ягоды в креманки.']
     }
   ];
 
@@ -5683,7 +5880,7 @@
       : all;
 
     listEl.innerHTML = filtered.map(r => {
-      const typeLabel = r.festiveRole ? `Праздник` : r.dietRole ? `Диета` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : 'Ужин');
+      const typeLabel = r.festiveRole ? `Праздник` : r.dietRole ? `Диета` : r.cuisine ? r.cuisine : (r.type === 'breakfast' ? 'Завтрак' : r.type === 'lunch' ? 'Обед' : r.type === 'dessert' ? 'Десерт' : 'Ужин');
       return `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; background:#fff; border:1px solid var(--border-soft); border-radius:14px;">
           <div style="min-width:0;">
