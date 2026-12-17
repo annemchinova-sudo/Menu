@@ -1319,6 +1319,84 @@
       white-space: nowrap;
     }
 
+
+    /* New Year Subtle Festive Theme (toggleable) */
+    .ny-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .ny-toggle-btn:hover {
+      background: var(--bg-subtle);
+    }
+    .ny-toggle-btn.active {
+      background: #FDF5E6;
+      border-color: #D4A857;
+      color: #8A5A14;
+    }
+
+    body.ny-theme {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 168, 87, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(85, 122, 99, 0.12), transparent 40%),
+        #F7F8F7;
+    }
+
+    body.ny-theme .top-header {
+      background: rgba(248, 250, 248, 0.94);
+      border-bottom-color: #DCE5DF;
+    }
+
+    body.ny-theme .brand-logo {
+      background: linear-gradient(135deg, #476E57 0%, #2F5241 100%);
+      box-shadow: 0 4px 12px rgba(47, 82, 65, 0.24);
+    }
+
+    body.ny-theme .eyebrow {
+      background: #FDF5E6;
+      color: #8A5A14;
+      border: 1px solid rgba(212, 168, 87, 0.35);
+    }
+
+    body.ny-theme .panel-card {
+      border-color: #E1E7E2;
+      box-shadow: 0 4px 18px rgba(44, 48, 46, 0.045);
+    }
+
+    .ny-garland-ribbon {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      border-radius: 15px;
+      background: linear-gradient(90deg, #EEF4F0 0%, #FDF6E8 50%, #EEF4F0 100%);
+      border: 1px solid #DFC58E;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #3D4A42;
+    }
+
+    body.ny-theme .ny-garland-ribbon {
+      display: flex;
+    }
+
+    .ny-lights {
+      letter-spacing: 3px;
+      font-size: 13px;
+      user-select: none;
+    }
+
     /* Desktop Breakpoints */
     @media (min-width: 860px) {
       .app-shell {
@@ -1401,6 +1479,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="ny-theme-btn" class="ny-toggle-btn active" onclick="toggleNewYearTheme()" title="Новогоднее оформление (вкл/выкл)">
+          <span>🎄</span>
+        </button>
         <button type="button" id="header-family-btn" class="family-btn" onclick="openFamilyModal()" title="Семейная группа и синхронизация устройств">
           <span id="family-sync-dot" class="sync-dot"></span>
           <span id="header-family-label" class="fam-label">Семья</span>
@@ -1419,6 +1500,11 @@
 
   <!-- Main Content -->
   <main class="container main-content">
+
+    <div id="ny-garland-ribbon" class="ny-garland-ribbon">
+      <span>✨ С наступающим Новым годом! Тёплого настроения и вкусных домашних обедов</span>
+      <span class="ny-lights" aria-hidden="true">✦ ❄️ ✦</span>
+    </div>
 
     <!-- Приветственная подсказка для новых пользователей (скрывается навсегда после нажатия "Понятно") -->
     <div id="welcome-banner" class="welcome-banner" style="display:none;">
@@ -3790,6 +3876,38 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+
+  // ==================== НОВОГОДНЕЕ ОФОРМЛЕНИЕ ====================
+  const NY_THEME_KEY = 'domashnee_menu_ny_theme_v1';
+  let nyThemeEnabled = true;
+
+  function applyNewYearThemeUI() {
+    document.body.classList.toggle('ny-theme', nyThemeEnabled);
+    const btn = document.getElementById('ny-theme-btn');
+    if (btn) {
+      btn.classList.toggle('active', nyThemeEnabled);
+      btn.title = nyThemeEnabled ? 'Новогоднее оформление включено (нажмите, чтобы выключить)' : 'Включить новогоднее оформление';
+    }
+  }
+
+  function initNewYearTheme() {
+    try {
+      const saved = localStorage.getItem(NY_THEME_KEY);
+      if (saved === '0') nyThemeEnabled = false;
+      else if (saved === '1') nyThemeEnabled = true;
+    } catch (e) {}
+    applyNewYearThemeUI();
+  }
+
+  function toggleNewYearTheme() {
+    nyThemeEnabled = !nyThemeEnabled;
+    try {
+      localStorage.setItem(NY_THEME_KEY, nyThemeEnabled ? '1' : '0');
+    } catch (e) {}
+    applyNewYearThemeUI();
+    showToast(nyThemeEnabled ? '🎄 Новогоднее оформление включено' : 'Оформление переключено на базовое');
   }
 
   // ==================== TOAST И ШАРИНГ ====================
@@ -6550,6 +6668,7 @@
 
   (function initApp() {
     loadState();
+    initNewYearTheme();
     checkAndShowWelcomeBanner();
     initFirebaseIfAvailable();
     updateFamilyHeaderUI();
