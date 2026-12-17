@@ -1334,7 +1334,7 @@
 
     /* Ровные отступы для переключателей внутри «Меню» и «Рецепты» */
     .sub-nav-bar {
-      display: grid !important;
+      display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px !important;
       padding: 6px !important;
@@ -1466,12 +1466,14 @@
     <div class="container header-inner">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L6 10h4l-5 8h14l-5-8h4L12 2z" fill="currentColor" fill-opacity="0.22"/>
+            <path d="M12 2L6 10h4l-5 8h14l-5-8h4L12 2z"/>
+            <line x1="12" y1="18" x2="12" y2="22"/>
           </svg>
         </div>
         <div style="min-width:0;">
-          <div class="brand-title font-head">Домашнее меню</div>
+          <div class="brand-title font-head">Меню дома</div>
         </div>
       </div>
 
@@ -1534,8 +1536,8 @@
     <!-- Переключатель внутри вкладки «Меню» -->
     <div id="subnav-menu" class="sub-nav-bar">
       <button type="button" class="sub-nav-btn active" data-sub="week" onclick="switchTab('week')">📅 Неделя</button>
-      <button type="button" class="sub-nav-btn" data-sub="custom" onclick="switchTab('custom')">✍️ Своё меню</button>
-      <button type="button" class="sub-nav-btn" data-sub="special" onclick="switchTab('special')">🎉 Праздник и мир</button>
+      <button type="button" class="sub-nav-btn" data-sub="custom" onclick="switchTab('custom')">✍️ Своё</button>
+      <button type="button" class="sub-nav-btn" data-sub="special" onclick="switchTab('special')">🎉 Особые случаи</button>
     </div>
 
     <!-- Переключатель внутри вкладки «Рецепты» -->
@@ -1877,27 +1879,27 @@
             <div class="store-dropdown-wrap" id="store-dropdown-wrap">
               <button type="button" class="btn-oat" style="padding:10px 15px; font-size:13px;" onclick="toggleStoreDropdown(event)">🛍 Заказать в магазине ▾</button>
               <div id="store-dropdown-menu" class="store-dropdown-menu">
-                <a class="store-link-item" href="https://magnit.ru/" target="_blank" rel="noopener" onclick="onSelectStoreLink('Магнит')">
+                <a class="store-link-item" href="https://magnit.ru/" target="_blank" rel="noopener" onclick="return onSelectStoreLink('Магнит', this.href, event)">
                   <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#E60000;"></span> Магнит</span>
                   <span style="font-size:12px; color:var(--text-faint);">↗</span>
                 </a>
-                <a class="store-link-item" href="https://vkusvill.ru/" target="_blank" rel="noopener" onclick="onSelectStoreLink('ВкусВилл')">
+                <a class="store-link-item" href="https://vkusvill.ru/" target="_blank" rel="noopener" onclick="return onSelectStoreLink('ВкусВилл', this.href, event)">
                   <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#2E9E44;"></span> ВкусВилл</span>
                   <span style="font-size:12px; color:var(--text-faint);">↗</span>
                 </a>
-                <a class="store-link-item" href="https://5ka.ru/" target="_blank" rel="noopener" onclick="onSelectStoreLink('Пятёрочка')">
+                <a class="store-link-item" href="https://5ka.ru/" target="_blank" rel="noopener" onclick="return onSelectStoreLink('Пятёрочка', this.href, event)">
                   <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#D9272E;"></span> Пятёрочка</span>
                   <span style="font-size:12px; color:var(--text-faint);">↗</span>
                 </a>
-                <a class="store-link-item" href="https://lenta.com/" target="_blank" rel="noopener" onclick="onSelectStoreLink('Лента')">
+                <a class="store-link-item" href="https://lenta.com/" target="_blank" rel="noopener" onclick="return onSelectStoreLink('Лента', this.href, event)">
                   <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#004B93;"></span> Лента</span>
                   <span style="font-size:12px; color:var(--text-faint);">↗</span>
                 </a>
-                <a class="store-link-item" href="https://chizhik.club/" target="_blank" rel="noopener" onclick="onSelectStoreLink('Чижик')">
+                <a class="store-link-item" href="https://chizhik.club/" target="_blank" rel="noopener" onclick="return onSelectStoreLink('Чижик', this.href, event)">
                   <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#F7C600;"></span> Чижик</span>
                   <span style="font-size:12px; color:var(--text-faint);">↗</span>
                 </a>
-                <a class="store-link-item" href="https://dixy.ru/" target="_blank" rel="noopener" onclick="onSelectStoreLink('Дикси')">
+                <a class="store-link-item" href="https://dixy.ru/" target="_blank" rel="noopener" onclick="return onSelectStoreLink('Дикси', this.href, event)">
                   <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#FF6A00;"></span> Дикси</span>
                   <span style="font-size:12px; color:var(--text-faint);">↗</span>
                 </a>
@@ -3955,11 +3957,11 @@
       btn.classList.toggle('active', btn.dataset.main === mainGroup);
     });
 
-    // Show/hide corresponding sub-navigation bar
+    // Show/hide corresponding sub-navigation bar strictly per section
     const subMenu = document.getElementById('subnav-menu');
     const subRec = document.getElementById('subnav-recipes');
-    if (subMenu) subMenu.style.display = mainGroup === 'menu' ? 'flex' : 'none';
-    if (subRec) subRec.style.display = mainGroup === 'recipes' ? 'flex' : 'none';
+    if (subMenu) subMenu.style.display = mainGroup === 'menu' ? 'grid' : 'none';
+    if (subRec) subRec.style.display = mainGroup === 'recipes' ? 'grid' : 'none';
 
     document.querySelectorAll('.sub-nav-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.sub === tabName);
@@ -5003,6 +5005,36 @@
         ${addIngBlock}
       </div>
 
+      ${(activeTab === 'recipes' && recipeFilter === 'multicooker') ? (() => {
+        const mc = getMulticookerAdvice(recipe);
+        return `
+          <div style="margin-top:14px; background:#EEF4F0; border:1px solid #C6DACD; border-radius:16px; padding:12px 14px;">
+            <div style="font-size:13px; font-weight:800; color:var(--sage);">
+              🥘 В мультиварке${mc.isAdapted ? ' (адаптированный режим)' : ''}:
+            </div>
+            <div style="font-size:13px; margin-top:4px; color:var(--text-main);">
+              Режим: <b>${escHtml(mc.mode)}</b> • Время: <b>~${mc.time} мин</b>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${escHtml(mc.tip)}</div>
+          </div>
+        `;
+      })() : ''}
+
+      ${(activeTab === 'recipes' && recipeFilter === 'oven') ? (() => {
+        const ov = getOvenAdvice(recipe);
+        return `
+          <div style="margin-top:14px; background:#FDF5E6; border:1px solid #E5C890; border-radius:16px; padding:12px 14px;">
+            <div style="font-size:13px; font-weight:800; color:#8A5A14;">
+              🔥 В духовке${ov.isAdapted ? ' (адаптированный режим)' : ''}:
+            </div>
+            <div style="font-size:13px; margin-top:4px; color:var(--text-main);">
+              Температура: <b>${escHtml(ov.temp)}</b> • Время: <b>~${ov.time} мин</b>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${escHtml(ov.tip)}</div>
+          </div>
+        `;
+      })() : ''}
+
       <div style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
         <strong style="font-size:15px;">Как готовить:</strong>
         ${stepsHtml}
@@ -5731,7 +5763,7 @@
 
       <div class="price-est-grid">
         ${storeCalcs.map((st, idx) => `
-          <a class="price-store-box ${idx === 0 ? 'best' : ''}" href="${st.homeUrl}" target="_blank" rel="noopener">
+          <a class="price-store-box ${idx === 0 ? 'best' : ''}" href="${st.homeUrl}" target="_blank" rel="noopener" onclick="return openStorePopup(this.href, '${st.id}', event)">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
               <span style="display:flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--text-main);">
                 <span class="store-dot" style="background:${st.color}; width:8px; height:8px;"></span>${st.name}
@@ -5771,7 +5803,7 @@
 
       <div style="display:flex; flex-direction:column; gap:7px; margin-top:12px;">
         ${PRICE_STORES.map(st => `
-          <a class="store-link-item" style="border:1px solid var(--border-soft); background:#fff; padding:11px 14px;" href="${st.searchUrl(cleanQ)}" target="_blank" rel="noopener">
+          <a class="store-link-item" style="border:1px solid var(--border-soft); background:#fff; padding:11px 14px;" href="${st.searchUrl(cleanQ)}" target="_blank" rel="noopener" onclick="return openStorePopup(this.href, '${st.id}', event)">
             <span style="display:flex; align-items:center; gap:9px;">
               <span class="store-dot" style="background:${st.color};"></span>
               <span>Найти «${escHtml(cleanQ)}» в <b>${st.name}</b></span>
@@ -5799,10 +5831,37 @@
     if (menu) menu.classList.toggle('open');
   }
 
-  function onSelectStoreLink(storeName) {
+
+  function openStorePopup(url, storeName, ev) {
+    if (ev) ev.preventDefault();
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 760;
+    if (isMobile) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return false;
+    }
+    const w = Math.min(1100, Math.max(760, Math.round(window.screen.availWidth * 0.65)));
+    const h = Math.min(820, Math.max(600, Math.round(window.screen.availHeight * 0.85)));
+    const left = Math.max(0, Math.round((window.screen.availWidth - w) / 2) + 80);
+    const top = Math.max(0, Math.round((window.screen.availHeight - h) / 2));
+    const win = window.open(
+      url,
+      'store_popup_' + String(storeName || 'shop').replace(/[^a-z0-9]/gi, ''),
+      `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+    if (!win) {
+      // Fallback if browser blocked popup
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      try { win.focus(); } catch (e) {}
+    }
+    return false;
+  }
+
+  function onSelectStoreLink(storeName, url, ev) {
     const menu = document.getElementById('store-dropdown-menu');
     if (menu) menu.classList.remove('open');
-    showToast(`Открываем ${storeName}...`);
+    showToast(`Открываем ${storeName} в отдельном окне...`);
+    if (url) return openStorePopup(url, storeName, ev);
   }
 
   document.addEventListener('click', function(e) {
@@ -5909,6 +5968,90 @@
     return getRecipeAppliances(recipe).includes('oven');
   }
 
+
+  // ==================== ПОДСКАЗКИ РЕЖИМА ДЛЯ МУЛЬТИВАРКИ И ДУХОВКИ ====================
+  function getMulticookerAdvice(recipe) {
+    if (!recipe) return null;
+    const txt = ((recipe.title || '') + ' ' + (recipe.steps || []).join(' ')).toLowerCase().replace(/ё/g, 'е');
+    const explicit = /мультиварк/.test(txt);
+
+    let mode = '«Тушение»';
+    let time = recipe.time ? Math.max(15, recipe.time) : 35;
+    let tip = 'Сложите подготовленные продукты в чашу мультиварки, закройте крышку и готовьте до сигнала.';
+
+    if (/(суп|борщ|уха|харчо|рассольник)/.test(txt)) {
+      mode = '«Суп» (или «Тушение»)';
+      time = recipe.time ? Math.max(30, recipe.time) : 45;
+      tip = 'Заложите ингредиенты в чашу, залейте водой или бульоном и готовьте под закрытой крышкой.';
+    } else if (/(плов|гречк|рис|булгур|перлов)/.test(txt) && !/(суп|запеканк|тефтел|ежик)/.test(txt)) {
+      mode = '«Плов» / «Крупы»';
+      time = 30;
+      tip = 'При желании сначала слегка обжарьте мясо/овощи на «Жарке» 5–7 мин, затем всыпьте крупу, залейте водой и включите основной режим.';
+    } else if (/(каш|овсян)/.test(txt)) {
+      mode = '«Молочная каша»';
+      time = 20;
+      tip = 'Смажьте верхний край чаши кусочком сливочного масла, чтобы молоко не «убежало».';
+    } else if (/(запеканк|пирог|киш|омлет|шарлот|крамбл)/.test(txt)) {
+      mode = '«Выпечка»';
+      time = recipe.time ? Math.max(25, recipe.time) : 40;
+      tip = 'Смажьте чашу маслом и слегка присыпьте манкой или сухарями для лёгкого извлечения.';
+    } else if (/(на пару|паров)/.test(txt)) {
+      mode = '«Варка на пару»';
+      time = 20;
+      tip = 'Налейте в чашу 0,5 л воды, установите контейнер-пароварку с продуктами и готовьте под крышкой.';
+    } else if (/(тефтел|фрикадел|ежик|гуляш|рагу|кролик|чахохбил|бефстроганов|оссобуко|фрикасе|жарко)/.test(txt)) {
+      mode = '«Тушение»';
+      time = recipe.time ? Math.max(25, recipe.time) : 40;
+      tip = 'Залейте соусом или водой наполовину и томите под закрытой крышкой до мягкости.';
+    }
+
+    return {
+      mode,
+      time,
+      tip,
+      isAdapted: !explicit
+    };
+  }
+
+  function getOvenAdvice(recipe) {
+    if (!recipe) return null;
+    const txt = ((recipe.title || '') + ' ' + (recipe.steps || []).join(' ')).toLowerCase().replace(/ё/g, 'е');
+    const explicit = /(духовк|запек|запеч|выпек|противн|пергамент|фольг|гратен|рамекин)/.test(txt);
+
+    // Пытаемся извлечь точную температуру и время из шагов, если они там указаны
+    const tempMatch = txt.match(/(\d{3})\s*(?:°c|°|градус)/);
+    const timeMatch = txt.match(/(\d{1,2})\s*(?:–|-)?\s*\d{0,2}\s*мин/);
+
+    let temp = tempMatch ? tempMatch[1] + ' °C' : '180–190 °C';
+    let time = timeMatch ? Number(timeMatch[1]) : (recipe.time ? Math.max(15, recipe.time) : 25);
+    let tip = 'Разогрейте духовку заранее и выложите продукты в форму или на противень с пергаментом.';
+
+    if (/(рыб|треск|минта|судак|хек|горбуш|форел|лосос|скумбри)/.test(txt)) {
+      if (!tempMatch) temp = '185 °C';
+      if (!timeMatch) time = 20;
+      tip = 'Запекайте в фольге, пергаменте или под соусом, чтобы рыба осталась сочной.';
+    } else if (/(пицц|хачапур|лодочк|брускетт|тост|чуррос|фондан)/.test(txt)) {
+      if (!tempMatch) temp = '200 °C';
+      if (!timeMatch) time = 12;
+      tip = 'Ставьте на средний уровень хорошо разогретой духовки.';
+    } else if (/(запеканк|киш|гратен|лазань)/.test(txt)) {
+      if (!tempMatch) temp = '180 °C';
+      if (!timeMatch) time = 30;
+      tip = 'Для румяной корочки за 5–10 минут до готовности можно посыпать сыром.';
+    } else if (/(котлет|оладь|тефтел|ежик|голен|крыл|куриц|индейк|утк|говядин|свинин)/.test(txt)) {
+      if (!tempMatch) temp = '190 °C';
+      if (!timeMatch) time = 30;
+      tip = 'Удобнее запекать на пергаменте или в форме под фольгой (снять фольгу за 5 мин до конца для корочки).';
+    }
+
+    return {
+      temp,
+      time,
+      tip,
+      isAdapted: !explicit
+    };
+  }
+
   function isMulticookerRecipe(recipe) {
     return getRecipeAppliances(recipe).includes('multicooker');
   }
@@ -5975,6 +6118,14 @@
               </div>
             </div>
             <div class="meal-title" style="font-size:15px;">${escHtml(r.title)}</div>
+            ${recipeFilter === 'multicooker' ? (() => {
+              const mc = getMulticookerAdvice(r);
+              return `<div style="margin-top:5px; font-size:11.5px; font-weight:700; color:var(--sage); background:var(--sage-light); display:inline-block; padding:3px 8px; border-radius:7px;">🥘 ${escHtml(mc.mode)} • ~${mc.time} мин</div>`;
+            })() : ''}
+            ${recipeFilter === 'oven' ? (() => {
+              const ov = getOvenAdvice(r);
+              return `<div style="margin-top:5px; font-size:11.5px; font-weight:700; color:#8A5A14; background:#FDF5E6; display:inline-block; padding:3px 8px; border-radius:7px;">🔥 ${escHtml(ov.temp)} • ~${ov.time} мин</div>`;
+            })() : ''}
             <div class="meal-meta" style="margin-top:4px;">${escHtml(r.ingredients.map(i => i.name).join(', '))}</div>
           </div>
 
