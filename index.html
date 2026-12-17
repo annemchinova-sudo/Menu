@@ -1320,81 +1320,88 @@
     }
 
 
-    /* New Year Subtle Festive Theme (toggleable) */
-    .ny-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 9px 11px;
-      border-radius: 13px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      flex-shrink: 0;
-      transition: all 0.15s ease;
+    /* Новогодний фон: аккуратный паттерн с ёлочками, шариками, веточками и снежинками */
+    body {
+      background-color: #F7F8F6;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 168, 87, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(85, 122, 99, 0.10), transparent 40%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3C!-- Снежинка 1 --%3E%3Cg transform='translate(28,32)' stroke='%2388A494' stroke-width='1.2' stroke-linecap='round' opacity='0.45'%3E%3Cpath d='M0-10V10M-8.6-5L8.6 5M8.6-5L-8.6 5'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%2388A494'/%3E%3C/g%3E%3C!-- Ёлочка --%3E%3Cg transform='translate(132,38)' opacity='0.34'%3E%3Cpath d='M0-14L-7-4H-3L-9 6H-3L-11 15H11L3 6H9L3-4H7L0-14Z' fill='%23557A63'/%3E%3Crect x='-2' y='15' width='4' height='5' rx='1' fill='%238B6F52'/%3E%3Ccircle cx='0' cy='-16' r='2' fill='%23D4A857'/%3E%3C/g%3E%3C!-- Шарик --%3E%3Cg transform='translate(48,128)' opacity='0.36'%3E%3Cpath d='M0-16V-9' stroke='%23A67956' stroke-width='1.2'/%3E%3Crect x='-3' y='-11' width='6' height='3' rx='1' fill='%23A67956'/%3E%3Ccircle cx='0' cy='0' r='9' fill='%23D4A857'/%3E%3Cpath d='M-6 -2 Q0 2 6 -2' stroke='%23FFF' stroke-width='1' stroke-linecap='round' opacity='0.6'/%3E%3C/g%3E%3C!-- Веточка --%3E%3Cg transform='translate(138,136) rotate(-25)' stroke='%23557A63' stroke-width='1.4' stroke-linecap='round' opacity='0.36'%3E%3Cpath d='M-14 0H14'/%3E%3Cpath d='M-8 0L-12-5M-8 0L-12 5M-2 0L-6-6M-2 0L-6 6M4 0L0-6M4 0L0 6M10 0L6-5M10 0L6 5'/%3E%3Ccircle cx='15' cy='0' r='1.8' fill='%23C95B5B' stroke='none'/%3E%3C/g%3E%3C!-- Снежинка 2 --%3E%3Cg transform='translate(92,86)' stroke='%23C89D7C' stroke-width='1.1' stroke-linecap='round' opacity='0.4'%3E%3Cpath d='M0-7V7M-6-3.5L6 3.5M6-3.5L-6 3.5'/%3E%3C/g%3E%3C!-- Точки снега --%3E%3Ccircle cx='80' cy='22' r='1.6' fill='%2388A494' opacity='0.35'/%3E%3Ccircle cx='164' cy='90' r='1.8' fill='%23D4A857' opacity='0.3'/%3E%3Ccircle cx='18' cy='88' r='1.5' fill='%23C89D7C' opacity='0.35'/%3E%3Ccircle cx='98' cy='158' r='1.6' fill='%23557A63' opacity='0.3'/%3E%3C/svg%3E");
+      background-repeat: no-repeat, no-repeat, repeat;
+      background-size: auto, auto, 180px 180px;
+      background-attachment: fixed;
     }
-    .ny-toggle-btn:hover {
+
+    /* Ровные отступы для переключателей внутри «Меню» и «Рецепты» */
+    .sub-nav-bar {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px !important;
+      padding: 6px !important;
       background: var(--bg-subtle);
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
     }
-    .ny-toggle-btn.active {
-      background: #FDF5E6;
-      border-color: #D4A857;
-      color: #8A5A14;
-    }
-
-    body.ny-theme {
-      background:
-        radial-gradient(circle at 12% 8%, rgba(212, 168, 87, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(85, 122, 99, 0.12), transparent 40%),
-        #F7F8F7;
-    }
-
-    body.ny-theme .top-header {
-      background: rgba(248, 250, 248, 0.94);
-      border-bottom-color: #DCE5DF;
+    .sub-nav-btn {
+      min-width: 0 !important;
+      padding: 10px 8px !important;
+      font-size: 12.5px !important;
+      text-align: center;
+      border-radius: 11px;
+      gap: 5px;
+      white-space: normal !important;
+      line-height: 1.25;
     }
 
-    body.ny-theme .brand-logo {
-      background: linear-gradient(135deg, #476E57 0%, #2F5241 100%);
-      box-shadow: 0 4px 12px rgba(47, 82, 65, 0.24);
-    }
-
-    body.ny-theme .eyebrow {
-      background: #FDF5E6;
-      color: #8A5A14;
-      border: 1px solid rgba(212, 168, 87, 0.35);
-    }
-
-    body.ny-theme .panel-card {
-      border-color: #E1E7E2;
-      box-shadow: 0 4px 18px rgba(44, 48, 46, 0.045);
-    }
-
-    .ny-garland-ribbon {
-      display: none;
+    /* Сворачиваемые панели «Меню на неделю» и «База рецептов» */
+    .panel-collapse-header {
+      width: 100%;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 14px;
-      margin-bottom: 14px;
-      border-radius: 15px;
-      background: linear-gradient(90deg, #EEF4F0 0%, #FDF6E8 50%, #EEF4F0 100%);
-      border: 1px solid #DFC58E;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #3D4A42;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .panel-collapse-chevron {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-light);
+      padding: 6px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .panel-collapse-body.collapsed {
+      display: none !important;
     }
 
-    body.ny-theme .ny-garland-ribbon {
+    /* Вертикальный список фильтров в разделе «Рецепты» */
+    .recipe-filter-list {
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
     }
-
-    .ny-lights {
-      letter-spacing: 3px;
-      font-size: 13px;
-      user-select: none;
+    .recipe-filter-list .day-pill {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .recipe-filter-list .day-pill.active::after {
+      content: '✓';
+      font-weight: 800;
     }
 
     /* Desktop Breakpoints */
@@ -1479,9 +1486,6 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="ny-theme-btn" class="ny-toggle-btn active" onclick="toggleNewYearTheme()" title="Новогоднее оформление (вкл/выкл)">
-          <span>🎄</span>
-        </button>
         <button type="button" id="header-family-btn" class="family-btn" onclick="openFamilyModal()" title="Семейная группа и синхронизация устройств">
           <span id="family-sync-dot" class="sync-dot"></span>
           <span id="header-family-label" class="fam-label">Семья</span>
@@ -1500,11 +1504,6 @@
 
   <!-- Main Content -->
   <main class="container main-content">
-
-    <div id="ny-garland-ribbon" class="ny-garland-ribbon">
-      <span>✨ С наступающим Новым годом! Тёплого настроения и вкусных домашних обедов</span>
-      <span class="ny-lights" aria-hidden="true">✦ ❄️ ✦</span>
-    </div>
 
     <!-- Приветственная подсказка для новых пользователей (скрывается навсегда после нажатия "Понятно") -->
     <div id="welcome-banner" class="welcome-banner" style="display:none;">
@@ -1549,14 +1548,16 @@
     <!-- ==================== ВКЛАДКА 1: МЕНЮ НА НЕДЕЛЮ ==================== -->
     <section id="tab-week" class="tab-section active">
       <div class="panel-card">
-        <div class="control-top">
+        <button type="button" class="panel-collapse-header" onclick="toggleWeekPanelCollapse()">
           <div>
             <div class="eyebrow">✨ Умный план Пн–Вс</div>
             <h1 class="section-title">Меню на неделю</h1>
             <p class="section-desc">Завтраки свежие • Обеды и ужины на 1, 2 или 3 дня</p>
           </div>
-        </div>
+          <span id="week-panel-chevron" class="panel-collapse-chevron">Свернуть ▴</span>
+        </button>
 
+        <div id="week-panel-body" class="panel-collapse-body">
         <div class="selectors-row">
           <div class="selector-box">
             <span class="selector-label">👥 Порций:</span>
@@ -1637,6 +1638,7 @@
           <button type="button" id="btn-undo-week" class="btn-undo" style="display:none;" onclick="undoWeekPlan()" title="Вернуть прошлое меню">
             ↩ Вернуть прошлое меню
           </button>
+        </div>
         </div>
       </div>
 
@@ -1946,28 +1948,34 @@
     <!-- ==================== ВКЛАДКА 6: БАЗА РЕЦЕПТОВ ==================== -->
     <section id="tab-recipes" class="tab-section">
       <div class="panel-card">
-        <div class="control-top">
+        <button type="button" class="panel-collapse-header" onclick="toggleRecipesPanelCollapse()">
           <div>
-            <h2 class="section-title">База рецептов (<span id="recipes-total-count">54</span>)</h2>
+            <h2 class="section-title">База рецептов</h2>
             <p class="section-desc">Ставьте ❤️ любимым блюдам, возвращайте скрытые или добавляйте свои.</p>
           </div>
-          <button type="button" class="btn-oat" onclick="openAddRecipeModal()">+ Добавить свой рецепт</button>
-        </div>
+          <span id="recipes-panel-chevron" class="panel-collapse-chevron">Свернуть ▴</span>
+        </button>
 
-        <div class="day-pills-bar" style="margin-top:14px; display:flex;" id="recipe-filter-bar">
-          <button type="button" class="day-pill active" data-rfilter="all" onclick="setRecipeFilter('all')">Все</button>
-          <button type="button" class="day-pill" data-rfilter="simple" onclick="setRecipeFilter('simple')">На каждый день</button>
-          <button type="button" class="day-pill" data-rfilter="interesting" onclick="setRecipeFilter('interesting')">✨ С изюминкой</button>
-          <button type="button" class="day-pill" data-rfilter="festive" onclick="setRecipeFilter('festive')">🎉 Праздничные</button>
-          <button type="button" class="day-pill" data-rfilter="world" onclick="setRecipeFilter('world')">🌍 Кухни мира</button>
-          <button type="button" class="day-pill" data-rfilter="diet" onclick="setRecipeFilter('diet')">🥗 Диетическое</button>
-          <button type="button" class="day-pill" data-rfilter="desserts" onclick="setRecipeFilter('desserts')">🍰 Десерты</button>
-          <button type="button" class="day-pill" data-rfilter="oven" onclick="setRecipeFilter('oven')">🔥 В духовке</button>
-          <button type="button" class="day-pill" data-rfilter="multicooker" onclick="setRecipeFilter('multicooker')">🥘 В мультиварке</button>
-          <button type="button" class="day-pill" data-rfilter="disliked" onclick="setRecipeFilter('disliked')">🚫 Скрытые</button>
-        </div>
+        <div id="recipes-panel-body" class="panel-collapse-body">
+          <div style="margin-top:12px;">
+            <button type="button" class="btn-oat" style="width:100%;" onclick="openAddRecipeModal()">+ Добавить свой рецепт</button>
+          </div>
 
-        <input type="text" id="recipe-search-input" class="text-input" style="width:100%; margin-top:6px;" placeholder="Поиск блюда или ингредиента..." oninput="renderRecipesTab()" />
+          <input type="text" id="recipe-search-input" class="text-input" style="width:100%; margin-top:12px;" placeholder="Поиск блюда или ингредиента..." oninput="renderRecipesTab()" />
+
+          <div class="recipe-filter-list" id="recipe-filter-bar">
+            <button type="button" class="day-pill active" data-rfilter="all" onclick="setRecipeFilter('all')">Все</button>
+            <button type="button" class="day-pill" data-rfilter="simple" onclick="setRecipeFilter('simple')">На каждый день</button>
+            <button type="button" class="day-pill" data-rfilter="interesting" onclick="setRecipeFilter('interesting')">✨ С изюминкой</button>
+            <button type="button" class="day-pill" data-rfilter="festive" onclick="setRecipeFilter('festive')">🎉 Праздничные</button>
+            <button type="button" class="day-pill" data-rfilter="world" onclick="setRecipeFilter('world')">🌍 Кухни мира</button>
+            <button type="button" class="day-pill" data-rfilter="diet" onclick="setRecipeFilter('diet')">🥗 Диетическое</button>
+            <button type="button" class="day-pill" data-rfilter="desserts" onclick="setRecipeFilter('desserts')">🍰 Десерты</button>
+            <button type="button" class="day-pill" data-rfilter="oven" onclick="setRecipeFilter('oven')">🔥 В духовке</button>
+            <button type="button" class="day-pill" data-rfilter="multicooker" onclick="setRecipeFilter('multicooker')">🥘 В мультиварке</button>
+            <button type="button" class="day-pill" data-rfilter="disliked" onclick="setRecipeFilter('disliked')">🚫 Скрытые</button>
+          </div>
+        </div>
       </div>
 
       <div class="cards-grid" id="recipes-db-grid"></div>
@@ -3879,37 +3887,6 @@
   }
 
 
-  // ==================== НОВОГОДНЕЕ ОФОРМЛЕНИЕ ====================
-  const NY_THEME_KEY = 'domashnee_menu_ny_theme_v1';
-  let nyThemeEnabled = true;
-
-  function applyNewYearThemeUI() {
-    document.body.classList.toggle('ny-theme', nyThemeEnabled);
-    const btn = document.getElementById('ny-theme-btn');
-    if (btn) {
-      btn.classList.toggle('active', nyThemeEnabled);
-      btn.title = nyThemeEnabled ? 'Новогоднее оформление включено (нажмите, чтобы выключить)' : 'Включить новогоднее оформление';
-    }
-  }
-
-  function initNewYearTheme() {
-    try {
-      const saved = localStorage.getItem(NY_THEME_KEY);
-      if (saved === '0') nyThemeEnabled = false;
-      else if (saved === '1') nyThemeEnabled = true;
-    } catch (e) {}
-    applyNewYearThemeUI();
-  }
-
-  function toggleNewYearTheme() {
-    nyThemeEnabled = !nyThemeEnabled;
-    try {
-      localStorage.setItem(NY_THEME_KEY, nyThemeEnabled ? '1' : '0');
-    } catch (e) {}
-    applyNewYearThemeUI();
-    showToast(nyThemeEnabled ? '🎄 Новогоднее оформление включено' : 'Оформление переключено на базовое');
-  }
-
   // ==================== TOAST И ШАРИНГ ====================
   let toastTimeout = null;
   function showToast(msg) {
@@ -5469,7 +5446,7 @@
                   <span class="checkbox-box">${item.checked ? '✓' : ''}</span>
                   <div style="min-width:0;">
                     <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
-                    ${itemEst > 0 ? `<div style="font-size:11px; color:var(--text-faint);">~${itemEst} ₽ (средн.)</div>` : ''}
+                    ${itemEst > 0 ? `<div style="font-size:11px; color:var(--text-faint);">~${itemEst} ₽ (средн. ${getItemUnitPriceLabel(item.name, item.unit, item.category)})</div>` : ''}
                   </div>
                 </div>
                 <div class="shop-calc-row" onclick="event.stopPropagation()">
@@ -5521,7 +5498,7 @@
                   <span class="checkbox-box" style="${item.checked ? 'background:#6B4D8A; border-color:#6B4D8A;' : ''}">${item.checked ? '✓' : ''}</span>
                   <div style="min-width:0;">
                     <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
-                    ${itemEst > 0 ? `<div style="font-size:11px; color:var(--text-faint);">~${itemEst} ₽ (средн.)</div>` : ''}
+                    ${itemEst > 0 ? `<div style="font-size:11px; color:var(--text-faint);">~${itemEst} ₽ (средн. ${getItemUnitPriceLabel(item.name, item.unit, item.category)})</div>` : ''}
                   </div>
                 </div>
                 <div class="shop-calc-row" onclick="event.stopPropagation()">
@@ -5668,6 +5645,28 @@
     if (category === 'Овощи и фрукты') return Math.round((uLow === 'шт' ? amt * 28 : amt * 0.16));
     if (category === 'Бакалея и крупы') return Math.round((uLow === 'г' ? amt : amt * 50) * 0.18);
     return Math.round(Math.max(10, amt * 0.2));
+  }
+
+
+  function getItemUnitPriceLabel(name, unit, category) {
+    const nLow = String(name || '').toLowerCase().replace(/ё/g, 'е');
+    const uLow = String(unit || '').toLowerCase().trim();
+    for (const rule of AVG_PRICE_RULES) {
+      if (rule.keys.some(k => nLow.includes(k))) {
+        if (rule.perPc && (uLow === 'шт' || uLow === 'кочан')) {
+          return `${rule.perPc} ₽/${uLow}`;
+        }
+        if (rule.perKg) {
+          if (uLow === 'мл') return `${rule.perKg} ₽/л`;
+          return `${rule.perKg} ₽/кг`;
+        }
+      }
+    }
+    if (category === 'Мясо и рыба') return '480 ₽/кг';
+    if (category === 'Молочное и яйца') return uLow === 'мл' ? '280 ₽/л' : '280 ₽/кг';
+    if (category === 'Овощи и фрукты') return uLow === 'шт' ? '28 ₽/шт' : '160 ₽/кг';
+    if (category === 'Бакалея и крупы') return '180 ₽/кг';
+    return '200 ₽/кг';
   }
 
   function togglePriceCalcSelect(pKey) {
@@ -6654,6 +6653,43 @@
     showToast('Рецепт удалён');
   }
 
+
+  // ==================== СВОРАЧИВАНИЕ ПАНЕЛЕЙ (МЕНЮ НА НЕДЕЛЮ И БАЗА РЕЦЕПТОВ) ====================
+  const WEEK_COLLAPSE_KEY = 'domashnee_menu_week_collapsed_v1';
+  const RECIPES_COLLAPSE_KEY = 'domashnee_menu_recipes_collapsed_v1';
+
+  function applyCollapseUI(bodyId, chevronId, isCollapsed) {
+    const body = document.getElementById(bodyId);
+    const chev = document.getElementById(chevronId);
+    if (body) body.classList.toggle('collapsed', isCollapsed);
+    if (chev) chev.textContent = isCollapsed ? 'Развернуть ▾' : 'Свернуть ▴';
+  }
+
+  function initCollapsiblePanels() {
+    try {
+      const wc = localStorage.getItem(WEEK_COLLAPSE_KEY) === '1';
+      const rc = localStorage.getItem(RECIPES_COLLAPSE_KEY) === '1';
+      applyCollapseUI('week-panel-body', 'week-panel-chevron', wc);
+      applyCollapseUI('recipes-panel-body', 'recipes-panel-chevron', rc);
+    } catch (e) {}
+  }
+
+  function toggleWeekPanelCollapse() {
+    const body = document.getElementById('week-panel-body');
+    if (!body) return;
+    const next = !body.classList.contains('collapsed');
+    applyCollapseUI('week-panel-body', 'week-panel-chevron', next);
+    try { localStorage.setItem(WEEK_COLLAPSE_KEY, next ? '1' : '0'); } catch (e) {}
+  }
+
+  function toggleRecipesPanelCollapse() {
+    const body = document.getElementById('recipes-panel-body');
+    if (!body) return;
+    const next = !body.classList.contains('collapsed');
+    applyCollapseUI('recipes-panel-body', 'recipes-panel-chevron', next);
+    try { localStorage.setItem(RECIPES_COLLAPSE_KEY, next ? '1' : '0'); } catch (e) {}
+  }
+
   // ==================== ИНИЦИАЛИЗАЦИЯ ====================
   function renderAll() {
     updateTopSelectors();
@@ -6668,8 +6704,8 @@
 
   (function initApp() {
     loadState();
-    initNewYearTheme();
     checkAndShowWelcomeBanner();
+    initCollapsiblePanels();
     initFirebaseIfAvailable();
     updateFamilyHeaderUI();
 
