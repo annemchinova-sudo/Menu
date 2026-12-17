@@ -279,7 +279,7 @@
 
     .mobile-nav-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       height: 64px;
       max-width: 680px;
       margin: 0 auto;
@@ -1190,6 +1190,135 @@
       margin-top: 6px;
     }
 
+
+    /* 3-tab navigation + sub-navigation pills */
+    .sub-nav-bar {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 5px;
+      border-radius: 15px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-nav-bar::-webkit-scrollbar { display: none; }
+    .sub-nav-btn {
+      flex: 1;
+      min-width: 96px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .sub-nav-btn.active {
+      background: var(--bg-card);
+      color: var(--sage);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    /* Price estimate panel in Shopping */
+    .price-est-card {
+      background: linear-gradient(135deg, #F3F7F4 0%, #FAF6F0 100%);
+      border: 1px solid var(--sage-mid);
+      border-radius: var(--radius-xl);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+    .price-est-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 680px) {
+      .price-est-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (min-width: 1020px) {
+      .price-est-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    .price-store-box {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-decoration: none;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .price-store-box:hover {
+      border-color: var(--sage);
+      transform: translateY(-1px);
+    }
+    .price-store-box.best {
+      border: 2px solid var(--sage);
+      background: var(--sage-light);
+    }
+    .price-compare-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .price-compare-btn:hover {
+      background: var(--oat-light);
+      border-color: var(--oat);
+    }
+    .price-sel-chk {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--oat);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .price-sel-chk.selected {
+      background: var(--oat);
+    }
+    .shop-calc-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .shop-est-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-main);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
     /* Desktop Breakpoints */
     @media (min-width: 860px) {
       .app-shell {
@@ -1262,17 +1391,13 @@
       </div>
 
       <nav class="desk-nav" aria-label="Разделы">
-        <button type="button" class="desk-nav-btn active" data-tab="week" onclick="switchTab('week')">Меню</button>
-        <button type="button" class="desk-nav-btn" data-tab="custom" onclick="switchTab('custom')">Своё меню</button>
-        <button type="button" class="desk-nav-btn" data-tab="special" onclick="switchTab('special')">Праздник и мир</button>
-        <button type="button" class="desk-nav-btn" data-tab="fridge" onclick="switchTab('fridge')">Холодильник</button>
-        <button type="button" class="desk-nav-btn" data-tab="favorites" onclick="switchTab('favorites')">
-          Избранное <span class="badge-pill fav-badge">0</span>
+        <button type="button" class="desk-nav-btn active" data-main="menu" onclick="switchMainTab('menu')">Меню</button>
+        <button type="button" class="desk-nav-btn" data-main="recipes" onclick="switchMainTab('recipes')">
+          Рецепты <span class="badge-pill fav-badge" title="В избранном">0</span>
         </button>
-        <button type="button" class="desk-nav-btn" data-tab="shopping" onclick="switchTab('shopping')">
+        <button type="button" class="desk-nav-btn" data-main="shopping" onclick="switchMainTab('shopping')">
           Покупки <span class="badge-pill shop-badge">0</span>
         </button>
-        <button type="button" class="desk-nav-btn" data-tab="recipes" onclick="switchTab('recipes')">Рецепты</button>
       </nav>
 
       <div class="header-actions">
@@ -1320,6 +1445,20 @@
       </div>
     </div>
 
+
+    <!-- Переключатель внутри вкладки «Меню» -->
+    <div id="subnav-menu" class="sub-nav-bar">
+      <button type="button" class="sub-nav-btn active" data-sub="week" onclick="switchTab('week')">📅 Неделя</button>
+      <button type="button" class="sub-nav-btn" data-sub="custom" onclick="switchTab('custom')">✍️ Своё меню</button>
+      <button type="button" class="sub-nav-btn" data-sub="special" onclick="switchTab('special')">🎉 Праздник и мир</button>
+    </div>
+
+    <!-- Переключатель внутри вкладки «Рецепты» -->
+    <div id="subnav-recipes" class="sub-nav-bar" style="display:none;">
+      <button type="button" class="sub-nav-btn active" data-sub="recipes" onclick="switchTab('recipes')">📖 Все рецепты</button>
+      <button type="button" class="sub-nav-btn" data-sub="fridge" onclick="switchTab('fridge')">🧊 Из холодильника</button>
+      <button type="button" class="sub-nav-btn" data-sub="favorites" onclick="switchTab('favorites')">❤️ Избранное <span class="badge-pill fav-badge" style="min-width:18px; height:18px; font-size:10px;">0</span></button>
+    </div>
 
     <!-- ==================== ВКЛАДКА 1: МЕНЮ НА НЕДЕЛЮ ==================== -->
     <section id="tab-week" class="tab-section active">
@@ -1666,6 +1805,14 @@
                   <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#004B93;"></span> Лента</span>
                   <span style="font-size:12px; color:var(--text-faint);">↗</span>
                 </a>
+                <a class="store-link-item" href="https://chizhik.club/" target="_blank" rel="noopener" onclick="onSelectStoreLink('Чижик')">
+                  <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#F7C600;"></span> Чижик</span>
+                  <span style="font-size:12px; color:var(--text-faint);">↗</span>
+                </a>
+                <a class="store-link-item" href="https://dixy.ru/" target="_blank" rel="noopener" onclick="onSelectStoreLink('Дикси')">
+                  <span style="display:flex; align-items:center; gap:8px;"><span class="store-dot" style="background:#FF6A00;"></span> Дикси</span>
+                  <span style="font-size:12px; color:var(--text-faint);">↗</span>
+                </a>
               </div>
             </div>
             <button type="button" class="btn-primary" style="padding:10px 15px; font-size:13px;" onclick="copyShoppingList()">📋 Скопировать список</button>
@@ -1685,6 +1832,9 @@
           <button type="button" class="btn-secondary" style="background:var(--text-main); color:#fff;" onclick="addCustomShopItem()">+ Добавить</button>
         </div>
       </div>
+
+      <!-- Ориентировочный расчёт стоимости корзины по средним ценам -->
+      <div id="basket-price-est" class="price-est-card"></div>
 
       <div class="cards-grid" id="shopping-grid"></div>
 
@@ -1726,6 +1876,8 @@
           <button type="button" class="day-pill" data-rfilter="world" onclick="setRecipeFilter('world')">🌍 Кухни мира</button>
           <button type="button" class="day-pill" data-rfilter="diet" onclick="setRecipeFilter('diet')">🥗 Диетическое</button>
           <button type="button" class="day-pill" data-rfilter="desserts" onclick="setRecipeFilter('desserts')">🍰 Десерты</button>
+          <button type="button" class="day-pill" data-rfilter="oven" onclick="setRecipeFilter('oven')">🔥 В духовке</button>
+          <button type="button" class="day-pill" data-rfilter="multicooker" onclick="setRecipeFilter('multicooker')">🥘 В мультиварке</button>
           <button type="button" class="day-pill" data-rfilter="disliked" onclick="setRecipeFilter('disliked')">🚫 Скрытые</button>
         </div>
 
@@ -1737,38 +1889,22 @@
 
   </main>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom Navigation (3 основные вкладки) -->
   <nav class="mobile-nav" aria-label="Нижнее меню">
     <div class="mobile-nav-grid">
-      <button type="button" class="mob-nav-btn active" data-tab="week" onclick="switchTab('week')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <button type="button" class="mob-nav-btn active" data-main="menu" onclick="switchMainTab('menu')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Меню</span>
       </button>
-      <button type="button" class="mob-nav-btn" data-tab="custom" onclick="switchTab('custom')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        <span>Своё</span>
-      </button>
-      <button type="button" class="mob-nav-btn" data-tab="special" onclick="switchTab('special')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-        <span>Праздник</span>
-      </button>
-      <button type="button" class="mob-nav-btn" data-tab="fridge" onclick="switchTab('fridge')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6Z"/><path d="M5 10h14"/><path d="M15 7v1"/><path d="M15 13v2"/></svg>
-        <span>Продукты</span>
-      </button>
-      <button type="button" class="mob-nav-btn" data-tab="favorites" onclick="switchTab('favorites')">
+      <button type="button" class="mob-nav-btn" data-main="recipes" onclick="switchMainTab('recipes')">
         <span class="mob-badge fav-badge">0</span>
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-        <span>Избранное</span>
-      </button>
-      <button type="button" class="mob-nav-btn" data-tab="shopping" onclick="switchTab('shopping')">
-        <span class="mob-badge shop-badge">0</span>
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg>
-        <span>Покупки</span>
-      </button>
-      <button type="button" class="mob-nav-btn" data-tab="recipes" onclick="switchTab('recipes')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span>Рецепты</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-main="shopping" onclick="switchMainTab('shopping')">
+        <span class="mob-badge shop-badge">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg>
+        <span>Покупки</span>
       </button>
     </div>
   </nav>
@@ -1902,6 +2038,15 @@
       </select>
     </div>
     <div id="pick-base-list" style="margin-top:12px; max-height:55vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px;"></div>
+  </div>
+</div>
+
+
+<!-- ==================== МОДАЛКА: СРАВНИТЬ ЦЕНУ ТОВАРА В МАГАЗИНАХ ==================== -->
+<div id="price-compare-modal" class="modal-backdrop" onclick="if(event.target===this) closePriceCompareModal()">
+  <div class="modal-sheet" style="max-width:460px;">
+    <button type="button" class="modal-close-btn" onclick="closePriceCompareModal()" aria-label="Закрыть">✕</button>
+    <div id="price-compare-modal-body"></div>
   </div>
 </div>
 
@@ -3552,6 +3697,87 @@
     return Math.max(60, Math.round(total / 5) * 5);
   }
 
+
+  // ==================== УМНОЕ ФОРМАТИРОВАНИЕ КОЛИЧЕСТВА (ШТУКИ И ОКРУГЛЕНИЕ ДО 50 Г / ЦЕЛЫХ ЧИСЕЛ) ====================
+  // Справочник среднего веса 1 штуки (в граммах) для овощей, фруктов и штучных продуктов
+  const PIECE_WEIGHT_G = [
+    { keys: ['помидоры черри', 'черри'], g: 20, unit: 'шт' },
+    { keys: ['помидор', 'томат'], g: 120, unit: 'шт' },
+    { keys: ['огурец', 'огурц'], g: 100, unit: 'шт' },
+    { keys: ['картофель бейби'], g: 45, unit: 'шт' },
+    { keys: ['картофел'], g: 110, unit: 'шт' },
+    { keys: ['морков'], g: 85, unit: 'шт' },
+    { keys: ['лук репчатый', 'лук '], g: 85, unit: 'шт' },
+    { keys: ['свёкл', 'свекл'], g: 150, unit: 'шт' },
+    { keys: ['перец болгарск'], g: 150, unit: 'шт' },
+    { keys: ['кабачок', 'кабачк'], g: 250, unit: 'шт' },
+    { keys: ['капуста белокочан'], g: 1000, unit: 'кочан' },
+    { keys: ['цветная капуст'], g: 600, unit: 'кочан' },
+    { keys: ['брокколи'], g: 400, unit: 'кочан' },
+    { keys: ['шампиньон'], g: 25, unit: 'шт' },
+    { keys: ['банан'], g: 120, unit: 'шт' },
+    { keys: ['яблок'], g: 150, unit: 'шт' },
+    { keys: ['груш'], g: 160, unit: 'шт' },
+    { keys: ['апельсин'], g: 180, unit: 'шт' },
+    { keys: ['лимон'], g: 110, unit: 'шт' },
+    { keys: ['авокадо'], g: 170, unit: 'шт' },
+    { keys: ['манго'], g: 300, unit: 'шт' },
+    { keys: ['инжир'], g: 60, unit: 'шт' }
+  ];
+
+  function findPieceWeight(name) {
+    const low = String(name || '').toLowerCase().replace(/ё/g, 'е');
+    if (low.includes('протёрт') || low.includes('протерт') || low.includes('в собственном соку') || low.includes('консерв') || low.includes('заморож') || low.includes('сок')) {
+      return null;
+    }
+    for (const item of PIECE_WEIGHT_G) {
+      if (item.keys.some(k => low.includes(k))) {
+        return item;
+      }
+    }
+    return null;
+  }
+
+  function roundSmartAmount(val, unit) {
+    const u = String(unit || '').toLowerCase().trim();
+    const n = Number(val) || 0;
+    if (n <= 0) return 0;
+
+    if (u === 'шт' || u === 'кочан' || u === 'уп' || u === 'пучок') {
+      // Штуки всегда округляем до целого (минимум 1 шт для покупок, либо ближайшего целого)
+      return Math.max(1, Math.round(n));
+    }
+    if (u === 'г' || u === 'мл') {
+      if (n >= 75) return Math.round(n / 50) * 50;
+      if (n >= 20) return Math.round(n / 10) * 10;
+      return Math.max(5, Math.round(n / 5) * 5);
+    }
+    if (u === 'ч.л.' || u === 'ст.л.') {
+      return Math.max(0.5, Math.round(n * 2) / 2);
+    }
+    return Math.max(1, Math.round(n));
+  }
+
+  function formatSmartQty(name, rawAmount, rawUnit) {
+    const n = Number(rawAmount) || 0;
+    const u = String(rawUnit || '').trim();
+    const uLow = u.toLowerCase();
+
+    // Если овощ/фрукт задан в граммах — переводим в штуки
+    if (uLow === 'г') {
+      const pw = findPieceWeight(name);
+      if (pw) {
+        const pcs = Math.max(1, Math.round(n / pw.g));
+        return { amount: pcs, unit: pw.unit };
+      }
+    }
+
+    return {
+      amount: roundSmartAmount(n, u),
+      unit: u
+    };
+  }
+
   function formatServings(n) {
     if (n === 1) return '1 порция';
     if (n >= 2 && n <= 4) return n + ' порции';
@@ -3604,14 +3830,44 @@
   }
 
   // ==================== НАВИГАЦИЯ ====================
+  let lastMenuSub = 'week';
+  let lastRecipesSub = 'recipes';
+
+  function getMainGroupForTab(tabName) {
+    if (tabName === 'week' || tabName === 'custom' || tabName === 'special') return 'menu';
+    if (tabName === 'recipes' || tabName === 'fridge' || tabName === 'favorites') return 'recipes';
+    return 'shopping';
+  }
+
+  function switchMainTab(mainGroup) {
+    if (mainGroup === 'menu') switchTab(lastMenuSub || 'week');
+    else if (mainGroup === 'recipes') switchTab(lastRecipesSub || 'recipes');
+    else switchTab('shopping');
+  }
+
   function switchTab(tabName) {
     activeTab = tabName;
+    const mainGroup = getMainGroupForTab(tabName);
+    if (mainGroup === 'menu') lastMenuSub = tabName;
+    if (mainGroup === 'recipes') lastRecipesSub = tabName;
+
     document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
     const sec = document.getElementById('tab-' + tabName);
     if (sec) sec.classList.add('active');
 
+    // Highlight 3 main nav buttons (desktop & mobile)
     document.querySelectorAll('.desk-nav-btn, .mob-nav-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tabName);
+      btn.classList.toggle('active', btn.dataset.main === mainGroup);
+    });
+
+    // Show/hide corresponding sub-navigation bar
+    const subMenu = document.getElementById('subnav-menu');
+    const subRec = document.getElementById('subnav-recipes');
+    if (subMenu) subMenu.style.display = mainGroup === 'menu' ? 'flex' : 'none';
+    if (subRec) subRec.style.display = mainGroup === 'recipes' ? 'flex' : 'none';
+
+    document.querySelectorAll('.sub-nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.sub === tabName);
     });
 
     if (tabName === 'custom') renderCustomMenuTab();
@@ -4378,10 +4634,14 @@
       });
     });
 
-    const newList = Array.from(map.values()).map(x => ({
-      ...x,
-      amount: Math.round(x.amount * 10) / 10
-    }));
+    const newList = Array.from(map.values()).map(x => {
+      const smart = formatSmartQty(x.name, x.amount, x.unit);
+      return {
+        ...x,
+        amount: smart.amount,
+        unit: smart.unit
+      };
+    });
 
     state.specialShopItems = newList;
     saveState();
@@ -4533,7 +4793,7 @@
         : recipe.type === 'breakfast' ? 'Завтрак' : recipe.type === 'lunch' ? 'Обед' : recipe.type === 'dessert' ? 'Десерт' : 'Ужин';
 
     const ingRowsHtml = recipe.ingredients.map((ing, idx) => {
-      const calcQty = Math.round(ing.amount * totalPortions * 10) / 10;
+      const smartQ = formatSmartQty(ing.name, ing.amount * totalPortions, ing.unit); const calcQty = smartQ.amount; const calcUnit = smartQ.unit;
 
       if (editIdx === idx) {
         const hints = getHintsForIngredient(ing.name);
@@ -4576,7 +4836,7 @@
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 0; border-bottom:1px solid var(--border-soft);">
           <div style="font-size:14px;">
             <span>${escHtml(ing.name)}</span>
-            <strong style="margin-left:6px; background:var(--bg-subtle); padding:2px 8px; border-radius:7px; font-size:12px;">${calcQty} ${escHtml(ing.unit)}</strong>
+            <strong style="margin-left:6px; background:var(--bg-subtle); padding:2px 8px; border-radius:7px; font-size:12px;">${calcQty} ${escHtml(calcUnit)}</strong>
           </div>
           <div style="display:flex; gap:5px; flex-shrink:0;">
             <button type="button" class="icon-btn" title="Заменить ингредиент" onclick="startIngEdit(${idx})">⇄</button>
@@ -5013,11 +5273,15 @@
       }
     });
 
-    const list = Array.from(map.values()).map(item => ({
-      ...item,
-      amount: Math.round(item.amount * 10) / 10,
-      checked: state.checkedShopKeys.includes(item.key)
-    }));
+    const list = Array.from(map.values()).map(item => {
+      const smart = formatSmartQty(item.name, item.amount, item.unit);
+      return {
+        ...item,
+        amount: smart.amount,
+        unit: smart.unit,
+        checked: state.checkedShopKeys.includes(item.key)
+      };
+    });
 
     state.customShopItems.forEach(c => {
       list.push({
@@ -5060,6 +5324,8 @@
       b.textContent = remaining;
     });
 
+    renderBasketPriceEstimate();
+
     const grid = document.getElementById('shopping-grid');
     if (!grid) return;
 
@@ -5075,20 +5341,29 @@
             <span class="badge-pill">${catItems.filter(i => !i.checked).length} / ${catItems.length}</span>
           </div>
           <div>
-            ${catItems.map(item => `
+            ${catItems.map(item => {
+              const pKey = 'reg:' + item.key;
+              const isPriceSel = priceCalcSelectedIds.includes(pKey);
+              const itemEst = estimateItemBasePrice(item.name, item.amount, item.unit, item.category);
+              return `
               <div class="shop-item ${item.checked ? 'checked' : ''}" data-key="${escHtml(item.key)}" data-custom="${item.isCustom ? '1' : '0'}" onclick="toggleShopItem(this.dataset.key, this.dataset.custom === '1')">
-                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                   <span class="checkbox-box">${item.checked ? '✓' : ''}</span>
-                  <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
+                  <div style="min-width:0;">
+                    <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
+                    ${itemEst > 0 ? `<div style="font-size:11px; color:var(--text-faint);">~${itemEst} ₽ (средн.)</div>` : ''}
+                  </div>
                 </div>
-                <div style="display:flex; align-items:center; gap:6px;">
+                <div class="shop-calc-row" onclick="event.stopPropagation()">
                   ${item.amount !== null
                     ? `<span class="shop-qty">${item.amount} ${escHtml(item.unit)}</span>`
-                    : `<button type="button" style="color:var(--danger); font-weight:700; padding:4px 8px;" onclick="removeCustomShopItem('${item.key}', event)">✕</button>`
+                    : `<button type="button" style="color:var(--danger); font-weight:700; padding:4px 6px;" onclick="removeCustomShopItem('${item.key}', event)">✕</button>`
                   }
+                  <button type="button" class="price-sel-chk ${isPriceSel ? 'selected' : ''}" title="Включить только этот товар в расчёт стоимости" onclick="togglePriceCalcSelect('${escHtml(pKey)}')">${isPriceSel ? '✓' : ''}</button>
+                  <button type="button" class="price-compare-btn" title="Сравнить цену в магазинах" data-pname="${escHtml(item.name)}" data-pqty="${item.amount !== null ? `${item.amount} ${escHtml(item.unit)}` : ''}" onclick="openPriceCompareModal(this.dataset.pname, this.dataset.pqty)">💰</button>
                 </div>
               </div>
-            `).join('')}
+            `;}).join('')}
           </div>
         </div>
       `;
@@ -5118,18 +5393,27 @@
             <span class="badge-pill" style="background:#F1ECF8; color:#6B4D8A;">${catItems.filter(i => !i.checked).length} / ${catItems.length}</span>
           </div>
           <div>
-            ${catItems.map(item => `
+            ${catItems.map(item => {
+              const pKey = 'sp:' + item.id;
+              const isPriceSel = priceCalcSelectedIds.includes(pKey);
+              const itemEst = estimateItemBasePrice(item.name, item.amount, item.unit, item.category);
+              return `
               <div class="shop-item ${item.checked ? 'checked' : ''}" onclick="toggleSpecialShopItem('${item.id}')">
-                <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                   <span class="checkbox-box" style="${item.checked ? 'background:#6B4D8A; border-color:#6B4D8A;' : ''}">${item.checked ? '✓' : ''}</span>
-                  <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
+                  <div style="min-width:0;">
+                    <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
+                    ${itemEst > 0 ? `<div style="font-size:11px; color:var(--text-faint);">~${itemEst} ₽ (средн.)</div>` : ''}
+                  </div>
                 </div>
-                <div style="display:flex; align-items:center; gap:6px;">
+                <div class="shop-calc-row" onclick="event.stopPropagation()">
                   <span class="shop-qty" style="background:#F1ECF8; color:#6B4D8A;">${item.amount} ${escHtml(item.unit)}</span>
-                  <button type="button" style="color:var(--danger); font-weight:700; padding:4px 6px;" title="Убрать" onclick="removeSpecialShopItem('${item.id}', event)">✕</button>
+                  <button type="button" class="price-sel-chk ${isPriceSel ? 'selected' : ''}" title="Выделить для расчёта стоимости" onclick="togglePriceCalcSelect('${escHtml(pKey)}')">${isPriceSel ? '✓' : ''}</button>
+                  <button type="button" class="price-compare-btn" title="Сравнить цену в магазинах" data-pname="${escHtml(item.name)}" data-pqty="${item.amount} ${escHtml(item.unit)}" onclick="openPriceCompareModal(this.dataset.pname, this.dataset.pqty)">💰</button>
+                  <button type="button" style="color:var(--danger); font-weight:700; padding:4px 4px;" title="Убрать" onclick="removeSpecialShopItem('${item.id}', event)">✕</button>
                 </div>
               </div>
-            `).join('')}
+            `;}).join('')}
           </div>
         </div>
       `;
@@ -5178,6 +5462,218 @@
     copyFallback(lines.join('\n').trim(), 'Список для праздника / кухонь мира скопирован!');
   }
 
+
+
+  // ==================== СРАВНЕНИЕ ЦЕН И ОРИЕНТИРОВОЧНАЯ СТОИМОСТЬ КОРЗИНЫ ====================
+  const PRICE_STORES = [
+    { id: 'chizhik', name: 'Чижик', factor: 0.88, color: '#F7C600', searchUrl: q => `https://chizhik.club/search/?q=${encodeURIComponent(q)}`, homeUrl: 'https://chizhik.club/' },
+    { id: 'dixy', name: 'Дикси', factor: 0.96, color: '#FF6A00', searchUrl: q => `https://dixy.ru/catalog/?q=${encodeURIComponent(q)}`, homeUrl: 'https://dixy.ru/' },
+    { id: 'pyaterochka', name: 'Пятёрочка', factor: 0.98, color: '#D9272E', searchUrl: q => `https://5ka.ru/search/?q=${encodeURIComponent(q)}`, homeUrl: 'https://5ka.ru/' },
+    { id: 'magnit', name: 'Магнит', factor: 1.00, color: '#E60000', searchUrl: q => `https://magnit.ru/search?q=${encodeURIComponent(q)}`, homeUrl: 'https://magnit.ru/' },
+    { id: 'lenta', name: 'Лента', factor: 1.06, color: '#004B93', searchUrl: q => `https://lenta.com/search/?searchText=${encodeURIComponent(q)}`, homeUrl: 'https://lenta.com/' },
+    { id: 'vkusvill', name: 'ВкусВилл', factor: 1.24, color: '#2E9E44', searchUrl: q => `https://vkusvill.ru/search/?q=${encodeURIComponent(q)}`, homeUrl: 'https://vkusvill.ru/' }
+  ];
+
+  // Средние ориентировочные цены (руб. за 1 кг / 1 л / 1 шт) для расчёта корзины
+  const AVG_PRICE_RULES = [
+    { keys: ['креветк'], perKg: 1100 },
+    { keys: ['лосос', 'форел'], perKg: 1350 },
+    { keys: ['горбуш'], perKg: 520 },
+    { keys: ['скумбри'], perKg: 420 },
+    { keys: ['судак'], perKg: 650 },
+    { keys: ['треск'], perKg: 680 },
+    { keys: ['хек', 'минта'], perKg: 380 },
+    { keys: ['кальмар'], perKg: 560 },
+    { keys: ['говядин', 'телятин'], perKg: 760 },
+    { keys: ['кролик'], perKg: 720 },
+    { keys: ['утк'], perKg: 580 },
+    { keys: ['индейк'], perKg: 520 },
+    { keys: ['свинин'], perKg: 430 },
+    { keys: ['печен'], perKg: 340 },
+    { keys: ['фарш'], perKg: 450 },
+    { keys: ['куриц', 'курин', 'голен'], perKg: 360 },
+    { keys: ['маскарпоне', 'пармезан'], perKg: 1450 },
+    { keys: ['сыр', 'рикотта', 'фета', 'моцарелл', 'сулугуни'], perKg: 820 },
+    { keys: ['масло сливоч'], perKg: 1050 },
+    { keys: ['масло оливк'], perKg: 1100 },
+    { keys: ['творог'], perKg: 420 },
+    { keys: ['сметан', 'йогурт'], perKg: 310 },
+    { keys: ['сливк'], perKg: 420 },
+    { keys: ['молок', 'кефир'], perKg: 105 },
+    { keys: ['яйц'], perPc: 14 },
+    { keys: ['орех', 'фисташк', 'чиа'], perKg: 1200 },
+    { keys: ['авокадо'], perPc: 140 },
+    { keys: ['манго'], perPc: 220 },
+    { keys: ['ягод', 'клубник', 'малин'], perKg: 700 },
+    { keys: ['лимон', 'апельсин', 'груш', 'яблок', 'банан'], perPc: 32 },
+    { keys: ['черри'], perPc: 12 },
+    { keys: ['помидор', 'перец'], perPc: 38 },
+    { keys: ['огурец'], perPc: 24 },
+    { keys: ['кабачок'], perPc: 48 },
+    { keys: ['брокколи', 'цветная капуст'], perPc: 160 },
+    { keys: ['капуста белокочан'], perPc: 75 },
+    { keys: ['картофел'], perPc: 10 },
+    { keys: ['морков', 'лук', 'свёкл', 'свекл'], perPc: 8 },
+    { keys: ['шампиньон'], perPc: 11 },
+    { keys: ['шоколад'], perKg: 1100 },
+    { keys: ['печенье', 'савоярди', 'меренг'], perKg: 480 },
+    { keys: ['рис', 'булгур', 'греч', 'макарон', 'спагетти', 'лапш', 'удон', 'мук', 'овсян', 'перлов', 'манн'], perKg: 160 }
+  ];
+
+  let priceCalcSelectedIds = [];
+
+  function estimateItemBasePrice(name, amount, unit, category) {
+    const amt = Number(amount) || 0;
+    if (amt <= 0) return 0;
+    const nLow = String(name || '').toLowerCase().replace(/ё/g, 'е');
+    const uLow = String(unit || '').toLowerCase().trim();
+
+    for (const rule of AVG_PRICE_RULES) {
+      if (rule.keys.some(k => nLow.includes(k))) {
+        if (rule.perPc && (uLow === 'шт' || uLow === 'кочан')) {
+          return Math.max(5, Math.round(amt * rule.perPc));
+        }
+        if (rule.perKg) {
+          let grams = amt;
+          if (uLow === 'шт') grams = amt * 100;
+          else if (uLow === 'кочан') grams = amt * 600;
+          else if (uLow === 'ч.л.') grams = amt * 5;
+          else if (uLow === 'ст.л.') grams = amt * 15;
+          return Math.max(5, Math.round((grams * rule.perKg) / 1000));
+        }
+      }
+    }
+
+    // Fallback by category
+    if (category === 'Мясо и рыба') return Math.round((uLow === 'г' ? amt : amt * 120) * 0.48);
+    if (category === 'Молочное и яйца') return Math.round((uLow === 'г' || uLow === 'мл' ? amt : amt * 60) * 0.28);
+    if (category === 'Овощи и фрукты') return Math.round((uLow === 'шт' ? amt * 28 : amt * 0.16));
+    if (category === 'Бакалея и крупы') return Math.round((uLow === 'г' ? amt : amt * 50) * 0.18);
+    return Math.round(Math.max(10, amt * 0.2));
+  }
+
+  function togglePriceCalcSelect(pKey) {
+    const idx = priceCalcSelectedIds.indexOf(pKey);
+    if (idx > -1) priceCalcSelectedIds.splice(idx, 1);
+    else priceCalcSelectedIds.push(pKey);
+    renderBasketPriceEstimate();
+    renderShoppingTab();
+  }
+
+  function clearPriceCalcSelection() {
+    priceCalcSelectedIds = [];
+    renderBasketPriceEstimate();
+    renderShoppingTab();
+  }
+
+  function renderBasketPriceEstimate() {
+    const el = document.getElementById('basket-price-est');
+    if (!el) return;
+
+    const regItems = buildShoppingItems().filter(i => !i.checked).map(i => ({ ...i, pKey: 'reg:' + i.key }));
+    const spItems = (state.specialShopItems || []).filter(i => !i.checked).map(i => ({ ...i, pKey: 'sp:' + i.id }));
+    const allUnchecked = [...regItems, ...spItems];
+
+    // Drop stale selected IDs that are no longer in unchecked list
+    const validKeys = new Set(allUnchecked.map(x => x.pKey));
+    priceCalcSelectedIds = priceCalcSelectedIds.filter(k => validKeys.has(k));
+
+    const isSubset = priceCalcSelectedIds.length > 0;
+    const targetItems = isSubset
+      ? allUnchecked.filter(i => priceCalcSelectedIds.includes(i.pKey))
+      : allUnchecked;
+
+    const baseSum = targetItems.reduce((sum, it) => sum + estimateItemBasePrice(it.name, it.amount, it.unit, it.category), 0);
+
+    if (allUnchecked.length === 0) {
+      el.innerHTML = `<div style="font-size:13.5px; color:var(--text-muted); text-align:center;">Корзина пуста — все продукты отмечены как купленные.</div>`;
+      return;
+    }
+
+    const storeCalcs = PRICE_STORES.map(st => ({
+      ...st,
+      total: Math.round((baseSum * st.factor) / 10) * 10
+    })).sort((a, b) => a.total - b.total);
+
+    const bestTotal = storeCalcs[0].total;
+
+    el.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div>
+          <div style="font-size:13.5px; font-weight:800; color:var(--text-main);">
+            💰 ${isSubset ? `Ориентировочная стоимость выбранных (${targetItems.length} поз.)` : `Ориентировочная стоимость всей корзины (${targetItems.length} поз.)`}
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">
+            ${isSubset
+              ? 'Показаны только отмеченные оранжевой галочкой товары. Сбросьте выбор, чтобы увидеть всю корзину.'
+              : 'Ни один товар не выделен — посчитана вся корзина. Нажмите на оранжевый квадратик у любых товаров, чтобы узнать стоимость части списка.'}
+          </div>
+        </div>
+        ${isSubset ? `<button type="button" class="btn-secondary" style="padding:5px 10px; font-size:11.5px;" onclick="clearPriceCalcSelection()">✕ Сбросить выбор</button>` : ''}
+      </div>
+
+      <div class="price-est-grid">
+        ${storeCalcs.map((st, idx) => `
+          <a class="price-store-box ${idx === 0 ? 'best' : ''}" href="${st.homeUrl}" target="_blank" rel="noopener">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+              <span style="display:flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--text-main);">
+                <span class="store-dot" style="background:${st.color}; width:8px; height:8px;"></span>${st.name}
+              </span>
+              ${idx === 0 ? '<span style="font-size:9.5px; font-weight:800; color:var(--sage);">ДЕШЕВЛЕ</span>' : ''}
+            </div>
+            <div style="font-size:15px; font-weight:800; color:${idx === 0 ? 'var(--sage)' : 'var(--text-main)'};">~${st.total.toLocaleString('ru-RU')} ₽</div>
+            ${idx > 0 ? `<div style="font-size:10px; color:var(--text-faint);">+${(st.total - bestTotal).toLocaleString('ru-RU')} ₽</div>` : `<div style="font-size:10px; color:var(--sage);">ориентир</div>`}
+          </a>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function cleanSearchNameForPrice(raw) {
+    let s = String(raw || '');
+    const openIdx = s.indexOf(String.fromCharCode(40));
+    if (openIdx > -1) s = s.slice(0, openIdx);
+    return s.replace(/\d+\s*%/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function openPriceCompareModal(rawName, qtyLabel) {
+    const cleanQ = cleanSearchNameForPrice(rawName);
+    const body = document.getElementById('price-compare-modal-body');
+    if (!body) return;
+
+    body.innerHTML = `
+      <div style="padding-right:34px;">
+        <div class="eyebrow">💰 Быстрый поиск и сравнение цены</div>
+        <h3 class="section-title" style="margin-top:4px;">${escHtml(rawName)}</h3>
+        ${qtyLabel ? `<p class="section-desc">В вашем списке нужно: <b>${escHtml(qtyLabel)}</b></p>` : ''}
+      </div>
+
+      <p style="font-size:12.5px; color:var(--text-muted); margin-top:10px;">
+        Нажмите на магазин — сразу откроется поиск товара <b>«${escHtml(cleanQ)}»</b>, чтобы за 5 секунд сравнить цены и акции:
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:7px; margin-top:12px;">
+        ${PRICE_STORES.map(st => `
+          <a class="store-link-item" style="border:1px solid var(--border-soft); background:#fff; padding:11px 14px;" href="${st.searchUrl(cleanQ)}" target="_blank" rel="noopener">
+            <span style="display:flex; align-items:center; gap:9px;">
+              <span class="store-dot" style="background:${st.color};"></span>
+              <span>Найти «${escHtml(cleanQ)}» в <b>${st.name}</b></span>
+            </span>
+            <span style="font-size:13px; color:var(--sage); font-weight:700;">Открыть ↗</span>
+          </a>
+        `).join('')}
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn-secondary" onclick="closePriceCompareModal()">Закрыть</button>
+      </div>
+    `;
+    document.getElementById('price-compare-modal').classList.add('open');
+  }
+
+  function closePriceCompareModal() {
+    document.getElementById('price-compare-modal').classList.remove('open');
+  }
 
   // ==================== ВЫПАДАЮЩИЙ СПИСОК МАГАЗИНОВ ====================
   function toggleStoreDropdown(ev) {
@@ -5270,6 +5766,36 @@
   }
 
   // ==================== ВКЛАДКА 6: БАЗА РЕЦЕПТОВ ====================
+
+  // ==================== СПОСОБ ПРИГОТОВЛЕНИЯ (ДУХОВКА / МУЛЬТИВАРКА) ====================
+  function getRecipeAppliances(recipe) {
+    if (!recipe) return [];
+    if (Array.isArray(recipe.appliances) && recipe.appliances.length) return recipe.appliances;
+    if (typeof recipe.appliance === 'string' && recipe.appliance) return [recipe.appliance];
+    const txt = (
+      (recipe.title || '') + ' ' +
+      (recipe.benefit || '') + ' ' +
+      ((recipe.steps || []).join(' '))
+    ).toLowerCase().replace(/ё/g, 'е');
+
+    const res = [];
+    if (/(духовк|запек|запеч|выпек|противн|пергамент|фольг|рамекин|гратен|°c|градус)/.test(txt)) {
+      res.push('oven');
+    }
+    if (/(мультиварк|чаш|тушен|тушит|плов|гуляш|рагу|борщ|суп|каш|запеканк|тефтел|фрикадел|на пару)/.test(txt)) {
+      res.push('multicooker');
+    }
+    return res;
+  }
+
+  function isOvenRecipe(recipe) {
+    return getRecipeAppliances(recipe).includes('oven');
+  }
+
+  function isMulticookerRecipe(recipe) {
+    return getRecipeAppliances(recipe).includes('multicooker');
+  }
+
   function setRecipeFilter(f) {
     recipeFilter = f;
     renderRecipesTab();
@@ -5292,6 +5818,8 @@
       if (recipeFilter === 'world' && !r.cuisine) return false;
       if (recipeFilter === 'diet' && r.level !== 'diet') return false;
       if (recipeFilter === 'desserts' && r.type !== 'dessert' && r.festiveRole !== 'Десерт') return false;
+      if (recipeFilter === 'oven' && !isOvenRecipe(r)) return false;
+      if (recipeFilter === 'multicooker' && !isMulticookerRecipe(r)) return false;
       if (recipeFilter === 'disliked' && !state.dislikedIds.includes(r.id)) return false;
       if (query) {
         const inTitle = r.title.toLowerCase().includes(query);
@@ -5713,11 +6241,15 @@
       const rec = getCustomSlotResolvedRecipe(slot);
       addRecipeToShopMap(rec, srv, map);
     });
-    return Array.from(map.values()).map(item => ({
-      ...item,
-      amount: Math.round(item.amount * 10) / 10,
-      checked: (state.customMenuCheckedKeys || []).includes(item.key)
-    }));
+    return Array.from(map.values()).map(item => {
+      const smart = formatSmartQty(item.name, item.amount, item.unit);
+      return {
+        ...item,
+        amount: smart.amount,
+        unit: smart.unit,
+        checked: (state.customMenuCheckedKeys || []).includes(item.key)
+      };
+    });
   }
 
   function toggleCustomMenuShopItem(key) {
@@ -5813,7 +6345,7 @@
             </div>
             <div class="meal-title" style="font-size:15px;">${escHtml(rec.title)}</div>
             <div class="meal-meta" style="margin-top:5px;">
-              Состав: ${escHtml(rec.ingredients.map(i => `${i.name} (${Math.round(i.amount * srv * 10)/10} ${i.unit})`).join(', '))}
+              Состав: ${escHtml(rec.ingredients.map(i => { const q = formatSmartQty(i.name, i.amount * srv, i.unit); return `${i.name} (${q.amount} ${q.unit})`; }).join(', '))}
             </div>
           </div>
 
