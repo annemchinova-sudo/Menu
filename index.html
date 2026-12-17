@@ -1404,6 +1404,55 @@
       font-weight: 800;
     }
 
+
+    .brand-art-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header-collapse-btn {
+      width: 34px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-collapse-btn:hover {
+      background: #E8E3D9;
+      color: var(--text-main);
+    }
+    .header-expand-pill {
+      display: none;
+      margin: 4px auto;
+      padding: 4px 14px;
+      border-radius: 99px;
+      background: var(--sage-light);
+      border: 1px solid var(--sage-mid);
+      color: var(--sage);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .top-header.header-collapsed .header-inner {
+      display: none;
+    }
+    .top-header.header-collapsed .header-expand-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .top-header.header-collapsed {
+      text-align: center;
+      padding: 2px 0;
+    }
+
     /* Desktop Breakpoints */
     @media (min-width: 860px) {
       .app-shell {
@@ -1462,18 +1511,34 @@
   <div id="toast" class="toast">Готово</div>
 
   <!-- Header -->
-  <header class="top-header">
-    <div class="container header-inner">
+  <header class="top-header" id="app-top-header">
+    <div class="container header-inner" id="header-inner-row">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
+        <div class="brand-logo" aria-hidden="true" title="Вкусно и быстро">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L6 10h4l-5 8h14l-5-8h4L12 2z" fill="currentColor" fill-opacity="0.22"/>
             <path d="M12 2L6 10h4l-5 8h14l-5-8h4L12 2z"/>
             <line x1="12" y1="18" x2="12" y2="22"/>
           </svg>
         </div>
-        <div style="min-width:0;">
-          <div class="brand-title font-head">Вкусно и быстро</div>
+        <!-- Декоративная картинка-эмблема вместо текстовой надписи -->
+        <div class="brand-art-wrap" aria-label="Вкусно и быстро" title="Вкусно и быстро">
+          <svg width="112" height="34" viewBox="0 0 112 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="110" height="32" rx="12" fill="#EEF3F0" stroke="#D2E0D7" stroke-width="1"/>
+            <!-- Веточка хвои -->
+            <path d="M16 21C20 14 27 11 35 12" stroke="#557A63" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M21 15L19 10M21 15L25 11M27 13L26 8M27 13L31 10" stroke="#557A63" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="35" cy="12" r="2.2" fill="#C95B5B"/>
+            <!-- Тарелочка / клош -->
+            <path d="M44 22H72" stroke="#A67956" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M47 22C47 15.9 51.9 11 58 11C64.1 11 69 15.9 69 22" fill="#F9F1EB" stroke="#A67956" stroke-width="1.6"/>
+            <circle cx="58" cy="9" r="1.8" fill="#D4A857"/>
+            <!-- Золотые звёздочки -->
+            <path d="M81 10L82.2 13L85.2 14.2L82.2 15.4L81 18.4L79.8 15.4L76.8 14.2L79.8 13L81 10Z" fill="#D4A857"/>
+            <circle cx="94" cy="19" r="3" fill="#557A63" fill-opacity="0.35"/>
+            <circle cx="94" cy="19" r="1.4" fill="#557A63"/>
+            <circle cx="101" cy="11" r="1.5" fill="#C89D7C"/>
+          </svg>
         </div>
       </div>
 
@@ -1500,8 +1565,13 @@
           </svg>
           <span class="share-label">Поделиться</span>
         </button>
+
+        <button type="button" class="header-collapse-btn" onclick="toggleHeaderCollapse()" title="Свернуть верхнюю панель">▴</button>
       </div>
     </div>
+    <button type="button" id="header-expand-pill" class="header-expand-pill" onclick="toggleHeaderCollapse()" title="Развернуть верхнюю панель">
+      ▾ Показать шапку
+    </button>
   </header>
 
   <!-- Main Content -->
@@ -3427,6 +3497,439 @@
         { name: 'Корица молотая', amount: 0.5, unit: 'ч.л.', category: 'Специи и прочее' }
       ],
       steps: ['Разрежьте грушу пополам, посыпьте корицей и запеките 15 минут при 180 °C.', 'Подавайте с ложкой греческого йогурта.']
+    },
+    // ==================== РАСШИРЕННОЕ ПРАЗДНИЧНОЕ МЕНЮ (10+ ВАРИАЦИЙ КАЖДОЙ КАТЕГОРИИ) ====================
+    // --- ЗАКУСКИ (всего >= 10) ---
+    {
+      id: 'f9', type: 'dinner', level: 'festive', festiveRole: 'Закуска', title: 'Рулетики из баклажанов с творожным сыром и орехами', time: 25,
+      benefit: 'Элегантная грузинско-европейская закуска на праздничный стол',
+      ingredients: [
+        { name: 'Баклажан', amount: 110, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр творожный', amount: 40, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Грецкие орехи', amount: 15, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Нарежьте баклажаны тонкими слайсами и запеките 12 минут при 190 °C.', 'Смажьте творожным сыром с рублеными орехами и сверните рулетиками.']
+    },
+    {
+      id: 'f10', type: 'dinner', level: 'festive', festiveRole: 'Закуска', title: 'Сырные шарики с виноградом и фисташками', time: 15,
+      benefit: 'Эффектная закуска без готовки на шпажках или тарелке',
+      ingredients: [
+        { name: 'Сыр творожный сливочный', amount: 45, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Виноград без косточек', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Фисташки очищенные', amount: 15, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Оберните каждую виноградину слоем творожного сыра.', 'Обваляйте шарики в измельчённых фисташках и охладите 20 минут.']
+    },
+    {
+      id: 'f11', type: 'dinner', level: 'festive', festiveRole: 'Закуска', title: 'Капрезе на шпажках с моцареллой, черри и базиликом', time: 10,
+      benefit: 'Яркая итальянская закуска за 10 минут',
+      ingredients: [
+        { name: 'Моцарелла мини (шарики)', amount: 50, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Помидоры черри', amount: 55, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Масло оливковое', amount: 5, unit: 'мл', category: 'Специи и прочее' }
+      ],
+      steps: ['Нанизайте на шпажки черри, листик базилика и шарик моцареллы.', 'Сбрызните оливковым маслом перед подачей.']
+    },
+    {
+      id: 'f12', type: 'dinner', level: 'festive', festiveRole: 'Закуска', title: 'Запечённый камамбер с мёдом, грушей и багетом', time: 20,
+      benefit: 'Горячая ресторанная закуска для уютного праздника',
+      ingredients: [
+        { name: 'Сыр камамбер или бри', amount: 55, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Груша', amount: 0.4, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Багет хрустящий', amount: 40, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Мёд натуральный', amount: 1, unit: 'ч.л.', category: 'Специи и прочее' }
+      ],
+      steps: ['Сделайте неглубокие надрезы на сыре, полейте мёдом и запекайте 12 минут при 190 °C.', 'Подавайте горячим с дольками груши и ломтиками багета.']
+    },
+    {
+      id: 'f13', type: 'dinner', level: 'festive', festiveRole: 'Закуска', title: 'Рулет из лаваша с красной рыбой, огурцом и зеленью', time: 15,
+      benefit: 'Классическая нарядная закуска для любого застолья',
+      ingredients: [
+        { name: 'Лаваш тонкий', amount: 35, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Сыр творожный', amount: 35, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Лосось слабосолёный', amount: 45, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Огурец свежий', amount: 40, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Смажьте лаваш творожным сыром, разложите рыбу и тонкие полоски огурца.', 'Сверните плотным рулетом, охладите 20 минут и нарежьте наискосок.']
+    },
+    {
+      id: 'f14', type: 'dinner', level: 'festive', festiveRole: 'Закуска', title: 'Тарталетки с нежным муссом из авокадо и креветкой', time: 15,
+      benefit: 'Свежая закуска в зелёно-розовых тонах',
+      ingredients: [
+        { name: 'Тарталетки песочные', amount: 2, unit: 'шт', category: 'Бакалея и крупы' },
+        { name: 'Авокадо', amount: 0.4, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Креветки отварные', amount: 45, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Лимон', amount: 0.15, unit: 'шт', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Разомните авокадо с каплей лимонного сока в нежный крем.', 'Наполните тарталетки и украсьте сверху креветкой.']
+    },
+    {
+      id: 'f15', type: 'dinner', level: 'festive', festiveRole: 'Закуска', title: 'Фаршированные шампиньоны с сыром и зеленью в духовке', time: 25,
+      benefit: 'Ароматная горячая закуска на один укус',
+      ingredients: [
+        { name: 'Шампиньоны крупные', amount: 110, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр твёрдый', amount: 30, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Сметана 15%', amount: 20, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Отделите ножки у грибов, мелко нарежьте и смешайте со сметаной и тёртым сыром.', 'Наполните шляпки и запекайте 18 минут при 190 °C.']
+    },
+    {
+      id: 'f16', type: 'dinner', level: 'festive', festiveRole: 'Закуска', title: 'Канапе с индейкой, творожным сыром и свежим огурцом', time: 15,
+      benefit: 'Аккуратные праздничные мини-бутерброды',
+      ingredients: [
+        { name: 'Хлеб тостовый', amount: 35, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Филе индейки запечённое', amount: 45, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Сыр творожный', amount: 25, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Огурец свежий', amount: 35, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Вырежьте из хлеба небольшие квадратики, подсушите на сковороде.', 'Намажьте сыр, выложите огурец и тонкий ломтик индейки.']
+    },
+
+    // --- САЛАТЫ (всего >= 10) ---
+    {
+      id: 'f17', type: 'lunch', level: 'festive', festiveRole: 'Салат', title: 'Праздничный салат с креветками, авокадо и манго', time: 15,
+      benefit: 'Яркий ресторанный салат с лёгкой цитрусовой заправкой',
+      ingredients: [
+        { name: 'Креветки очищенные', amount: 75, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Авокадо', amount: 0.35, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Манго спелое', amount: 50, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Листья салата или руккола', amount: 40, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Обжарьте креветки 2–3 минуты на сухой сковороде.', 'Смешайте на блюде листья салата, кубики манго, авокадо и тёплые креветки.']
+    },
+    {
+      id: 'f18', type: 'lunch', level: 'festive', festiveRole: 'Салат', title: 'Салат «Нисуаз» с тунцом, яйцом и стручковой фасолью', time: 20,
+      benefit: 'Сытный, но свежий французский праздничный салат',
+      ingredients: [
+        { name: 'Тунец консервированный в с/с', amount: 65, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Яйцо куриное', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Стручковая фасоль', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры черри', amount: 45, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Отварите яйцо и стручковую фасоль (4 минуты).', 'Выложите на листья салата фасоль, половинки черри, дольки яйца и кусочки тунца.']
+    },
+    {
+      id: 'f19', type: 'lunch', level: 'festive', festiveRole: 'Салат', title: 'Салат с запечённой свёклой, сыром фета и грецкими орехами', time: 25,
+      benefit: 'Красивое и очень полезное сочетание к праздничному столу',
+      ingredients: [
+        { name: 'Свёкла запечённая', amount: 90, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр фета', amount: 35, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Листья салата или руккола', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Грецкие орехи', amount: 15, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Нарежьте запечённую свёклу дольками и выложите на рукколу.', 'Добавьте кубики феты, орехи и сбрызните оливковым маслом.']
+    },
+    {
+      id: 'f20', type: 'lunch', level: 'festive', festiveRole: 'Салат', title: 'Тёплый салат с говядиной, черри и пармезаном', time: 25,
+      benefit: 'Сытный салат для торжественного ужина',
+      ingredients: [
+        { name: 'Вырезка говяжья', amount: 75, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Листья салата', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры черри', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр пармезан', amount: 18, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Быстро обжарьте тонкие полоски говядины по 2 минуты.', 'Выложите на салатный микс с черри и посыпьте стружкой пармезана.']
+    },
+    {
+      id: 'f21', type: 'lunch', level: 'festive', festiveRole: 'Салат', title: 'Салат «Оливье» праздничный с нежной индейкой и свежим огурцом', time: 35,
+      benefit: 'Лёгкая домашняя версия главного новогоднего салата',
+      ingredients: [
+        { name: 'Филе индейки отварное', amount: 70, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Картофель отварной', amount: 65, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Морковь отварная', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Яйцо куриное', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Огурец свежий', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Горошек зелёный консервированный', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сметана 15%', amount: 25, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Нарежьте все ингредиенты ровными мелкими кубиками.', 'Соедините с зелёным горошком и заправьте сметаной с щепоткой соли.']
+    },
+    {
+      id: 'f22', type: 'lunch', level: 'festive', festiveRole: 'Салат', title: 'Салат с лососем слабосолёным, огурцом и авокадо', time: 15,
+      benefit: 'Нежный морской салат без майонеза',
+      ingredients: [
+        { name: 'Лосось слабосолёный', amount: 60, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Авокадо', amount: 0.35, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Огурец свежий', amount: 55, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Йогурт греческий', amount: 20, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Нарежьте лосось, авокадо и огурец аккуратными кубиками.', 'Заправьте ложкой греческого йогурта с каплей лимонного сока.']
+    },
+    {
+      id: 'f23', type: 'lunch', level: 'festive', festiveRole: 'Салат', title: 'Салат с курицей, ананасами и твёрдым сыром', time: 20,
+      benefit: 'Любимое детьми сладко-сливочное сочетание',
+      ingredients: [
+        { name: 'Куриное филе отварное', amount: 80, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Ананас консервированный', amount: 45, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр твёрдый', amount: 30, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Сметана 15%', amount: 20, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Нарежьте курицу и ананасы кубиками, сыр натрите на крупной тёрке.', 'Перемешайте со сметаной или греческим йогуртом.']
+    },
+    {
+      id: 'f24', type: 'lunch', level: 'festive', festiveRole: 'Салат', title: 'Слоёный салат с кальмарами, яйцом и сыром', time: 25,
+      benefit: 'Белоснежный нежный салат, который тает во рту',
+      ingredients: [
+        { name: 'Кальмары отварные', amount: 85, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Яйцо куриное', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Сыр твёрдый', amount: 25, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Сметана 15%', amount: 25, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Отварите кальмары ровно 2 минуты и нарежьте тонкой соломкой.', 'Смешайте с тёртым яйцом, сыром и сметаной.']
+    },
+
+    // --- ГОРЯЧЕЕ ПРАЗДНИЧНОЕ (всего >= 10) ---
+    {
+      id: 'f25', type: 'dinner', level: 'festive', festiveRole: 'Горячее', title: 'Сёмга или форель в сливочно-икорном соусе с картофелем бейби', time: 30,
+      benefit: 'Роскошное новогоднее горячее за полчаса',
+      ingredients: [
+        { name: 'Филе лосося или форели', amount: 145, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Сливки 10%', amount: 50, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Картофель бейби', amount: 120, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Запеките рыбу 18 минут при 185 °C.', 'Отдельно прогрейте сливки до лёгкого загустения и полейте рыбу при подаче с запечённым картофелем.']
+    },
+    {
+      id: 'f26', type: 'dinner', level: 'festive', festiveRole: 'Горячее', title: 'Запечённая курица с яблоками, мандаринами и травами', time: 55,
+      benefit: 'Ароматный символ праздничного семейного стола',
+      ingredients: [
+        { name: 'Куриное бедро или голень', amount: 165, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Яблоко', amount: 0.5, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Апельсин', amount: 0.4, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Картофель', amount: 110, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Выложите курицу, дольки яблок, цитруса и картофеля в форму.', 'Запекайте 45 минут при 190 °C до румяной корочки.']
+    },
+    {
+      id: 'f27', type: 'dinner', level: 'festive', festiveRole: 'Горячее', title: 'Свиная вырезка, запечённая с грушей и сыром бри', time: 40,
+      benefit: 'Изысканное сочетание сочного мяса и сладкой груши',
+      ingredients: [
+        { name: 'Свиная вырезка', amount: 145, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Груша', amount: 0.5, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Сыр камамбер или твёрдый', amount: 30, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Сделайте на вырезке кармашки, вложите ломтики груши и сыра.', 'Запекайте в фольге 30 минут при 190 °C.']
+    },
+    {
+      id: 'f28', type: 'dinner', level: 'festive', festiveRole: 'Горячее', title: 'Филе судака под сливочно-сырной корочкой с брокколи', time: 30,
+      benefit: 'Лёгкое праздничное горячее без тяжести',
+      ingredients: [
+        { name: 'Филе судака', amount: 145, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Брокколи', amount: 90, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сливки 10%', amount: 40, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Сыр твёрдый', amount: 25, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Выложите рыбу и соцветия брокколи в форму, залейте сливками и посыпьте сыром.', 'Запекайте 22 минуты при 185 °C.']
+    },
+    {
+      id: 'f29', type: 'dinner', level: 'festive', festiveRole: 'Горячее', title: 'Жульен праздничный с курицей и шампиньонами в сливках', time: 30,
+      benefit: 'Любимое тёплое блюдо в порционных формочках',
+      ingredients: [
+        { name: 'Куриное филе', amount: 110, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Шампиньоны', amount: 80, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сливки 10%', amount: 55, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Сыр твёрдый', amount: 35, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Потушите нарезанную курицу и грибы со сливками 10 минут.', 'Разложите по формочкам, посыпьте сыром и запекайте 12 минут при 190 °C.']
+    },
+    {
+      id: 'f30', type: 'dinner', level: 'festive', festiveRole: 'Горячее', title: 'Кролик в сливочно-чесночном соусе с молодым картофелем', time: 55,
+      benefit: 'Деликатесное нежное мясо для особого вечера',
+      ingredients: [
+        { name: 'Филе кролика', amount: 145, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Сливки 10%', amount: 50, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Картофель бейби', amount: 115, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Потушите кролика со сливками и травами 40 минут до мягкости.', 'Подавайте с запечённым или отварным картофелем бейби.']
+    },
+    {
+      id: 'f31', type: 'dinner', level: 'festive', festiveRole: 'Горячее', title: 'Паста с лососем и шпинатом в сливочном соусе', time: 20,
+      benefit: 'Празднично, красиво и всего за 20 минут',
+      ingredients: [
+        { name: 'Феттучини или спагетти', amount: 70, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Филе лосося', amount: 105, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Шпинат свежий', amount: 30, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сливки 10%', amount: 55, unit: 'мл', category: 'Молочное и яйца' }
+      ],
+      steps: ['Отварите пасту аль денте.', 'Потушите кубики лосося со шпинатом и сливками 5 минут и соедините с пастой.']
+    },
+    {
+      id: 'f32', type: 'dinner', level: 'festive', festiveRole: 'Горячее', title: 'Индейка в сливочном соусе с шампиньонами и рисом жасмин', time: 35,
+      benefit: 'Нежное диетическое мясо в праздничной подаче',
+      ingredients: [
+        { name: 'Филе индейки', amount: 135, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Шампиньоны', amount: 60, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сливки 10%', amount: 50, unit: 'мл', category: 'Молочное и яйца' },
+        { name: 'Рис жасмин или басмати', amount: 65, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Обжарьте индейку с грибами 8 минут, влейте сливки и тушите 10 минут.', 'Подавайте с отварным рисом.']
+    },
+
+    // --- ДЕСЕРТЫ ПРАЗДНИЧНЫЕ (всего >= 10) ---
+    {
+      id: 'fd5', type: 'dessert', level: 'festive', festiveRole: 'Десерт', kcal: 295, title: 'Клубнично-творожный торт-желе в стаканчиках', time: 20,
+      benefit: 'Лёгкий воздушный десерт без духовки',
+      ingredients: [
+        { name: 'Творог мягкий', amount: 90, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Клубника или малина', amount: 60, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Желатин пищевой', amount: 3, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Печенье песочное', amount: 20, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Взбейте творог с ягодами и растворённым желатином.', 'Выложите в стаканчики на крошку из печенья и охладите 1,5 часа.']
+    },
+    {
+      id: 'fd6', type: 'dessert', level: 'festive', festiveRole: 'Десерт', kcal: 340, title: 'Бананово-карамельный трайфл (Баноффи пай в стакане)', time: 15,
+      benefit: 'Хрустящее печенье, банан и сливочный крем',
+      ingredients: [
+        { name: 'Печенье песочное', amount: 30, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Банан спелый', amount: 0.6, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Сыр творожный', amount: 55, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Какао-порошок', amount: 3, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Выложите слоями крошку печенья, кружочки банана и взбитый творожный сыр.', 'Сверху присыпьте какао.']
+    },
+    {
+      id: 'fd7', type: 'dessert', level: 'festive', festiveRole: 'Десерт', kcal: 310, title: 'Апельсиновый мусс с шоколадной крошкой', time: 20,
+      benefit: 'Яркий новогодний аромат цитруса и шоколада',
+      ingredients: [
+        { name: 'Апельсин', amount: 0.5, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Сыр маскарпоне или творожный', amount: 65, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Шоколад тёмный', amount: 20, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Взбейте маскарпоне с цедрой и соком апельсина.', 'Разложите по креманкам и посыпьте тёртым шоколадом.']
+    },
+    {
+      id: 'fd8', type: 'dessert', level: 'festive', festiveRole: 'Десерт', kcal: 270, title: 'Медовые груши, запечённые с орехами и ванилью', time: 25,
+      benefit: 'Тёплый уютный десерт для зимнего праздника',
+      ingredients: [
+        { name: 'Груша спелая', amount: 1, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Грецкие орехи', amount: 15, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Мёд натуральный', amount: 1, unit: 'ч.л.', category: 'Специи и прочее' },
+        { name: 'Йогурт греческий', amount: 35, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Полейте половинки груш мёдом, посыпьте орехами и запеките 20 минут при 180 °C.', 'Подавайте тёплыми с ложкой йогурта.']
+    },
+
+    // ==================== ДОПОЛНИТЕЛЬНЫЕ БЛЮДА КУХОНЬ НАРОДОВ МИРА ====================
+    {
+      id: 'w1', type: 'dinner', level: 'interesting', cuisine: 'Итальянская', title: 'Фриттата с кабачком, черри и моцареллой', time: 20,
+      benefit: 'Пышный итальянский омлет из духовки',
+      ingredients: [
+        { name: 'Яйцо куриное', amount: 2, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Кабачок', amount: 75, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры черри', amount: 50, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр моцарелла', amount: 30, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Выложите тонкие кружочки кабачка и черри в форму, залейте взбитыми яйцами и добавьте моцареллу.', 'Запекайте 18 минут при 185 °C.']
+    },
+    {
+      id: 'w2', type: 'lunch', level: 'interesting', cuisine: 'Грузинская', title: 'Пхали из свёклы и лобио из фасоли (грузинский дуэт)', time: 25,
+      benefit: 'Яркий витаминный обед в грузинских традициях',
+      ingredients: [
+        { name: 'Свёкла отварная', amount: 90, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Грецкие орехи', amount: 20, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Стручковая фасоль', amount: 75, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Хмели-сунели и зелень', amount: 4, unit: 'г', category: 'Специи и прочее' }
+      ],
+      steps: ['Измельчите свёклу с орехами и специями в пасту.', 'Отдельно потушите стручковую фасоль 8 минут с зеленью и подавайте вместе.']
+    },
+    {
+      id: 'w3', type: 'dinner', level: 'interesting', cuisine: 'Азиатская', title: 'Жареный рис по-азиатски с креветками и яйцом', time: 18,
+      benefit: 'Знаменитое ресторанное блюдо в одной сковороде',
+      ingredients: [
+        { name: 'Рис отварной', amount: 110, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Креветки очищенные', amount: 85, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Яйцо куриное', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Горошек зелёный', amount: 35, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Соус соевый или терияки', amount: 15, unit: 'мл', category: 'Специи и прочее' }
+      ],
+      steps: ['Обжарьте креветки и горошек 3 минуты, добавьте рис и взбитое яйцо, быстро помешивайте 3 минуты.', 'Влейте соевый соус и прогрейте.']
+    },
+    {
+      id: 'w4', type: 'lunch', level: 'interesting', cuisine: 'Французская', title: 'Рататуй прованский с травами и сыром', time: 40,
+      benefit: 'Красивое овощное блюдо из мультфильма — дети в восторге',
+      ingredients: [
+        { name: 'Кабачок', amount: 85, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Баклажан', amount: 75, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры', amount: 80, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр твёрдый', amount: 25, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Нарежьте овощи тонкими кружочками и выложите чередуя в форму.', 'Запекайте 30 минут при 185 °C под фольгой, в конце посыпьте сыром.']
+    },
+    {
+      id: 'w5', type: 'lunch', level: 'interesting', cuisine: 'Средиземноморская', title: 'Кускус с запечённым перцем, фетой и индейкой', time: 20,
+      benefit: 'Лёгкий и быстрый средиземноморский обед',
+      ingredients: [
+        { name: 'Кускус или булгур', amount: 60, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Филе индейки', amount: 100, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Перец болгарский', amount: 60, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Сыр фета', amount: 30, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Залейте кускус кипятком на 5 минут.', 'Соедините с обжаренной индейкой, запечённым перцем и кубиками феты.']
+    },
+    {
+      id: 'w6', type: 'dinner', level: 'interesting', cuisine: 'Мексиканская', title: 'Боул по-мексикански с курицей, кукурузой и авокадо', time: 20,
+      benefit: 'Яркая тарелка здоровья с разными текстурами',
+      ingredients: [
+        { name: 'Куриное филе', amount: 110, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Рис басмати', amount: 55, unit: 'г', category: 'Бакалея и крупы' },
+        { name: 'Кукуруза консервированная', amount: 40, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Авокадо', amount: 0.3, unit: 'шт', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Отварите рис и обжарьте кусочки курицы с паприкой.', 'Выложите в глубокую тарелку рядом с кукурузой и ломтиками авокадо.']
+    },
+
+    // ==================== ДОПОЛНИТЕЛЬНЫЕ ДИЕТИЧЕСКИЕ БЛЮДА ====================
+    {
+      id: 'dt12', type: 'breakfast', level: 'diet', dietRole: 'Завтрак', kcal: 170, title: 'Сырники на пару из мягкого творога и рисовой муки', time: 18,
+      benefit: 'Без жарки и лишних жиров (170 ккал)',
+      ingredients: [
+        { name: 'Творог 0–2%', amount: 110, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Белок яичный', amount: 1, unit: 'шт', category: 'Молочное и яйца' },
+        { name: 'Мука рисовая', amount: 15, unit: 'г', category: 'Бакалея и крупы' }
+      ],
+      steps: ['Смешайте творог, белок и рисовую муку, сформируйте шарики и готовьте на пару или в духовке 15 минут.']
+    },
+    {
+      id: 'dt13', type: 'lunch', level: 'diet', dietRole: 'Обед', kcal: 210, title: 'Зелёный суп-пюре из брокколи и шпината с индейкой', time: 20,
+      benefit: 'Детокс-обед с высоким содержанием белка (210 ккал)',
+      ingredients: [
+        { name: 'Филе индейки', amount: 95, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Брокколи', amount: 130, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Шпинат свежий', amount: 35, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Отварите индейку, в бульоне проварите брокколи и шпинат 7 минут.', 'Измельчите овощи блендером и подавайте с ломтиками индейки.']
+    },
+    {
+      id: 'dt14', type: 'dinner', level: 'diet', dietRole: 'Ужин', kcal: 195, title: 'Салат с запечённой курицей, огурцом и греческим йогуртом', time: 15,
+      benefit: 'Сытный лёгкий ужин для идеального самочувствия (195 ккал)',
+      ingredients: [
+        { name: 'Куриное филе запечённое', amount: 105, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Огурец свежий', amount: 95, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Листья салата', amount: 40, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Йогурт греческий 2%', amount: 30, unit: 'г', category: 'Молочное и яйца' }
+      ],
+      steps: ['Нарежьте курицу и огурец соломкой, смешайте с листьями салата и заправьте греческим йогуртом.']
+    },
+    {
+      id: 'dt15', type: 'dinner', level: 'diet', dietRole: 'Ужин', kcal: 220, title: 'Треска на пару со стручковой фасолью и томатами черри', time: 20,
+      benefit: 'Чистый вечерний белок и минимум углеводов (220 ккал)',
+      ingredients: [
+        { name: 'Филе трески', amount: 140, unit: 'г', category: 'Мясо и рыба' },
+        { name: 'Стручковая фасоль', amount: 95, unit: 'г', category: 'Овощи и фрукты' },
+        { name: 'Помидоры черри', amount: 50, unit: 'г', category: 'Овощи и фрукты' }
+      ],
+      steps: ['Приготовьте рыбу и фасоль на пару 12 минут, подавайте со свежими половинками черри.']
+    },
+    {
+      id: 'dtd4', type: 'dessert', level: 'diet', dietRole: 'Десерт', kcal: 130, title: 'Творожный крем с корицей и тёртым зелёным яблоком', time: 5,
+      benefit: 'Молниеносный полезный десерт без сахара (130 ккал)',
+      ingredients: [
+        { name: 'Творог мягкий 0–2%', amount: 100, unit: 'г', category: 'Молочное и яйца' },
+        { name: 'Яблоко зелёное', amount: 0.5, unit: 'шт', category: 'Овощи и фрукты' },
+        { name: 'Корица молотая', amount: 0.5, unit: 'ч.л.', category: 'Специи и прочее' }
+      ],
+      steps: ['Натрите яблоко, смешайте с мягким творогом и посыпьте корицей.']
     }
   ];
 
@@ -6980,6 +7483,26 @@
     if (chev) chev.textContent = isCollapsed ? 'Развернуть ▾' : 'Свернуть ▴';
   }
 
+
+  const HEADER_COLLAPSE_KEY = 'domashnee_menu_header_collapsed_v1';
+  function applyHeaderCollapseUI(isCollapsed) {
+    const hdr = document.getElementById('app-top-header');
+    if (hdr) hdr.classList.toggle('header-collapsed', isCollapsed);
+  }
+  function initHeaderCollapse() {
+    try {
+      const hc = localStorage.getItem(HEADER_COLLAPSE_KEY) === '1';
+      applyHeaderCollapseUI(hc);
+    } catch (e) {}
+  }
+  function toggleHeaderCollapse() {
+    const hdr = document.getElementById('app-top-header');
+    if (!hdr) return;
+    const next = !hdr.classList.contains('header-collapsed');
+    applyHeaderCollapseUI(next);
+    try { localStorage.setItem(HEADER_COLLAPSE_KEY, next ? '1' : '0'); } catch (e) {}
+  }
+
   function initCollapsiblePanels() {
     try {
       const wc = localStorage.getItem(WEEK_COLLAPSE_KEY) === '1';
@@ -7020,6 +7543,7 @@
   (function initApp() {
     loadState();
     checkAndShowWelcomeBanner();
+    initHeaderCollapse();
     initCollapsiblePanels();
     initFirebaseIfAvailable();
     updateFamilyHeaderUI();
