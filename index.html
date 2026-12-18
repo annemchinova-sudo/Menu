@@ -1484,6 +1484,29 @@
       font-size: 13.5px;
     }
 
+
+    .price-est-card.pinned {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      box-shadow: 0 8px 24px rgba(44, 48, 46, 0.14);
+    }
+    .pin-est-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid var(--sage-mid);
+      color: var(--sage);
+      cursor: pointer;
+    }
+    .pin-est-btn.active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
     /* Desktop Breakpoints */
     @media (min-width: 860px) {
       .app-shell {
@@ -1552,72 +1575,39 @@
             <line x1="12" y1="18" x2="12" y2="22"/>
           </svg>
         </div>
-        <!-- Красивые новогодние и кулинарные иллюстрации в шапке -->
-        <div class="brand-art-wrap" aria-label="Новогоднее меню" title="Новогоднее меню">
-          <svg class="header-festive-banner" width="248" height="44" viewBox="0 0 248 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="1" y="1" width="246" height="42" rx="14" fill="url(#hdrGrad)" stroke="#D2E0D7" stroke-width="1"/>
+        <!-- Эстетичная центрированная кулинарная композиция без лишних полей -->
+        <div class="brand-art-wrap" aria-label="Домашнее меню" title="Домашнее меню">
+          <svg class="header-festive-banner" viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <rect width="220" height="44" rx="14" fill="url(#estHdrGrad)"/>
             <defs>
-              <linearGradient id="hdrGrad" x1="0" y1="0" x2="248" y2="44" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#EEF3F0"/>
-                <stop offset="0.52" stop-color="#FAF6F0"/>
-                <stop offset="1" stop-color="#F6EFE6"/>
+              <linearGradient id="estHdrGrad" x1="0" y1="0" x2="220" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#EBF2ED"/>
+                <stop offset="0.5" stop-color="#F7F1E8"/>
+                <stop offset="1" stop-color="#ECE6DC"/>
               </linearGradient>
             </defs>
-            <!-- Ёлочная веточка с ягодками слева -->
-            <path d="M14 27C20 17 29 13 40 14" stroke="#557A63" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M19 20L16 14M20 20L25 14M27 16L25 10M27 16L33 11M34 14L33 8M34 14L39 10" stroke="#557A63" stroke-width="1.3" stroke-linecap="round"/>
-            <circle cx="40" cy="14" r="2.6" fill="#C95B5B"/>
-            <circle cx="36" cy="18" r="2" fill="#C95B5B"/>
-            <circle cx="24" cy="24" r="2.8" fill="#D4A857"/>
-            <circle cx="23.2" cy="23.2" r="0.8" fill="#FFF" opacity="0.8"/>
-
-            <!-- Мандарин с листиком -->
-            <circle cx="62" cy="26" r="9.5" fill="#F2994A"/>
-            <circle cx="59.5" cy="22.8" r="2.2" fill="#FFD2A6" opacity="0.65"/>
-            <path d="M62 16.5C63.5 13 67.5 11.5 70 12C68.5 15 65.5 16.5 62 16.5Z" fill="#557A63"/>
-            <path d="M62 16.5V13.5" stroke="#6E4E37" stroke-width="1.3" stroke-linecap="round"/>
-
-            <!-- Пряничный человечек / имбирное печенье -->
-            <circle cx="90" cy="16" r="4.8" fill="#C88D55"/>
-            <path d="M84 22.5H96C96.8 22.5 97.4 23.2 97.4 24V26C97.4 26.8 96.8 27.5 96 27.5H93.5V33C93.5 34.1 92.6 35 91.5 35H88.5C87.4 35 86.5 34.1 86.5 33V27.5H84C83.2 27.5 82.6 26.8 82.6 26V24C82.6 23.2 83.2 22.5 84 22.5Z" fill="#C88D55"/>
-            <circle cx="88.3" cy="15.2" r="0.8" fill="#FFF"/>
-            <circle cx="91.7" cy="15.2" r="0.8" fill="#FFF"/>
-            <path d="M88.2 18.2Q90 19.6 91.8 18.2" stroke="#FFF" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="90" cy="24.5" r="1" fill="#C95B5B"/>
-            <circle cx="90" cy="28" r="1" fill="#FFF"/>
-
-            <!-- Праздничное блюдо (клош со звёздочкой) -->
-            <path d="M110 31H148" stroke="#A67956" stroke-width="2" stroke-linecap="round"/>
-            <path d="M114 31C114 21.6 120.7 15 129 15C137.3 15 144 21.6 144 31" fill="#FFFDF9" stroke="#A67956" stroke-width="1.8"/>
-            <circle cx="129" cy="12" r="2.2" fill="#D4A857"/>
-            <path d="M122 26C124 22.5 126.5 21 129 21" stroke="#D2E0D7" stroke-width="1.4" stroke-linecap="round"/>
-
-            <!-- Кружка горячего какао со сливками и корицей -->
-            <rect x="160" y="19" width="16" height="14" rx="4" fill="#C95B5B"/>
-            <path d="M176 22H178.5C180.4 22 182 23.6 182 25.5C182 27.4 180.4 29 178.5 29H176" stroke="#C95B5B" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M161 19C161 16 164 15 168 15C172 15 175 16 175 19" fill="#FFFFFF" stroke="#E5DCD0" stroke-width="1"/>
-            <path d="M171 17L175 11" stroke="#8B5A2B" stroke-width="2" stroke-linecap="round"/>
-            <path d="M164 11C163.5 9.5 165 8.5 164.5 7" stroke="#A67956" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
-            <path d="M168.5 10.5C168 9 169.5 8 169 6.5" stroke="#A67956" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
-
-            <!-- Новогодняя ёлочка с шариками -->
-            <path d="M202 8L194 19H198L191 28H198L189 35H215L206 28H213L206 19H210L202 8Z" fill="#557A63"/>
-            <rect x="200" y="34" width="4" height="4" rx="1" fill="#8B6F52"/>
-            <path d="M202 4L203.2 6.8L206 7.8L203.2 8.8L202 11.6L200.8 8.8L198 7.8L200.8 6.8L202 4Z" fill="#D4A857"/>
-            <circle cx="199" cy="22" r="1.6" fill="#C95B5B"/>
-            <circle cx="206" cy="26" r="1.7" fill="#D4A857"/>
-            <circle cx="196" cy="31" r="1.6" fill="#F9F1EB"/>
-
-            <!-- Снежинка и золотые искры справа -->
-            <g transform="translate(230,22)" stroke="#7EA08D" stroke-width="1.3" stroke-linecap="round">
-              <path d="M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4"/>
-              <circle cx="0" cy="0" r="1.6" fill="#7EA08D" stroke="none"/>
-            </g>
-            <circle cx="152" cy="11" r="1.5" fill="#D4A857"/>
-            <circle cx="105" cy="10" r="1.3" fill="#C89D7C"/>
-            <circle cx="78" cy="34" r="1.4" fill="#88A494"/>
-            <circle cx="222" cy="10" r="1.3" fill="#D4A857"/>
+            <!-- Центральная тарелка с аккуратной композицией -->
+            <circle cx="110" cy="22" r="16" fill="#FFFFFF" stroke="#D2E0D7" stroke-width="1.2"/>
+            <circle cx="110" cy="22" r="11.5" fill="#F9F8F6" stroke="#EAE6DF" stroke-width="1"/>
+            <!-- Веточка розмарина / травы -->
+            <path d="M102 27C106 21 112 17 118 16" stroke="#557A63" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M106 22L104 17M107 21L111 17M111 18L110 14M112 18L116 15" stroke="#557A63" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="115" cy="25" r="3" fill="#C95B5B"/>
+            <circle cx="105" cy="26" r="2.2" fill="#E69B5C"/>
+            <!-- Вилка слева -->
+            <path d="M72 13V21C72 23 73.5 24 75 24V31" stroke="#A67956" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M69 13V19C69 21 70.5 22 72 22" stroke="#A67956" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M75 13V19C75 21 73.5 22 72 22" stroke="#A67956" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Ложка справа -->
+            <ellipse cx="147" cy="17.5" rx="4" ry="5" fill="#F9F1EB" stroke="#A67956" stroke-width="1.5"/>
+            <path d="M147 22.5V31" stroke="#A67956" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Боковые декоративные акценты: авокадо/листик и колосок -->
+            <path d="M26 28C32 18 42 15 50 18C44 27 34 30 26 28Z" fill="#D2E0D7" stroke="#557A63" stroke-width="1.2"/>
+            <path d="M27 28L46 19" stroke="#557A63" stroke-width="1" stroke-linecap="round"/>
+            <path d="M170 28C176 20 186 15 194 16C190 25 180 30 170 28Z" fill="#F2E4D6" stroke="#C89D7C" stroke-width="1.2"/>
+            <circle cx="188" cy="21" r="2.2" fill="#C95B5B" opacity="0.85"/>
           </svg>
+        </div>
         </div>
       </div>
 
@@ -1984,7 +1974,7 @@
         </div>
       </div>
 
-      <h3 id="fridge-results-heading" style="font-size:16px; font-weight:700; margin: 4px 2px 12px;">Выберите продукты выше</h3>
+      <h3 id="fridge-results-heading" style="font-size:16px; font-weight:700; margin: 4px 2px 12px;"></h3>
       <div class="cards-grid" id="fridge-results-grid"></div>
     </section>
 
@@ -2049,8 +2039,27 @@
         </div>
 
         <div class="input-row" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-soft); flex-wrap:wrap;">
-          <input type="text" id="custom-shop-input" class="text-input" placeholder="Добавить свой товар (яблоки, вода...)" onkeydown="if(event.key==='Enter') addCustomShopItem()" />
-          <select id="custom-shop-cat" class="mini-select" style="width:auto; min-width:150px;">
+          <input type="text" id="custom-shop-input" list="shop-products-datalist" class="text-input" style="min-width:180px;" placeholder="Название (введите или выберите из списка)" onkeydown="if(event.key==='Enter') addCustomShopItem()" />
+          <datalist id="shop-products-datalist">
+            <option value="Молоко"><option value="Яйцо куриное"><option value="Масло сливочное"><option value="Сметана 15%">
+            <option value="Творог 5%"><option value="Сыр твёрдый"><option value="Йогурт греческий"><option value="Сливки 10%">
+            <option value="Куриное филе"><option value="Филе индейки"><option value="Говядина"><option value="Фарш из индейки">
+            <option value="Филе лосося"><option value="Филе трески"><option value="Креветки очищенные"><option value="Картофель">
+            <option value="Морковь"><option value="Лук репчатый"><option value="Помидоры"><option value="Огурец свежий">
+            <option value="Кабачок"><option value="Брокколи"><option value="Яблоко"><option value="Банан"><option value="Лимон">
+            <option value="Гречневая крупа"><option value="Рис басмати"><option value="Овсяные хлопья"><option value="Макароны">
+            <option value="Хлеб тостовый"><option value="Корица молотая"><option value="Масло оливковое">
+          </datalist>
+          <input type="number" step="any" min="0.1" id="custom-shop-qty" class="mini-input" style="width:76px;" value="1" placeholder="Кол-во" title="Количество" />
+          <select id="custom-shop-unit" class="mini-select" style="width:auto; min-width:74px;" title="Единица измерения">
+            <option value="шт">шт</option>
+            <option value="г">г</option>
+            <option value="мл">мл</option>
+            <option value="кг">кг</option>
+            <option value="пачка">пачка</option>
+            <option value="уп">уп</option>
+          </select>
+          <select id="custom-shop-cat" class="mini-select" style="width:auto; min-width:145px;">
             <option value="Овощи и фрукты">Овощи и фрукты</option>
             <option value="Мясо и рыба">Мясо и рыба</option>
             <option value="Молочное и яйца">Молочное и яйца</option>
@@ -4087,6 +4096,7 @@
     customRecipes: [],
     editedIngredients: {},
     checkedShopKeys: [],
+    hiddenShopKeys: [],
     customShopItems: [],
     specialShopItems: [],
     customMenuServings: 2,
@@ -4132,6 +4142,7 @@
             customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
             editedIngredients: (parsed.editedIngredients && typeof parsed.editedIngredients === 'object') ? parsed.editedIngredients : {},
             checkedShopKeys: Array.isArray(parsed.checkedShopKeys) ? parsed.checkedShopKeys : [],
+            hiddenShopKeys: Array.isArray(parsed.hiddenShopKeys) ? parsed.hiddenShopKeys : [],
             customShopItems: Array.isArray(parsed.customShopItems) ? parsed.customShopItems : [],
             specialShopItems: Array.isArray(parsed.specialShopItems) ? parsed.specialShopItems : [],
             customMenuServings: Number(parsed.customMenuServings) || 2,
@@ -4282,6 +4293,7 @@
           customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : [],
           editedIngredients: (parsed.editedIngredients && typeof parsed.editedIngredients === 'object') ? parsed.editedIngredients : {},
           checkedShopKeys: Array.isArray(parsed.checkedShopKeys) ? parsed.checkedShopKeys : [],
+            hiddenShopKeys: Array.isArray(parsed.hiddenShopKeys) ? parsed.hiddenShopKeys : [],
           customShopItems: Array.isArray(parsed.customShopItems) ? parsed.customShopItems : [],
           specialShopItems: Array.isArray(parsed.specialShopItems) ? parsed.specialShopItems : [],
           customMenuServings: Number(parsed.customMenuServings) || 2,
@@ -4613,6 +4625,23 @@
 
   // ==================== TOAST И ШАРИНГ ====================
   let toastTimeout = null;
+
+  // ==================== ОФЛАЙН-РЕЖИМ (ПРОСМОТР ДОСТУПЕН, ИНТЕРНЕТ-ДЕЙСТВИЯ БЛОКИРУЮТСЯ) ====================
+  function requireOnlineForAction(actionLabel) {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      showToast('Нет подключения к интернету');
+      return false;
+    }
+    return true;
+  }
+
+  window.addEventListener('offline', () => {
+    showToast('Вы офлайн. Просмотр меню доступен, но генерация и онлайн-функции отключены.');
+  });
+  window.addEventListener('online', () => {
+    showToast('Подключение к интернету восстановлено');
+  });
+
   function showToast(msg) {
     const el = document.getElementById('toast');
     if (!el) return;
@@ -4639,6 +4668,7 @@
   }
 
   function shareApp() {
+    if (!requireOnlineForAction("поделиться")) return;
     const cleanUrl = window.location.origin + window.location.pathname;
     const text = 'Домашнее меню — умный конструктор меню, списка покупок и праздничного стола';
     if (navigator.share) {
@@ -4837,6 +4867,7 @@
   }
 
   function generateFullWeek(notify) {
+    if (notify && !requireOnlineForAction("генерация недели")) return;
     if (Array.isArray(state.weekPlan) && state.weekPlan.length === 7 && state.weekPlan[0].lunch) {
       state.prevWeekPlan = clonePlan(state.weekPlan);
     }
@@ -4905,6 +4936,7 @@
   }
 
   function refreshSingleSlot(dayIdx, mealType, ev) {
+    if (!requireOnlineForAction("обновление блюда")) return;
     if (ev) ev.stopPropagation();
     state.prevWeekPlan = clonePlan(state.weekPlan);
 
@@ -4933,6 +4965,7 @@
   }
 
   function refreshWholeDay(dayIdx, ev) {
+    if (!requireOnlineForAction("обновление дня")) return;
     if (ev) ev.stopPropagation();
     state.prevWeekPlan = clonePlan(state.weekPlan);
 
@@ -5317,6 +5350,7 @@
   }
 
   function generateSpecialMenu(sourceType) {
+    if (!requireOnlineForAction("подбор меню")) return;
     const all = getAllRecipes();
     const wishList = sourceType === 'fridge'
       ? [...specialState.ingredients, ...selectedFridge, ...state.wishIngredients]
@@ -5389,6 +5423,7 @@
   }
 
   function replaceSingleSpecialItem(idx) {
+    if (!requireOnlineForAction("замена блюда")) return;
     const item = specialState.generatedItems[idx];
     if (!item) return;
     const all = getAllRecipes();
@@ -5918,6 +5953,7 @@
     });
     inp.value = '';
     renderFridgeTab();
+    renderShoppingTab();
   }
 
   function clearFridge() {
@@ -5963,8 +5999,8 @@
     }
 
     if (selectedFridge.length === 0) {
-      heading.textContent = 'Выберите продукты выше, чтобы увидеть подходящие блюда';
-      grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; color:var(--text-muted); font-size:14px;">Отметьте 2–3 продукта, которые лежат дома (например: <b>курица, рис, морковь</b> или <b>творог, яйца</b>).</div>`;
+      heading.textContent = '';
+      grid.innerHTML = '';
       return;
     }
 
@@ -6136,15 +6172,16 @@
       list.push({
         key: c.id,
         name: c.name,
-        amount: null,
-        unit: '',
+        amount: c.amount !== undefined && c.amount !== null ? Number(c.amount) : 1,
+        unit: c.unit || 'шт',
         category: c.category || 'Специи и прочее',
         isCustom: true,
         checked: Boolean(c.checked)
       });
     });
 
-    return list;
+    const hidden = state.hiddenShopKeys || [];
+    return list.filter(item => !hidden.includes(item.key));
   }
 
   function addRecipeToShopMap(recipe, totalServingsFactor, map) {
@@ -6199,17 +6236,18 @@
                 <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                   <span class="checkbox-box">${item.checked ? '✓' : ''}</span>
                   <div style="min-width:0;">
-                    <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span class="shop-name" style="font-size:14px; font-weight:500;">${escHtml(item.name)}</span>
+                      ${selectedFridge.length > 0 && matchesFridge(item.name, selectedFridge) ? `<span style="font-size:10px; font-weight:700; background:var(--sage-light); color:var(--sage); padding:2px 6px; border-radius:6px;">есть в холодильнике</span>` : ''}
+                    </div>
                     ${itemEst > 0 ? `<div style="font-size:11px; color:var(--text-faint);">~${itemEst} ₽ (средн. ${getItemUnitPriceLabel(item.name, item.unit, item.category)})</div>` : ''}
                   </div>
                 </div>
                 <div class="shop-calc-row" onclick="event.stopPropagation()">
-                  ${item.amount !== null
-                    ? `<span class="shop-qty">${item.amount} ${escHtml(item.unit)}</span>`
-                    : `<button type="button" style="color:var(--danger); font-weight:700; padding:4px 6px;" onclick="removeCustomShopItem('${item.key}', event)">✕</button>`
-                  }
+                  ${item.amount !== null ? `<span class="shop-qty">${item.amount} ${escHtml(item.unit)}</span>` : ''}
                   <button type="button" class="price-sel-chk ${isPriceSel ? 'selected' : ''}" title="Включить только этот товар в расчёт стоимости" onclick="togglePriceCalcSelect('${escHtml(pKey)}')">${isPriceSel ? '✓' : ''}</button>
                   <button type="button" class="price-compare-btn" title="Сравнить цену в магазинах" data-pname="${escHtml(item.name)}" data-pqty="${item.amount !== null ? `${item.amount} ${escHtml(item.unit)}` : ''}" onclick="openPriceCompareModal(this.dataset.pname, this.dataset.pqty)">💰</button>
+                  <button type="button" style="color:var(--danger); font-size:13px; padding:4px 5px;" title="Удалить товар" data-key="${escHtml(item.key)}" data-custom="${item.isCustom ? '1' : '0'}" data-dname="${escHtml(item.name)}" onclick="deleteShopItemWithConfirm(this.dataset.key, this.dataset.custom === '1', this.dataset.dname, event)">🗑</button>
                 </div>
               </div>
             `;}).join('')}
@@ -6466,6 +6504,17 @@
     renderShoppingTab();
   }
 
+
+  let priceEstPinned = false;
+  try { priceEstPinned = localStorage.getItem('domashnee_menu_price_pinned') === '1'; } catch (e) {}
+  function togglePriceEstPin() {
+    priceEstPinned = !priceEstPinned;
+    try { localStorage.setItem('domashnee_menu_price_pinned', priceEstPinned ? '1' : '0'); } catch (e) {}
+    const el = document.getElementById('basket-price-est');
+    if (el) el.classList.toggle('pinned', priceEstPinned);
+    renderBasketPriceEstimate();
+  }
+
   function renderBasketPriceEstimate() {
     const el = document.getElementById('basket-price-est');
     if (!el) return;
@@ -6497,6 +6546,7 @@
 
     const bestTotal = storeCalcs[0].total;
 
+    el.classList.toggle('pinned', priceEstPinned);
     el.innerHTML = `
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:8px;">
         <div>
@@ -6509,7 +6559,10 @@
               : 'Ни один товар не выделен — посчитана вся корзина. Нажмите на оранжевый квадратик у любых товаров, чтобы узнать стоимость части списка.'}
           </div>
         </div>
-        ${isSubset ? `<button type="button" class="btn-secondary" style="padding:5px 10px; font-size:11.5px;" onclick="clearPriceCalcSelection()">✕ Сбросить выбор</button>` : ''}
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="pin-est-btn ${priceEstPinned ? 'active' : ''}" onclick="togglePriceEstPin()">${priceEstPinned ? '📌 Открепить' : '📍 Закрепить'}</button>
+          ${isSubset ? `<button type="button" class="btn-secondary" style="padding:5px 10px; font-size:11.5px;" onclick="clearPriceCalcSelection()">✕ Сбросить выбор</button>` : ''}
+        </div>
       </div>
 
       <div class="price-est-grid">
@@ -6584,6 +6637,7 @@
 
 
   function openStorePopup(url, storeName, ev) {
+    if (!requireOnlineForAction("переход в магазин")) { if (ev) ev.preventDefault(); return false; }
     if (ev) ev.preventDefault();
     const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 760;
     if (isMobile) {
@@ -6638,20 +6692,44 @@
 
   function addCustomShopItem() {
     const inp = document.getElementById('custom-shop-input');
+    const qtyEl = document.getElementById('custom-shop-qty');
+    const unitEl = document.getElementById('custom-shop-unit');
     const cat = document.getElementById('custom-shop-cat').value;
     const name = inp.value.trim();
     if (!name) return;
+    let amount = parseFloat(qtyEl ? qtyEl.value : '1');
+    if (isNaN(amount) || amount <= 0) amount = 1;
+    let unit = unitEl ? unitEl.value : 'шт';
+    if (unit === 'кг') { amount = amount * 1000; unit = 'г'; }
 
     state.customShopItems.push({
       id: 'cs_' + Date.now(),
       name,
+      amount,
+      unit,
       category: cat,
       checked: false
     });
     inp.value = '';
+    if (qtyEl) qtyEl.value = '1';
     saveState();
     renderShoppingTab();
     showToast('Товар добавлен в список');
+  }
+
+  function deleteShopItemWithConfirm(key, isCustom, name, ev) {
+    if (ev) ev.stopPropagation();
+    if (!confirm(`Точно хотите удалить «${name}» из списка покупок?`)) return;
+    if (isCustom) {
+      state.customShopItems = state.customShopItems.filter(i => i.id !== key);
+    } else {
+      if (!Array.isArray(state.hiddenShopKeys)) state.hiddenShopKeys = [];
+      if (!state.hiddenShopKeys.includes(key)) state.hiddenShopKeys.push(key);
+    }
+    state.checkedShopKeys = state.checkedShopKeys.filter(k => k !== key);
+    saveState();
+    renderShoppingTab();
+    showToast(`Удалено: ${name}`);
   }
 
   function removeCustomShopItem(id, ev) {
