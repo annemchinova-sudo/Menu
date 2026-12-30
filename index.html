@@ -41,10 +41,17 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       width: 100%;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: clip;
+      overflow-y: auto;
       background-color: var(--bg-main);
       color: var(--text-main);
       font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -4101,7 +4108,8 @@
     specialShopItems: [],
     customMenuServings: 2,
     customMenuItems: [], // [{ uid, recipeId, dayLabel, customIngredients: null | [...] }]
-    customMenuCheckedKeys: []
+    customMenuCheckedKeys: [],
+    recentRecipeIds: []
   };
 
   let activeTab = 'week';
@@ -4147,7 +4155,8 @@
             specialShopItems: Array.isArray(parsed.specialShopItems) ? parsed.specialShopItems : [],
             customMenuServings: Number(parsed.customMenuServings) || 2,
             customMenuItems: Array.isArray(parsed.customMenuItems) ? parsed.customMenuItems : [],
-            customMenuCheckedKeys: Array.isArray(parsed.customMenuCheckedKeys) ? parsed.customMenuCheckedKeys : []
+            customMenuCheckedKeys: Array.isArray(parsed.customMenuCheckedKeys) ? parsed.customMenuCheckedKeys : [],
+            recentRecipeIds: Array.isArray(parsed.recentRecipeIds) ? parsed.recentRecipeIds : []
           };
         }
       }
@@ -4298,7 +4307,8 @@
           specialShopItems: Array.isArray(parsed.specialShopItems) ? parsed.specialShopItems : [],
           customMenuServings: Number(parsed.customMenuServings) || 2,
           customMenuItems: Array.isArray(parsed.customMenuItems) ? parsed.customMenuItems : [],
-          customMenuCheckedKeys: Array.isArray(parsed.customMenuCheckedKeys) ? parsed.customMenuCheckedKeys : []
+          customMenuCheckedKeys: Array.isArray(parsed.customMenuCheckedKeys) ? parsed.customMenuCheckedKeys : [],
+            recentRecipeIds: Array.isArray(parsed.recentRecipeIds) ? parsed.recentRecipeIds : []
         };
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -4820,6 +4830,105 @@
     return 'other';
   }
 
+
+  // ==================== УМНАЯ ИСТОРИЯ (ЗАЩИТА ОТ ПОВТОРОВ) ====================
+  function recordRecentRecipe(id) {
+    if (!id) return;
+    if (!Array.isArray(state.recentRecipeIds)) state.recentRecipeIds = [];
+    state.recentRecipeIds = [id, ...state.recentRecipeIds.filter(x => x !== id)].slice(0, 30);
+  }
+
+  // ==================== КОМБИНАТОРНЫЙ ГЕНЕРАТОР БЛЮД (СОТНИ ВАРИАЦИЙ ОФЛАЙН) ====================
+  const COMBO_PROTEINS = [
+    { key: 'chicken', name: 'Куриное филе', gen: 'из куриного филе', amt: 130, unit: 'г', cat: 'Мясо и рыба' },
+    { key: 'turkey', name: 'Филе индейки', gen: 'из индейки', amt: 130, unit: 'г', cat: 'Мясо и рыба' },
+    { key: 'beef', name: 'Говядина (мякоть)', gen: 'из говядины', amt: 130, unit: 'г', cat: 'Мясо и рыба' },
+    { key: 'fish_white', name: 'Филе трески', gen: 'из трески', amt: 140, unit: 'г', cat: 'Мясо и рыба' },
+    { key: 'fish_white', name: 'Филе судака', gen: 'из судака', amt: 140, unit: 'г', cat: 'Мясо и рыба' },
+    { key: 'fish_red', name: 'Филе горбуши', gen: 'из горбуши', amt: 135, unit: 'г', cat: 'Мясо и рыба' },
+    { key: 'fish_red', name: 'Филе лосося', gen: 'из лосося', amt: 130, unit: 'г', cat: 'Мясо и рыба' },
+    { key: 'seafood', name: 'Кальмары очищенные', gen: 'из кальмаров', amt: 130, unit: 'г', cat: 'Мясо и рыба' }
+  ];
+
+  const COMBO_SIDES = [
+    { name: 'Рис басмати', withName: 'с рисом басмати', amt: 65, unit: 'г', cat: 'Бакалея и крупы', step: 'Отварите рис басмати до рассыпчатости.' },
+    { name: 'Гречневая крупа', withName: 'с гречкой', amt: 65, unit: 'г', cat: 'Бакалея и крупы', step: 'Отварите гречку до готовности (15 минут).' },
+    { name: 'Булгур', withName: 'с булгуром', amt: 60, unit: 'г', cat: 'Бакалея и крупы', step: 'Отварите булгур 12–15 минут в подсоленной воде.' },
+    { name: 'Кускус', withName: 'с кускусом', amt: 60, unit: 'г', cat: 'Бакалея и крупы', step: 'Залейте кускус кипятком на 5 минут под крышкой.' },
+    { name: 'Картофель бейби', withName: 'с картофелем бейби', amt: 130, unit: 'г', cat: 'Овощи и фрукты', step: 'Отварите или запеките половинки картофеля до мягкости.' },
+    { name: 'Макароны', withName: 'с пастой', amt: 70, unit: 'г', cat: 'Бакалея и крупы', step: 'Отварите макароны до состояния аль денте.' }
+  ];
+
+  const COMBO_VEGGIES = [
+    { name: 'Брокколи', withName: 'и брокколи', amt: 80, unit: 'г', cat: 'Овощи и фрукты' },
+    { name: 'Кабачок', withName: 'и кабачком', amt: 90, unit: 'г', cat: 'Овощи и фрукты' },
+    { name: 'Цветная капуста', withName: 'и цветной капустой', amt: 90, unit: 'г', cat: 'Овощи и фрукты' },
+    { name: 'Стручковая фасоль', withName: 'и стручковой фасолью', amt: 75, unit: 'г', cat: 'Овощи и фрукты' },
+    { name: 'Помидоры черри', withName: 'и черри', amt: 60, unit: 'г', cat: 'Овощи и фрукты' },
+    { name: 'Морковь', withName: 'и сладкой морковью', amt: 45, unit: 'г', cat: 'Овощи и фрукты' }
+  ];
+
+  const COMBO_SAUCES = [
+    { name: 'Сливки 10%', label: 'в сливочно-чесночном соусе', amt: 45, unit: 'мл', cat: 'Молочное и яйца', method: 'потушите со сливками 5–7 минут' },
+    { name: 'Сметана 15%', label: 'в нежном сметанном соусе', amt: 30, unit: 'г', cat: 'Молочное и яйца', method: 'потушите со сметаной под крышкой 7 минут' },
+    { name: 'Соус песто', label: 'с соусом песто', amt: 15, unit: 'г', cat: 'Специи и прочее', method: 'смешайте с ароматным песто перед подачей' },
+    { name: 'Соус терияки', label: 'в соусе терияки', amt: 20, unit: 'мл', cat: 'Специи и прочее', method: 'карамелизуйте с соусом терияки 2–3 минуты' },
+    { name: 'Помидоры протёртые', label: 'в томатном соусе', amt: 70, unit: 'г', category: 'Овощи и фрукты', cat: 'Овощи и фрукты', method: 'потушите в томатном соусе 10 минут' }
+  ];
+
+  function generateComboRecipe(type, avoidProteins = []) {
+    if (type !== 'lunch' && type !== 'dinner') return null;
+
+    // Filter out excluded ingredients
+    let protPool = COMBO_PROTEINS.filter(p => !recipeContainsExcluded({ title: p.name, ingredients: [{ name: p.name }] }));
+    if (avoidProteins.length) {
+      const varied = protPool.filter(p => !avoidProteins.includes(p.key));
+      if (varied.length) protPool = varied;
+    }
+    const sidePool = COMBO_SIDES.filter(s => !recipeContainsExcluded({ title: s.name, ingredients: [{ name: s.name }] }));
+    const vegPool = COMBO_VEGGIES.filter(v => !recipeContainsExcluded({ title: v.name, ingredients: [{ name: v.name }] }));
+    const saucePool = COMBO_SAUCES.filter(s => !recipeContainsExcluded({ title: s.name, ingredients: [{ name: s.name }] }));
+
+    if (!protPool.length || !sidePool.length || !vegPool.length || !saucePool.length) return null;
+
+    const p = protPool[Math.floor(Math.random() * protPool.length)];
+    const sd = sidePool[Math.floor(Math.random() * sidePool.length)];
+    const v = vegPool[Math.floor(Math.random() * vegPool.length)];
+    const sc = saucePool[Math.floor(Math.random() * saucePool.length)];
+
+    const title = `${p.name} ${sc.label} ${sd.withName} ${v.withName}`;
+    const comboId = 'combo_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+
+    const newRec = {
+      id: comboId,
+      type,
+      level: state.complexity === 'interesting' ? 'interesting' : 'simple',
+      protein: p.key,
+      isCustom: true,
+      isCombo: true,
+      title,
+      time: 25,
+      benefit: 'Сгенерировано конструктором блюд под ваши предпочтения',
+      ingredients: [
+        { name: p.name, amount: p.amt, unit: p.unit, category: p.cat },
+        { name: sd.name, amount: sd.amt, unit: sd.unit, category: sd.cat },
+        { name: v.name, amount: v.amt, unit: v.unit, category: v.cat },
+        { name: sc.name, amount: sc.amt, unit: sc.unit, category: sc.cat }
+      ],
+      steps: [
+        sd.step,
+        `Нарежьте «${p.name}» и «${v.name}», обжарьте или приготовьте в сотейнике до готовности, затем ${sc.method}.`,
+        'Соедините с гарниром и подавайте тёплым.'
+      ]
+    };
+
+    // Keep local database clean: cap auto-combo recipes in customRecipes if > 40
+    const nonCombo = state.customRecipes.filter(r => !r.isCombo);
+    const combos = state.customRecipes.filter(r => r.isCombo).slice(-35);
+    state.customRecipes = [...nonCombo, ...combos, newRec];
+    return newRec;
+  }
+
   function pickRecipe(type, excludeIds = [], overrideLevel = null, avoidProteins = []) {
     const targetLevel = overrideLevel || state.complexity;
     const notDisliked = getAllRecipes().filter(r =>
@@ -4845,9 +4954,24 @@
       }
     }
 
+    // 25% шанс создать новую свежую комбинацию для обеда/ужина (если нет жёсткого поиска по пожеланиям)
+    if ((type === 'lunch' || type === 'dinner') && (!state.wishIngredients || state.wishIngredients.length === 0) && Math.random() < 0.25) {
+      const combo = generateComboRecipe(type, avoidProteins);
+      if (combo) {
+        recordRecentRecipe(combo.id);
+        return combo;
+      }
+    }
+
+    const recent = Array.isArray(state.recentRecipeIds) ? state.recentRecipeIds : [];
+    // Если есть свежие блюда, не встречавшиеся в последних 30 генерациях — предпочитаем их
+    const freshPool = pool.filter(r => !recent.includes(r.id));
+    const usePool = freshPool.length > 0 ? freshPool : pool;
+
     const weighted = [];
-    pool.forEach(r => {
+    usePool.forEach(r => {
       let weight = state.likedIds.includes(r.id) ? 3 : 1;
+      if (!recent.includes(r.id)) weight += 2;
       const wishHits = countWishMatches(r, state.wishIngredients);
       if (wishHits > 0) {
         weight += wishHits * 5;
@@ -4855,7 +4979,9 @@
       for (let i = 0; i < weight; i++) weighted.push(r);
     });
 
-    return weighted[Math.floor(Math.random() * weighted.length)];
+    const chosen = weighted[Math.floor(Math.random() * weighted.length)];
+    if (chosen) recordRecentRecipe(chosen.id);
+    return chosen;
   }
 
   function getSpansForMode(mode) {
@@ -5332,6 +5458,206 @@
     renderSpecialTab();
   }
 
+  // ==================== КОМБИНАТОРНЫЙ ГЕНЕРАТОР ДЛЯ «ОСОБЫХ СЛУЧАЕВ» ====================
+  const SPECIAL_COMBOS = {
+    festive: {
+      'Закуска': {
+        base: [
+          { name: 'Багет хрустящий', label: 'Брускетты', amt: 45, unit: 'г', cat: 'Бакалея и крупы' },
+          { name: 'Тарталетки песочные', label: 'Тарталетки', amt: 2, unit: 'шт', cat: 'Бакалея и крупы' },
+          { name: 'Лаваш тонкий', label: 'Рулетики из лаваша', amt: 35, unit: 'г', cat: 'Бакалея и крупы' }
+        ],
+        cream: [
+          { name: 'Сыр творожный сливочный', label: 'с творожным сыром', amt: 35, unit: 'г', cat: 'Молочное и яйца' },
+          { name: 'Авокадо', label: 'с муссом из авокадо', amt: 0.35, unit: 'шт', cat: 'Овощи и фрукты' },
+          { name: 'Сыр рикотта', label: 'с нежной рикоттой', amt: 35, unit: 'г', cat: 'Молочное и яйца' }
+        ],
+        top: [
+          { name: 'Лосось слабосолёный', label: 'и слабосолёным лососем', amt: 45, unit: 'г', cat: 'Мясо и рыба' },
+          { name: 'Креветки отварные', label: 'и тигровыми креветками', amt: 45, unit: 'г', cat: 'Мясо и рыба' },
+          { name: 'Груша спелая', label: 'и запечённой грушей', amt: 0.4, unit: 'шт', cat: 'Овощи и фрукты' },
+          { name: 'Филе индейки запечённое', label: 'и запечённой индейкой', amt: 45, unit: 'г', cat: 'Мясо и рыба' }
+        ],
+        steps: (b, c, t) => [
+          `Подготовьте основу («${b.name}»).`,
+          `Выложите слой «${c.name}» и аккуратно дополните «${t.name}».`,
+          'Украсьте свежей зеленью перед подачей.'
+        ],
+        time: 15, type: 'dinner', kcal: 245
+      },
+      'Салат': {
+        base: [
+          { name: 'Листья салата или руккола', label: 'с рукколой', amt: 40, unit: 'г', cat: 'Овощи и фрукты' },
+          { name: 'Салат айсберг или романо', label: 'с хрустящим айсбергом', amt: 55, unit: 'г', cat: 'Овощи и фрукты' }
+        ],
+        cream: [
+          { name: 'Креветки очищенные', label: 'с креветками', amt: 70, unit: 'г', cat: 'Мясо и рыба' },
+          { name: 'Куриное филе запечённое', label: 'с запечённой курицей', amt: 80, unit: 'г', cat: 'Мясо и рыба' },
+          { name: 'Лосось слабосолёный', label: 'с лососем', amt: 60, unit: 'г', cat: 'Мясо и рыба' },
+          { name: 'Свёкла запечённая', label: 'с запечённой свёклой', amt: 85, unit: 'г', cat: 'Овощи и фрукты' }
+        ],
+        top: [
+          { name: 'Авокадо', label: 'и авокадо', amt: 0.3, unit: 'шт', cat: 'Овощи и фрукты' },
+          { name: 'Груша спелая', label: 'и грушей', amt: 0.45, unit: 'шт', cat: 'Овощи и фрукты' },
+          { name: 'Сыр фета', label: 'и сыром фета', amt: 30, unit: 'г', cat: 'Молочное и яйца' },
+          { name: 'Помидоры черри', label: 'и томатами черри', amt: 45, unit: 'г', cat: 'Овощи и фрукты' }
+        ],
+        steps: (b, c, t) => [
+          `Выложите на праздничное блюдо «${b.name}».`,
+          `Добавьте «${c.name}» и нарезанный «${t.name}».`,
+          'Сбрызните оливковым маслом с каплей лимонного сока.'
+        ],
+        time: 20, type: 'lunch', kcal: 270
+      },
+      'Горячее': {
+        base: [
+          { name: 'Филе лосося или форели', label: 'Форель', amt: 145, unit: 'г', cat: 'Мясо и рыба' },
+          { name: 'Филе индейки', label: 'Филе индейки', amt: 145, unit: 'г', cat: 'Мясо и рыба' },
+          { name: 'Вырезка говяжья', label: 'Медальоны из говядины', amt: 145, unit: 'г', cat: 'Мясо и рыба' },
+          { name: 'Филе судака', label: 'Филе судака', amt: 145, unit: 'г', cat: 'Мясо и рыба' }
+        ],
+        cream: [
+          { name: 'Сливки 10%', label: 'в нежном сливочном соусе', amt: 50, unit: 'мл', cat: 'Молочное и яйца' },
+          { name: 'Апельсин', label: 'в апельсиновой глазури', amt: 0.5, unit: 'шт', cat: 'Овощи и фрукты' },
+          { name: 'Шампиньоны', label: 'с грибным соусом', amt: 65, unit: 'г', cat: 'Овощи и фрукты' }
+        ],
+        top: [
+          { name: 'Картофель бейби', label: 'и картофелем бейби', amt: 120, unit: 'г', cat: 'Овощи и фрукты' },
+          { name: 'Брокколи', label: 'и брокколи на пару', amt: 90, unit: 'г', cat: 'Овощи и фрукты' },
+          { name: 'Рис басмати', label: 'и рисом басмати', amt: 65, unit: 'г', cat: 'Бакалея и крупы' }
+        ],
+        steps: (b, c, t) => [
+          `Подготовьте основу: «${b.name}» посолите и запеките до готовности при 185–190 °C.`,
+          `Приготовьте дополнение из «${c.name}» и полейте готовое блюдо.`,
+          `Подавайте горячим с гарниром («${t.name}»).`
+        ],
+        time: 35, type: 'dinner', kcal: 390
+      },
+      'Десерт': {
+        base: [
+          { name: 'Сыр маскарпоне или творожный', label: 'Крем-десерт с маскарпоне', amt: 60, unit: 'г', cat: 'Молочное и яйца' },
+          { name: 'Творог мягкий', label: 'Нежное творожное суфле', amt: 85, unit: 'г', cat: 'Молочное и яйца' },
+          { name: 'Йогурт греческий', label: 'Слоёный трайфл', amt: 70, unit: 'г', cat: 'Молочное и яйца' }
+        ],
+        cream: [
+          { name: 'Ягоды свежие (клубника/малина)', label: 'со свежими ягодами', amt: 55, unit: 'г', cat: 'Овощи и фрукты' },
+          { name: 'Банан спелый', label: 'со спелым бананом', amt: 0.5, unit: 'шт', cat: 'Овощи и фрукты' },
+          { name: 'Апельсин', label: 'с цитрусовой ноткой', amt: 0.4, unit: 'шт', cat: 'Овощи и фрукты' }
+        ],
+        top: [
+          { name: 'Печенье савоярди или песочное', label: 'и хрустящим печеньем', amt: 25, unit: 'г', cat: 'Бакалея и крупы' },
+          { name: 'Шоколад тёмный', label: 'и шоколадной крошкой', amt: 15, unit: 'г', cat: 'Бакалея и крупы' },
+          { name: 'Грецкие орехи', label: 'и грецкими орехами', amt: 12, unit: 'г', cat: 'Овощи и фрукты' }
+        ],
+        steps: (b, c, t) => [
+          `Взбейте основу («${b.name}») до воздушного состояния.`,
+          `Выложите слоями в креманки с «${c.name}» и посыпьте сверху «${t.name}».`,
+          'Охладите 20 минут перед подачей.'
+        ],
+        time: 15, type: 'dessert', kcal: 295
+      }
+    },
+    diet: {
+      prot: [
+        { name: 'Филе индейки', label: 'Индейка на пару', amt: 115, unit: 'г', cat: 'Мясо и рыба' },
+        { name: 'Куриное филе', label: 'Запечённая куриная грудка', amt: 110, unit: 'г', cat: 'Мясо и рыба' },
+        { name: 'Филе судака', label: 'Филе судака', amt: 135, unit: 'г', cat: 'Мясо и рыба' },
+        { name: 'Филе трески', label: 'Треска в пергаменте', amt: 135, unit: 'г', cat: 'Мясо и рыба' },
+        { name: 'Креветки очищенные', label: 'Тёплый салат с креветками', amt: 105, unit: 'г', cat: 'Мясо и рыба' }
+      ],
+      veg: [
+        { name: 'Брокколи', label: 'с брокколи', amt: 110, unit: 'г', cat: 'Овощи и фрукты' },
+        { name: 'Стручковая фасоль', label: 'со стручковой фасолью', amt: 95, unit: 'г', cat: 'Овощи и фрукты' },
+        { name: 'Кабачок молодой', label: 'с молодым кабачком', amt: 120, unit: 'г', cat: 'Овощи и фрукты' },
+        { name: 'Огурец свежий', label: 'со свежим огурцом', amt: 90, unit: 'г', cat: 'Овощи и фрукты' },
+        { name: 'Шпинат свежий', label: 'со шпинатом', amt: 45, unit: 'г', cat: 'Овощи и фрукты' }
+      ],
+      extra: [
+        { name: 'Помидоры черри', label: 'и черри', amt: 55, unit: 'г', cat: 'Овощи и фрукты' },
+        { name: 'Авокадо', label: 'и авокадо', amt: 0.3, unit: 'шт', cat: 'Овощи и фрукты' },
+        { name: 'Лимон', label: 'и лимонным соком', amt: 0.2, unit: 'шт', cat: 'Овощи и фрукты' }
+      ]
+    }
+  };
+
+  function generateSpecialCombo(mode, role, wishList) {
+    if (mode === 'festive' && SPECIAL_COMBOS.festive[role]) {
+      const cfg = SPECIAL_COMBOS.festive[role];
+      const bPool = cfg.base.filter(x => !recipeContainsExcluded({ title: x.name, ingredients: [{ name: x.name }] }));
+      const cPool = cfg.cream.filter(x => !recipeContainsExcluded({ title: x.name, ingredients: [{ name: x.name }] }));
+      const tPool = cfg.top.filter(x => !recipeContainsExcluded({ title: x.name, ingredients: [{ name: x.name }] }));
+      if (!bPool.length || !cPool.length || !tPool.length) return null;
+
+      const b = bPool[Math.floor(Math.random() * bPool.length)];
+      const c = cPool[Math.floor(Math.random() * cPool.length)];
+      const t = tPool[Math.floor(Math.random() * tPool.length)];
+      const title = `${b.label} ${c.label} ${t.label}`;
+      const newRec = {
+        id: 'spcombo_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        type: cfg.type,
+        level: 'festive',
+        festiveRole: role,
+        isCustom: true,
+        isCombo: true,
+        title,
+        time: cfg.time,
+        kcal: cfg.kcal,
+        benefit: 'Сгенерировано конструктором праздничного стола',
+        ingredients: [
+          { name: b.name, amount: b.amt, unit: b.unit, category: b.cat },
+          { name: c.name, amount: c.amt, unit: c.unit, category: c.cat },
+          { name: t.name, amount: t.amt, unit: t.unit, category: t.cat }
+        ],
+        steps: cfg.steps(b, c, t)
+      };
+      const nonCombo = state.customRecipes.filter(r => !r.isCombo);
+      const combos = state.customRecipes.filter(r => r.isCombo).slice(-40);
+      state.customRecipes = [...nonCombo, ...combos, newRec];
+      return newRec;
+    }
+
+    if (mode === 'diet' && (role === 'lunch' || role === 'dinner')) {
+      const cfg = SPECIAL_COMBOS.diet;
+      const pPool = cfg.prot.filter(x => !recipeContainsExcluded({ title: x.name, ingredients: [{ name: x.name }] }));
+      const vPool = cfg.veg.filter(x => !recipeContainsExcluded({ title: x.name, ingredients: [{ name: x.name }] }));
+      const ePool = cfg.extra.filter(x => !recipeContainsExcluded({ title: x.name, ingredients: [{ name: x.name }] }));
+      if (!pPool.length || !vPool.length || !ePool.length) return null;
+
+      const p = pPool[Math.floor(Math.random() * pPool.length)];
+      const v = vPool[Math.floor(Math.random() * vPool.length)];
+      const e = ePool[Math.floor(Math.random() * ePool.length)];
+      const title = `${p.label} ${v.label} ${e.label}`;
+      const newRec = {
+        id: 'dtcombo_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        type: role,
+        level: 'diet',
+        dietRole: role === 'lunch' ? 'Обед' : 'Ужин',
+        isCustom: true,
+        isCombo: true,
+        title,
+        time: 20,
+        kcal: role === 'lunch' ? 230 : 210,
+        benefit: 'Лёгкое диетическое сочетание без лишних калорий',
+        ingredients: [
+          { name: p.name, amount: p.amt, unit: p.unit, category: p.cat },
+          { name: v.name, amount: v.amt, unit: v.unit, category: v.cat },
+          { name: e.name, amount: e.amt, unit: e.unit, category: e.cat }
+        ],
+        steps: [
+          `Приготовьте «${p.name}» на пару или в духовке без жарки.`,
+          `Отварите или слегка припустите «${v.name}», добавьте «${e.name}».`,
+          'Подавайте тёплым или слегка охлаждённым.'
+        ]
+      };
+      const nonCombo = state.customRecipes.filter(r => !r.isCombo);
+      const combos = state.customRecipes.filter(r => r.isCombo).slice(-40);
+      state.customRecipes = [...nonCombo, ...combos, newRec];
+      return newRec;
+    }
+
+    return null;
+  }
+
   function pickSpecialRecipe(pool, wishList, excludeIds) {
     const safePool = pool.filter(r => !recipeContainsExcluded(r));
     const basePool = safePool.length > 0 ? safePool : pool;
@@ -5339,14 +5665,36 @@
     if (filtered.length === 0) filtered = basePool.filter(r => !state.dislikedIds.includes(r.id));
     if (filtered.length === 0) filtered = basePool;
 
+    // 30% шанс создать свежую комбинацию в Праздничном или Диетическом режиме (если нет жёсткого поиска по продуктам)
+    if ((!wishList || wishList.length === 0) && Math.random() < 0.30 && filtered.length > 0) {
+      const sample = filtered[0];
+      const combo = specialState.mode === 'festive'
+        ? generateSpecialCombo('festive', sample.festiveRole, wishList)
+        : specialState.mode === 'diet'
+          ? generateSpecialCombo('diet', sample.type, wishList)
+          : null;
+      if (combo) {
+        recordRecentRecipe(combo.id);
+        return combo;
+      }
+    }
+
+    // Умная история: в первую очередь выбираем блюда, которых не было в последних 30 генерациях
+    const recent = Array.isArray(state.recentRecipeIds) ? state.recentRecipeIds : [];
+    const freshPool = filtered.filter(r => !recent.includes(r.id));
+    const usePool = freshPool.length > 0 ? freshPool : filtered;
+
     const weighted = [];
-    filtered.forEach(r => {
+    usePool.forEach(r => {
       let w = state.likedIds.includes(r.id) ? 3 : 1;
+      if (!recent.includes(r.id)) w += 2;
       const hits = countWishMatches(r, wishList);
       if (hits > 0) w += hits * 6;
       for (let i = 0; i < w; i++) weighted.push(r);
     });
-    return weighted[Math.floor(Math.random() * weighted.length)];
+    const chosen = weighted[Math.floor(Math.random() * weighted.length)];
+    if (chosen) recordRecentRecipe(chosen.id);
+    return chosen;
   }
 
   function generateSpecialMenu(sourceType) {
